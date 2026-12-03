@@ -33,3 +33,16 @@
 
 ## Approval Boundary
 The owner authorized the interactive HTML design comparison. No final direction, full production Design System, SRS baseline, or application implementation has been approved by creating or testing it.
+
+
+## PDF Companion Validation
+Artifact: `docs/design/Global-Trading-Design-System-Review.pdf`.
+
+- Verified 41 A4 landscape pages: cover/index, comparison, 36 direction/theme detail pages (six directions × two modes × three page types), two shared interaction-state pages, and review/selection notes.
+- Checked extracted PDF text against the HTML direction data for every direction/theme: introduction, hero body, rationale, typography, material, motion intent/timing, density, radius, best fit, risk, and all 132 color/material values. Unicode ligatures were normalized for the comparison.
+- Confirmed page numbering on every page, searchable/selectable text extraction, and a navigation outline for the review guide, comparison, directions, light/dark subgroups, and appendices.
+- Rendered representative PDF pages for visual inspection, including cover, comparison, light identity/components/logic, dark Orbital Blue, finish/dialog states, filter/input states, and final review notes. Corrected duplicate SVG paint-reference IDs in the multi-page composition so finishes and per-theme illustration colors remain independent; corrected primary-link foregrounds for print.
+- Verified no file-URI links or JavaScript actions in PDF annotations. The HTML artifact is unchanged.
+- Confirmed the PDF is approximately 1.66 MB; only the final PDF is included, not temporary browser tools, print-layout HTML, screenshots, or intermediate PDFs.
+
+The PDF captures static states and proposed motion descriptions, not running animations or glass compositing over arbitrary content. This is not PDF/UA certification, complete accessibility certification, or a production rendering/performance benchmark. Shared interaction variants are represented once rather than exhaustively multiplied across all twelve direction/theme views.

@@ -13,6 +13,7 @@ SRS revision 0.4 incorporates the confirmed first-release scope: the public webs
 
 ## UI Design Research and Direction Selection
 - **[Interactive Design System Explorer — six directions](design/design-system-explorer.html)**
+- [Design System PDF Review — all six directions, light and dark](design/Global-Trading-Design-System-Review.pdf)
 - [Direction Review Guide](design/design-system-directions.md)
 - [Research Overview](design/README.md)
 - [50-Reference Annotated Library](design/reference-library.md)

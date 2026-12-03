@@ -18,6 +18,7 @@ The website-language decision does not independently settle staff-interface lang
 
 ## Interactive Design Directions
 - **[Open the six-direction HTML explorer](design-system-explorer.html)**
+- **[Download the PDF review edition](Global-Trading-Design-System-Review.pdf)** — 41 A4 landscape pages covering all six directions, both modes, comparison, complete color mappings, and representative interaction states; includes navigation bookmarks.
 - [Review guide, brand basis, and color mappings](design-system-directions.md)
 
 Six proposed systems are now available for comparison and selection. This documentation prototype does not change the application or constitute approval of a final Design System. The earlier research remains the evidence base.

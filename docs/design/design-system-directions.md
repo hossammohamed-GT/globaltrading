@@ -9,6 +9,11 @@
 | Repository path | `docs/design/design-system-explorer.html` |
 | Status | Six proposed systems for selection; no final direction approved |
 
+## PDF Review Edition
+The [41-page PDF companion](Global-Trading-Design-System-Review.pdf) presents every direction in both light and dark modes using three pages per theme: identity/website composition, foundations/working components, and interaction language/identity logic. It also includes a cover/index, six-way comparison, all 132 color/material values, representative product finish/detail-dialog states, filtering/input/switch feedback, and review notes. Navigation bookmarks organize directions and themes.
+
+The PDF retains selectable text and vector illustrations where supported by export. It is a static review document, not an interactive replacement: tabs, motion, dialogs, and browser-local selection do not operate in the PDF. Representative shared interaction states are shown separately in Global Signature rather than repeating every state in every direction. The HTML remains the interactive source.
+
 ## 1. How to Review
 1. Open the HTML in a current browser. All six options, CSS, JavaScript, illustrations, and the supplied logo are embedded; no build, API, font service, or internet connection is required for the visual preview.
 2. Use the six numbered tabs to change direction. Keyboard users can use Left/Right, Home, and End while focused on a tab.
