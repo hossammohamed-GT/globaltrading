@@ -1,28 +1,28 @@
-# Global Trading — Six Design System Directions
+# Global Trading — Design System Directions
 
 | Field | Value |
 |---|---|
 | Document | GT-DES-DIRECTIONS |
-| Revision | 1.0 |
+| Revision | 1.1 |
 | Stage | Owner-authorized visual design exploration |
 | Main deliverable | [Open the interactive HTML explorer](design-system-explorer.html) |
 | Repository path | `docs/design/design-system-explorer.html` |
-| Status | Six proposed systems for selection; no final direction approved |
+| Status | Six original systems plus refinement 07 for review; no final direction approved |
 
 ## Subsequent Owner Feedback
-The owner has provided color/comfort feedback favoring direction 02's light theme and quiet dark treatment, while valuing direction 03's brand-blue presence. [Feedback and proposed refinement](owner-feedback.md) are recorded separately. The original six directions and their PDF remain unchanged; this feedback is not final approval of either full system.
+The owner has provided color/comfort feedback favoring direction 02's light theme and quiet dark treatment, while valuing direction 03's brand-blue presence. [Feedback and proposed refinement](owner-feedback.md) are recorded separately. The original six direction definitions remain unchanged. Owner-authorized refinement **07 Atelier Signature** has been added to the HTML; the PDF remains the earlier six-direction edition. This feedback is not final approval of any full system.
 
 ## PDF Review Edition
-The [41-page PDF companion](Global-Trading-Design-System-Review.pdf) presents every direction in both light and dark modes using three pages per theme: identity/website composition, foundations/working components, and interaction language/identity logic. It also includes a cover/index, six-way comparison, all 132 color/material values, representative product finish/detail-dialog states, filtering/input/switch feedback, and review notes. Navigation bookmarks organize directions and themes.
+The [41-page PDF companion](Global-Trading-Design-System-Review.pdf) presents the original six directions in both light and dark modes using three pages per theme: identity/website composition, foundations/working components, and interaction language/identity logic. It also includes a cover/index, six-way comparison, all 132 color/material values, representative product finish/detail-dialog states, filtering/input/switch feedback, and review notes. Navigation bookmarks organize directions and themes.
 
-The PDF retains selectable text and vector illustrations where supported by export. It is a static review document, not an interactive replacement: tabs, motion, dialogs, and browser-local selection do not operate in the PDF. Representative shared interaction states are shown separately in Global Signature rather than repeating every state in every direction. The HTML remains the interactive source.
+The PDF retains selectable text and vector illustrations where supported by export. It is a static review document, not an interactive replacement: tabs, motion, dialogs, and browser-local selection do not operate in the PDF. Representative shared interaction states are shown separately in Global Signature rather than repeating every state in every direction. The PDF is the retained six-direction baseline and does not include direction 07. The current HTML is revision 1.1 with seven options.
 
 ## 1. How to Review
-1. Open the HTML in a current browser. All six options, CSS, JavaScript, illustrations, and the supplied logo are embedded; no build, API, font service, or internet connection is required for the visual preview.
-2. Use the six numbered tabs to change direction. Keyboard users can use Left/Right, Home, and End while focused on a tab.
+1. Open the HTML in a current browser. All seven options, CSS, JavaScript, illustrations, and the supplied logo are embedded; no build, API, font service, or internet connection is required for the visual preview.
+2. Use the seven numbered tabs to change direction. Keyboard users can use Left/Right, Home, and End while focused on a tab.
 3. Switch between **Light** and **Dark** for each direction. Both are separately mapped palettes, not color inversions.
 4. Try finish selection, sample detail dialog, brand filtering, text validation, and the technical-detail state switch. These are local demonstration interactions, not live catalog operations.
-5. Use **Compare all six** to compare character, material, motion intent, strengths, and risks.
+5. Use **Compare all seven** to compare character, material, motion intent, strengths, and risks.
 6. Choose a preference using the numbered button at the bottom. It is stored in this browser when storage is available; otherwise it remains a session preference. Report the direction number/name to confirm the next design step. Selection does not approve the SRS or authorize production implementation.
 
 The URL fragment retains the open direction and theme. The preference is separate from that fragment. The demo inquiry input is neither transmitted nor persisted. Only the selected design preference is optionally stored, under `gt-design-explorer-v1`.
@@ -42,7 +42,7 @@ The profile positions the company around building materials, sanitaryware, inter
 
 Hero copy is proposed positioning language, not an approved corporate claim. The mixer and architectural illustrations are original schematic studies, not actual branded products, completed company projects, or technical evidence. Final production work requires authorized product imagery, verified technical fields, reviewed content, font licensing where applicable, and brand-owner approval.
 
-## 3. The Six Directions
+## 3. The Original Six Directions
 
 | No. | Direction | Identity and composition | Primary reason to choose it | Main trade-off |
 |---|---|---|---|---|
@@ -71,9 +71,9 @@ These are review recommendations, not a selected direction. A chosen direction m
 - A compact V1 administration example, brand filters, readable ownership, and text-labelled content states.
 - Primary, secondary, text, and disabled actions; input validation; a switch state; focus-visible treatment; and motion replay.
 - A motion pause/simplification control and support for `prefers-reduced-motion`.
-- A six-way comparison dialog and a browser-local owner-preference control.
+- A seven-way comparison dialog and a browser-local owner-preference control.
 
-This is a **design-system selection prototype**, not six fully governed production libraries. It does not yet specify every component, breakpoint, error pattern, semantic status ramp, visualization scale, or complex workflow in the full platform. Following selection, consolidate the chosen primitives, semantic tokens, component states, responsive rules, and acceptance evidence into the controlled Design System.
+This is a **design-system selection prototype**, not seven fully governed production libraries. It does not yet specify every component, breakpoint, error pattern, semantic status ramp, visualization scale, or complex workflow in the full platform. Following selection, consolidate the chosen primitives, semantic tokens, component states, responsive rules, and acceptance evidence into the controlled Design System.
 
 ## 5. Typography, Space, and Motion
 All typefaces are local/system fallbacks to keep the preview self-contained. Arial/Helvetica underpin the grotesk directions; Georgia provides editorial serif; Arial Narrow is an optional local technical-display preference; Trebuchet MS is an optional local humanist preference. Their availability and metrics vary by device. These are type directions, not a commitment to a licensed production font family.
@@ -194,3 +194,29 @@ The following values match the HTML's embedded direction data. `Signature` is a 
 | Supporting accent | `#386b78` | `#9ae3dd` |
 | Glass tint | `rgba(250,253,255,.77)` | `rgba(16,45,61,.84)` |
 | Illustration tone | `#c2e2ed` | `#20536b` |
+
+
+## 8. Owner-Guided Refinement 07 — Atelier Signature
+**Status:** Added for comparison, not selected or approved. Open the seventh tab in the [HTML explorer](design-system-explorer.html#direction=refined&theme=dark). On a fresh opening without a direction fragment, the explorer starts at 07; existing valid direction/theme fragments still work. Its shortcuts open original 02 or 03 while preserving the current mode.
+
+This controlled refinement keeps direction 02's hero copy, typographic specimen, serif composition, corner radius, density, schematic scene, and neutral canvas/panel/layer values. It localizes blue in the headline emphasis, key actions, selected-state cues, product labels, and navigation rule. The selected review tab uses a neutral panel with a slim blue indicator rather than a large blue-filled block.
+
+The light theme retains the original porcelain neutrals. The dark theme retains the original neutral background layers, uses a softer proposed primary text color, and introduces a muted blue action/accent value. Supporting accents become blue-grey instead of the original warm supporting tone. No broad blue atmospheric gradient is added. These are proposed interface derivatives, not newly approved logo colors. Visual comfort remains an owner judgment to be reviewed, not a measured guarantee.
+
+Keeping typography and composition steady isolates the color comparison; it does not mean those choices are approved. The original six data definitions remain unchanged, while shared navigation now accommodates seven options. The existing 41-page PDF remains the six-direction baseline and has not been silently regenerated.
+
+### 07 — Color Mappings
+
+| Role | Light | Dark |
+|---|---|---|
+| Canvas | `#f5f2ec` | `#181b20` |
+| Panel | `#fffdf8` | `#24282f` |
+| Secondary surface | `#e9e4dc` | `#30363f` |
+| Primary text | `#252d36` | `#e5e3df` |
+| Secondary text | `#626268` | `#c1bcb5` |
+| Decorative edge | `#cfc9c0` | `#555c66` |
+| Signature / primary action | `#164f89` | `#8db4df` |
+| Primary action foreground | `#ffffff` | `#142b43` |
+| Supporting accent | `#45647f` | `#a5bdd5` |
+| Glass tint | `rgba(255,253,248,.94)` | `rgba(36,40,47,.95)` |
+| Illustration tone | `#dfd8cb` | `#47433f` |

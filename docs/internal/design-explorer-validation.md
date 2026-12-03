@@ -46,3 +46,14 @@ Artifact: `docs/design/Global-Trading-Design-System-Review.pdf`.
 - Confirmed the PDF is approximately 1.66 MB; only the final PDF is included, not temporary browser tools, print-layout HTML, screenshots, or intermediate PDFs.
 
 The PDF captures static states and proposed motion descriptions, not running animations or glass compositing over arbitrary content. This is not PDF/UA certification, complete accessibility certification, or a production rendering/performance benchmark. Shared interaction variants are represented once rather than exhaustively multiplied across all twelve direction/theme views.
+
+
+## Revision 1.1 — Owner-Guided Refinement 07
+- Added Atelier Signature as the seventh HTML option, with 14 total direction/theme mappings. The PDF remains the original 41-page, six-direction edition; it was not regenerated for this addition.
+- Verified the six original direction data objects are identical to the prior committed HTML. The new option retains 02's neutral canvas/panel/layer values, composition, specimen typography, density, corner radius, and schematic scene as comparison controls, while adjusting selected accent/foreground roles and local identity cues.
+- Corrected shared UI counts and keyboard wrapping for seven tabs. Confirmed the new default, comparison-dialog row, saved preference/reload, and direct 02/03 comparison shortcuts; shortcuts preserve the current mode.
+- Chromium/Playwright local-file checks covered all 70 direction/theme/viewport combinations (seven directions × two modes × five widths: 360, 390, 768, 1024, 1440 px) without detected page-level horizontal overflow.
+- Automated axe checks reported zero violations in all fourteen direction/theme page states for the selected WCAG A/AA tags. This is not full accessibility certification.
+- Exercised direction-07 finish/detail-dialog, filtering, empty-input validation, and keyboard navigation. No page JavaScript errors or external HTTP requests were reported.
+- Inspected desktop light/dark refinement screenshots. Browser checks use headless Chromium, not physical-device comfort testing. The owner's visual-comfort assessment remains pending.
+- Checked updated local links/anchors, HTML IDs, JavaScript syntax, semantic token documentation, representative solid-background contrast pairs, and whitespace. Application implementation and dependencies remain unchanged.

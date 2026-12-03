@@ -12,8 +12,8 @@
 SRS revision 0.4 incorporates the confirmed first-release scope: the public website, LUFLY integration, complete DEANTE catalog administration, and unified administration of these capabilities. The public website is confirmed English-only and left-to-right; both light and dark interface modes are required. Staff-interface language remains a separate decision. The complete requirements baseline remains subject to owner approval.
 
 ## UI Design Research and Direction Selection
-- **[Interactive Design System Explorer — six directions](design/design-system-explorer.html)**
-- [Design System PDF Review — all six directions, light and dark](design/Global-Trading-Design-System-Review.pdf)
+- **[Interactive Design System Explorer — seven directions](design/design-system-explorer.html)**
+- [Design System PDF Review — original six-direction baseline, light and dark](design/Global-Trading-Design-System-Review.pdf)
 - [Direction Review Guide](design/design-system-directions.md)
 - [Research Overview](design/README.md)
 - [50-Reference Annotated Library](design/reference-library.md)

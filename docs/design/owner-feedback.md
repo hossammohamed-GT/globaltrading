@@ -4,7 +4,7 @@
 |---|---|
 | Record | GT-DES-FEEDBACK-01 |
 | Subject | Color and visual-comfort feedback on directions 02 and 03 |
-| Status | Preference recorded; refinement proposed; no final system selected |
+| Status | Refinement 07 authorized and added to HTML for review; no final system selected |
 | Reviewed artifacts | Six-direction HTML explorer and its PDF review edition |
 
 ## 1. Owner's Observations
@@ -28,13 +28,13 @@ These are the owner's qualitative visual preferences, not measured accessibility
 
 Do not simply paste direction 03's saturated atmosphere or its entire dark palette onto direction 02. Blue is not required on every background to sustain branding. The original supplied logo remains unchanged. Any candidate accent values must be chosen and tested as interface derivatives, not presented as an approved exact brand-color standard.
 
-## 3. Proposed Next Review
-Prepare a focused visual comparison, after confirmation to refine the preview:
+## 3. Authorized Comparison
+The owner authorized adding the refinement to the design explorer. The HTML now includes **07 Atelier Signature** in light and dark, alongside the original six systems. Its shortcuts open original 02 or 03 without changing the current mode. Compare:
 1. Original direction 02 as the baseline.
 2. A neutral-dark refinement with restrained brand-blue accents.
-3. If useful, a slightly stronger brand-accent variant without restoring the large blue atmospheric treatment.
+3. Original 03 as a reference for stronger brand-blue presence, not as an adopted background treatment.
 
-Show the same hero, product card, dense administration surface, text states, and both themes so that the owner can judge comfort and branding under comparable conditions. Preserve the original six-direction HTML and PDF as the historical review baseline; do not silently mark them as updated or selected.
+Show the same hero, product card, dense administration surface, text states, and both themes so that the owner can judge comfort and branding under comparable conditions. The six original direction definitions are preserved in the current explorer, and the previous HTML revision remains in Git history. The 41-page PDF is retained as the original six-direction baseline and does not contain refinement 07.
 
 ## 4. Approval Boundary
-No refined HTML/PDF, new color values, final direction approval, or application implementation is implied by recording this feedback. Exact palette, expression level, typography, component foundation, theme behavior, accessibility evidence, and performance budgets remain subject to their appropriate design and requirements decisions.
+The subsequent owner request authorizes the added HTML refinement and its proposed color values for review only. It does not approve a final direction, authorize application implementation, or request replacement of the existing PDF. Exact palette, expression level, typography, component foundation, theme behavior, accessibility evidence, and performance budgets remain subject to their appropriate design and requirements decisions.
