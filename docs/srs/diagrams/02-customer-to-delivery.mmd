@@ -1,0 +1,18 @@
+flowchart TD
+  A["Discover brands and products"]
+  B["Submit requirements"]
+  C["Review and match"]
+  D["Offer and technical approvals"]
+  E["Meet confirmation conditions"]
+  F["Allocate stock and supply"]
+  G["Produce / procure / transport"]
+  H["Receive and inspect"]
+  I["Dispatch and prove delivery"]
+  A --> B
+  B --> C
+  C --> D
+  D --> E
+  E --> F
+  F -->|"if needed"| G
+  G --> H
+  H -->|"accepted only"| I

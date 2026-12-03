@@ -1,0 +1,14 @@
+flowchart TD
+  A["Development / CI build tools"]
+  B["Static Angular production output"]
+  C["globaltradinguae.com HTTPS"]
+  D["Browser calling API over HTTPS"]
+  E["api.globaltradinguae.com Laravel"]
+  F["MySQL and persistent uploads"]
+  G["CLI / cron / workers if supported"]
+  A -->|"build outside server"| B
+  B -->|"deploy static files"| C
+  C -->|"browser runtime"| D
+  D -->|"authorized requests"| E
+  E -->|"private access"| F
+  G -->|"host capability gate"| E

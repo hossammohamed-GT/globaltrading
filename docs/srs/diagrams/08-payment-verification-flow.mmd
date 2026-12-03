@@ -1,0 +1,18 @@
+flowchart TD
+  A["Customer starts payment"]
+  B["Backend records attempt"]
+  C["Provider hosted payment"]
+  D["Signed provider event"]
+  E["Verify reference / value / currency"]
+  F["Record effect once"]
+  G["Check all confirmation terms"]
+  H["Confirm and hand over once"]
+  I["Browser return: display only"]
+  A --> B
+  B --> C
+  C --> D
+  D --> E
+  E -->|"valid"| F
+  F --> G
+  G --> H
+  C -->|"not payment proof"| I

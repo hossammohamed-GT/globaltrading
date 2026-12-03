@@ -1,0 +1,18 @@
+flowchart TD
+  A["Build and test release"]
+  B["Stage migration rehearsal"]
+  C["Verify backup and recovery plan"]
+  D["Prepare compatible changes"]
+  E["Switch release / health checks"]
+  F["Monitor and reconcile"]
+  G["Keep DB / uploads / secrets"]
+  H["Code rollback only if compatible"]
+  I["Remove old schema later"]
+  A --> B
+  B --> C
+  C --> D
+  D --> E
+  E --> F
+  F -->|"preserve"| G
+  E -->|"failure path"| H
+  D -->|"later release"| I

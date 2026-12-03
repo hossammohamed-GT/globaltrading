@@ -1,0 +1,12 @@
+flowchart TD
+  A["Signed-in customer or guest"]
+  B["Authenticate or validate token"]
+  C["Check action and record scope"]
+  D["Deny invalid / expired / revoked"]
+  E["Return allowed view or file"]
+  F["Audit sensitive operation"]
+  A --> B
+  B --> C
+  C -->|"not allowed"| D
+  C -->|"allowed"| E
+  E --> F

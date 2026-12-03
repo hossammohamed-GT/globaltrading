@@ -1,0 +1,13 @@
+flowchart TD
+  A["Customer demand: 10 units"]
+  B["Warehouse reservation: 4"]
+  C["Factory for customer: 6"]
+  D["Optional extra for stock: 2"]
+  E["Factory total: 8 units"]
+  F["Deliver customer total: 10"]
+  A --> B
+  A --> C
+  C -->|"6 for customer"| E
+  D -->|"2 for stock"| E
+  B -->|"4 dispatched"| F
+  E -->|"6 after acceptance"| F

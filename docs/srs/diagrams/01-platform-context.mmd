@@ -1,0 +1,12 @@
+flowchart TD
+  C["Visitors and customers"]
+  G["Global Trading platform"]
+  L["LUFLY read-only API"]
+  S["Global staff and approvers"]
+  D["MySQL and persistent files"]
+  P["Payment and email services"]
+  C -->|"requests / decisions"| G
+  G -->|"published data"| L
+  S -->|"authorized operations"| G
+  G -->|"owned records"| D
+  G -->|"approved contracts"| P
