@@ -7,7 +7,10 @@
 | Stage | Owner-authorized visual design exploration |
 | Main deliverable | [Open the interactive HTML explorer](design-system-explorer.html) |
 | Repository path | `docs/design/design-system-explorer.html` |
-| Status | Six original systems plus refinement 07 for review; no final direction approved |
+| Status | Direction 07 colors only subsequently approved; page design and the complete system remain unapproved |
+
+## Current Approval Boundary
+The owner has now [approved direction 07 colors only](approved-colors.md), not the prototype’s typography, illustrations, component geometry, or page composition. Decorative square/tile/blueprint-grid backgrounds are prohibited in new work; the historical studies are not approved templates. No fixed page design is approved. Current work is [V1 detail agreement](../planning/v1-agreement.md). This decision supersedes pending-color statements in the earlier comparison notes below.
 
 ## Subsequent Owner Feedback
 The owner has provided color/comfort feedback favoring direction 02's light theme and quiet dark treatment, while valuing direction 03's brand-blue presence. [Feedback and proposed refinement](owner-feedback.md) are recorded separately. The original six direction definitions remain unchanged. Owner-authorized refinement **07 Atelier Signature** has been added to the HTML; the PDF remains the earlier six-direction edition. This feedback is not final approval of any full system.

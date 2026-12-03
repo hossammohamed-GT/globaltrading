@@ -9,6 +9,9 @@
 
 Reference IDs link to the [annotated library](reference-library.md). Findings synthesize the reviewed material; project recommendations are proposals unless explicitly marked confirmed.
 
+## Current Decision Notice
+The owner has subsequently [approved direction 07 colors only](approved-colors.md) and prohibited decorative square/grid backgrounds in new designs. Typography and fixed page composition remain unapproved. Current discussion concerns [V1 detail agreement](../planning/v1-agreement.md). The earlier proposals below are retained as research, not approval to implement them.
+
 ## 1. Evidence and Design Priorities
 
 | Evidence | Consequence for Global Trading |

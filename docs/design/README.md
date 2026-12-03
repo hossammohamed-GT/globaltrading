@@ -2,10 +2,10 @@
 
 | Field | Value |
 |---|---|
-| Stage | Research and owner-authorized design-direction exploration |
-| Revision | 1.3 |
+| Stage | Color approval recorded; Version 1 detail agreement |
+| Revision | 1.4 |
 | Date | 2026-12-02 |
-| Approval | Visual direction, component foundation, and implementation not yet approved |
+| Approval | Direction 07 colors only approved; typography, page design, component foundation, and implementation not approved |
 
 ## Confirmed Brief
 - The public website is English-only, with left-to-right layout. No public language switcher or translation journey is required.
@@ -15,6 +15,9 @@
 - Framework constraints remain Angular, Laravel, and MySQL; production must not require a Node.js runtime.
 
 The website-language decision does not independently settle staff-interface language. That narrower administrative question remains in the SRS decision register. Research examples below assume English labels without proposing an Arabic administrative interface.
+
+## Current Owner Decision
+**[Direction 07 colors are approved in light and dark, and only the colors](approved-colors.md).** The [structured snapshot](approved-colors.json) preserves the values. Do not use decorative square/tile/blueprint-grid backgrounds in new work or freeze the explorer into an approved page design. The current priority is [Version 1 detail agreement](../planning/v1-agreement.md), not further page-layout design. Earlier research/prototypes remain historical comparisons and do not override this decision.
 
 ## Interactive Design Directions
 - **[Open the seven-direction HTML explorer](design-system-explorer.html)**
@@ -41,11 +44,11 @@ Develop a bespoke Global Trading identity on top of a small semantic-token model
 
 The owner has additionally identified Active Theory as the leading reference for a connected, expressive public experience and perceived smoothness, with Unseen and its delivered work also emphasized. Explore this ambition alongside the earlier restrained direction; the new references are not a final visual selection or measured performance results. See the [focused showcase study](immersive-showcase-references.md).
 
-The seven-direction explorer now makes these alternatives concrete for owner selection. This remains a recommendation, not an approved palette or finished production Design System. No component package, motion engine, font, or third-party service has been selected or installed.
+The seven-direction explorer now makes these alternatives concrete for owner selection. Direction 07 colors are now approved; the complete production Design System, typography, composition, and technical foundation are not. No component package, motion engine, font, or third-party service has been selected or installed.
 
 ## Proposed Sequence
-1. Confirm brand assets, staff-language scope, theme behavior, and candidate quality budgets.
-2. Review the six original HTML directions and refinement 07, select a preferred identity, and refine it against the representative public and administration tasks.
+1. Agree the pending V1 business and launch details in the worksheet.
+2. Retain the approved direction-07 color snapshot and background restrictions; discuss typography, theme behavior, and page structure separately after the V1 detail agreement. Do not freeze a page design now.
 3. Validate contrast, keyboard behavior, reduced motion, variable imagery, and low-end-device behavior.
 4. Approve a direction and document tokens, components, states, responsive rules, and interaction specifications.
 5. After explicit SRS approval and implementation authorization, evaluate the chosen Angular foundation and measure representative interactions and bundles before broader adoption.

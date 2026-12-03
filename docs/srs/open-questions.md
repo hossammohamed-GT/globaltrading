@@ -9,7 +9,8 @@ This register controls unresolved business parameters and service conditions. A 
 | Q-01 | Reference location | Reference documents are available in `DOCS/` on the repository's `main` branch. |
 | Q-02 | First-release scope | Confirmed: public visitor website, secured LUFLY integration, complete DEANTE catalog administration, and unified administration of these capabilities. Transactional quotation, payment, inventory, project operations, procurement, and delivery are not included automatically. |
 | Q-03 | Public website language | Confirmed by the owner: English-only, left-to-right. No public language switcher or translation journey is required. Missing English source content requires an approved publication disposition, not assumed automatic translation. WEB-05; NFR-LOC-01. Staff language is separate under Q-34. |
-| DEC-12 | Visual modes and expression | Confirmed by the owner: study and support light and dark modes. Glass and expressive animation are preferred with performance protected. Palette, theme behavior, detailed visual rules, and technical budgets remain subject to approval. |
+| DEC-12 | Visual modes and expression | Confirmed by the owner: study and support light and dark modes. Glass and expressive animation are preferred with performance protected. Direction 07 light/dark colors are approved under DEC-13. Theme behavior, detailed visual rules, and technical budgets remain subject to approval. |
+| DEC-13 | Palette-only approval and visual boundaries | Owner-approved: direction 07 Atelier Signature colors in light/dark only. Typography, component form, motion implementation, and page composition are not approved. Decorative square/tiled/blueprint-grid backgrounds are prohibited. No fixed page design is approved; V1 details are the current discussion priority. |
 | DEC-11 | Formal documentation language | Confirmed: English throughout the SRS, Markdown publication, HTML publication, and diagram annotations. |
 
 ## 3. Pending Decisions
@@ -43,7 +44,7 @@ This register controls unresolved business parameters and service conditions. A 
 | Q-29 | Approve personal-data collection, retention, deletion, storage jurisdiction, document protection, and relevant legal obligations. | All releases |
 | Q-30 | Select email service and define recipients, message volumes, delivery monitoring, and any mandatory launch integrations beyond LUFLY. | V1 inquiries and notifications |
 | Q-31 | Determine whether maintenance or a native mobile application has any separately authorized future scope. | Excluded unless approved; no V1 dependency |
-| Q-32 | Approve current contact details, company identity, logo usage, colors, typography, portfolio references, certificates, and publication rights. | V1 content and design |
+| Q-32 | Approve current contact details, company identity and logo usage, typography, portfolio references, certificates, and publication rights. Direction 07 interface colors are resolved under DEC-13; a complete visual standard is not approved. | V1 content and design |
 | Q-33 | Define inventory aging and valuation methods and whether financial valuation reports are required. | Inventory reporting; no method inferred from references |
 | Q-34 | Confirm whether the unified staff administration is also English-only; the public website language is already resolved. | V1 administration; NFR-LOC-01 |
 | Q-35 | Approve display conventions for units, date formats, and time zones; resolve currency and commercial formatting under Q-13 where applicable. | V1 technical/public/admin displays; NFR-LOC-01 |

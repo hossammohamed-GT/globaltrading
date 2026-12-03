@@ -17,6 +17,11 @@
 - Code identifiers must be English. Any necessary comments must be very brief and in English. No Arabic code comments or explanatory prose in application source. The public website is confirmed English-only and left-to-right; do not add public Arabic UI, language switching, or translation journeys. Staff-interface language is a separate pending decision. The interface design must study both light and dark modes, with selective glass and purposeful motion subject to accessibility and measured performance. Design research is allowed; it does not authorize application implementation.
 - Do not deploy `docs/`, `AGENTS.md`, reference database dumps, or unrelated source materials to public application directories. Documentation-only design assets are not production assets; approved assets actually used by the application may be included in its asset pipeline.
 
+### Approved visual boundary
+- The owner approves **direction 07 colors only**, in light and dark; controlled values are in `docs/design/approved-colors.json`. Typography, layout, component geometry, imagery, motion implementation, and the complete Design System are not approved.
+- Do not use decorative square/tile/checker/blueprint-grid background patterns in new designs or the eventual application. Palette approval does not approve the earlier block illustrations.
+- Do not freeze or implement a fixed page composition from the explorer. Agree V1 details before further page design. Historical HTML/PDF studies are references, not approved templates. This decision does not waive the SRS/implementation gate.
+
 ### Confirmed technical and data constraints
 - Backend: Laravel. Frontend: Angular. Production database: MySQL.
 - Public frontend: `https://globaltradinguae.com`. Backend API: `https://api.globaltradinguae.com`.
@@ -50,6 +55,11 @@
 - لا نحذف توثيقًا افتراضيًا موجودًا أو ننقل ملفات مرفوعة بلا مراجعة الروابط والاتفاق عند الحاجة. وجود ملفات شرح قديمة ليس مبررًا لإضافة غيرها داخل التطبيق.
 - أسماء عناصر الكود بالإنجليزية، والتعليقات الضرورية قصيرة جدًا وبالإنجليزية. ممنوع التعليقات والشرح العربي داخل السورس. الموقع العام محسوم بالإنجليزية فقط وباتجاه من اليسار لليمين؛ لا نضيف واجهة عربية أو تبديل لغات أو رحلات ترجمة للموقع. لغة لوحة الإدارة قرار منفصل لم يُحسم. دراسة الواجهة تشمل الوضعين الفاتح والداكن، مع جلاس انتقائي وحركة مقصودة بشرط وضوح الاستخدام وإمكانية الوصول وقياس الأداء. دراسة التصميم مسموحة لكنها ليست إذنًا ببرمجة التطبيق.
 - لا تُنشر `docs/` أو تعليمات المساعد أو قواعد البيانات المرجعية أو المرفقات غير اللازمة داخل مجلدات التطبيق العامة. أصول التصميم المستخدمة فعلًا بالتطبيق يمكن ضمها لمسار أصوله بعد اعتمادها.
+
+### حدود الاعتماد البصري
+- اعتماد صاحب المشروع هو **ألوان الاتجاه 07 فقط** في الوضعين الفاتح والداكن؛ القيم المسجلة في `docs/design/approved-colors.json`. الخطوط وتكوين الصفحات وأشكال المكونات والرسومات وتنفيذ الحركة والنظام البصري الكامل غير معتمدة.
+- ممنوع استخدام مربعات زخرفية أو أنماط مربعات متكررة أو شبكات زخرفية في الخلفيات في التصميمات الجديدة والتطبيق لاحقًا. اعتماد الألوان لا يعني اعتماد الرسومات المكعبة السابقة.
+- لا نثبت أو ننفذ تكوين صفحات من المعاينة كتصميم نهائي؛ نتفق على تفاصيل V1 قبل استكمال تصميم الصفحات. ملفات HTML وPDF السابقة مراجع وليست قوالب معتمدة. يظل شرط اعتماد SRS قبل تنفيذ التطبيق قائمًا.
 
 ### القيود التقنية وحماية البيانات
 - Laravel للباك، Angular للفرونت، وMySQL للإنتاج.

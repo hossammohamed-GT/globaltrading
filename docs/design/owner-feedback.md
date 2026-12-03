@@ -4,7 +4,7 @@
 |---|---|
 | Record | GT-DES-FEEDBACK-01 |
 | Subject | Color and visual-comfort feedback on directions 02 and 03 |
-| Status | Refinement 07 authorized and added to HTML for review; no final system selected |
+| Status | Direction 07 colors subsequently approved; no complete visual system or fixed page design approved |
 | Reviewed artifacts | Six-direction HTML explorer and its PDF review edition |
 
 ## 1. Owner's Observations
@@ -38,3 +38,9 @@ Show the same hero, product card, dense administration surface, text states, and
 
 ## 4. Approval Boundary
 The subsequent owner request authorizes the added HTML refinement and its proposed color values for review only. It does not approve a final direction, authorize application implementation, or request replacement of the existing PDF. Exact palette, expression level, typography, component foundation, theme behavior, accessibility evidence, and performance budgets remain subject to their appropriate design and requirements decisions.
+
+
+## 5. Subsequent Explicit Owner Decision
+The owner now approves **direction 07 colors only**, in both themes. See the [controlled approval record](approved-colors.md) and [value snapshot](approved-colors.json). This supersedes the earlier pending-color wording in this chronological feedback record, without extending approval to typography, component shape, composition, illustration, or motion.
+
+Decorative square/tile/checker/blueprint-grid backgrounds are prohibited in new work. Do not set or implement a fixed page design from the explorer. The owner has moved the discussion to [Version 1 details](../planning/v1-agreement.md); full SRS and application implementation approval remain outstanding.

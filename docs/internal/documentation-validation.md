@@ -42,3 +42,12 @@ The reference library records selected documentation sections, overview pages, o
 - Verified JSON/Markdown record agreement and local Markdown targets/anchors. Existing SRS validation and whitespace checks passed; no application/dependency files changed.
 - New review coverage is explicitly limited to extracted homepage sections, navigation, or portfolio listings. Active Theory and Igloo returned HTTP 500 on retrieval; Resn and Waaark exposed limited content. The separate Active Theory V6 listing is historical secondary evidence, not a review of the current live experience.
 - The owner's smoothness observation remains qualitative feedback. No live-browser motion, visual, accessibility, or performance audit was performed for these additions.
+
+
+## Revision 0.5 — Color-Only Approval and V1 Detail Discussion
+- Recorded the owner's explicit approval of direction-07 light/dark colors only, prohibition of decorative square/grid backgrounds in new work, and absence of approval for typography, component form, fixed page design, or application implementation.
+- Preserved a 22-value light/dark color snapshot in `docs/design/approved-colors.json` and a matching human-readable approval record; values were checked against the existing direction-07 HTML data.
+- Added a V1 agreement worksheet that distinguishes the already-confirmed release boundary from unanswered business options and technical launch dependencies. No discussion option is recorded as an owner answer.
+- Updated the SRS decision/approval register, quality acceptance wording, control revision, and consolidated HTML to 0.5; retained the existing requirement and test-plan counts. No full SRS approval is implied.
+- Updated the bilingual working instructions and documentation entry points; earlier HTML/PDF visual studies remain historical comparisons, not approved templates. No new fixed layout was created or application code modified.
+- Re-ran English/SRS structure and trace checks, local Markdown target/anchor checks, palette snapshot consistency, and whitespace checks. These documentation checks are not application tests or proof of visual accessibility/performance.

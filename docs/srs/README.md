@@ -5,7 +5,7 @@
 | Field | Value |
 |---|---|
 | Document identifier | GT-SRS |
-| Revision | 0.4 |
+| Revision | 0.5 |
 | Status | For owner approval |
 | Business owner | Global Trading UAE |
 | Classification | Internal |
@@ -53,7 +53,7 @@ The consolidated [SRS publication](../Global-Trading-SRS.html) contains the same
 - Conceptual relationships describe information requirements; they do not prescribe a physical database schema.
 
 ## 5. Approval and Change Control
-The owner's first-release scope, English-only public website, and light/dark interface decisions are incorporated into this revision. Approval of the complete SRS baseline remains outstanding. Unresolved decisions are listed explicitly; they shall not be resolved by implementation assumptions. Approved changes shall update affected requirements, process models, and acceptance coverage.
+The owner's first-release scope, English-only public website, light/dark interface, and direction-07 color-only decisions are incorporated into this revision. Decorative square/grid backgrounds are prohibited; no fixed page design is approved. Approval of the complete SRS baseline remains outstanding. Unresolved decisions are listed explicitly; they shall not be resolved by implementation assumptions. Approved changes shall update affected requirements, process models, and acceptance coverage.
 
 | Revision | Change |
 |---|---|
@@ -61,3 +61,4 @@ The owner's first-release scope, English-only public website, and light/dark int
 | 0.2 | Expanded requirements, process models, and acceptance coverage |
 | 0.3 | English-language formal specification; confirmed V1 website, LUFLY, DEANTE, and unified administration scope |
 | 0.4 | Confirmed English-only public website and light/dark modes; separated staff-language and display-convention decisions |
+| 0.5 | Approved direction 07 colors only; prohibited decorative square/grid backgrounds; retained open page design and full-baseline approval |
