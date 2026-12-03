@@ -14,7 +14,7 @@
 - This root `AGENTS.md` is the deliberate exception so future agents can discover these instructions.
 - `frontend/` and `backend/` are reserved for application implementation and necessary runtime/build/dependency/test configuration and assets; do not add standalone explanatory documents there.
 - Do not remove existing framework documentation or move supplied files without reviewing references and obtaining agreement where needed. Existing files are not justification for adding new documentation in application directories.
-- Code identifiers must be English. Any necessary comments must be very brief and in English. No Arabic code comments or explanatory prose in application source. This does not prohibit approved Arabic UI/localization content required by the eventual SRS; confirm the supported languages first.
+- Code identifiers must be English. Any necessary comments must be very brief and in English. No Arabic code comments or explanatory prose in application source. The public website is confirmed English-only and left-to-right; do not add public Arabic UI, language switching, or translation journeys. Staff-interface language is a separate pending decision. The interface design must study both light and dark modes, with selective glass and purposeful motion subject to accessibility and measured performance. Design research is allowed; it does not authorize application implementation.
 - Do not deploy `docs/`, `AGENTS.md`, reference database dumps, or unrelated source materials to public application directories. Documentation-only design assets are not production assets; approved assets actually used by the application may be included in its asset pipeline.
 
 ### Confirmed technical and data constraints
@@ -48,7 +48,7 @@
 - الاستثناء المقصود هو ملف `AGENTS.md` في الرووت كي يقرأه أي مساعد يعمل على المشروع.
 - `frontend/` و`backend/` مخصصان للتطبيق وملفاته اللازمة: الكود وإعدادات البناء والتشغيل والاعتماديات والاختبارات والأصول المستخدمة فعليًا؛ لا نضيف داخلهما ملفات شرح مستقلة.
 - لا نحذف توثيقًا افتراضيًا موجودًا أو ننقل ملفات مرفوعة بلا مراجعة الروابط والاتفاق عند الحاجة. وجود ملفات شرح قديمة ليس مبررًا لإضافة غيرها داخل التطبيق.
-- أسماء عناصر الكود بالإنجليزية، والتعليقات الضرورية قصيرة جدًا وبالإنجليزية. ممنوع التعليقات والشرح العربي داخل السورس. النصوص العربية الظاهرة للمستخدم وملفات الترجمة ليست ممنوعة إذا اعتمدتها المتطلبات؛ اللغات المدعومة لم تُحسم بعد.
+- أسماء عناصر الكود بالإنجليزية، والتعليقات الضرورية قصيرة جدًا وبالإنجليزية. ممنوع التعليقات والشرح العربي داخل السورس. الموقع العام محسوم بالإنجليزية فقط وباتجاه من اليسار لليمين؛ لا نضيف واجهة عربية أو تبديل لغات أو رحلات ترجمة للموقع. لغة لوحة الإدارة قرار منفصل لم يُحسم. دراسة الواجهة تشمل الوضعين الفاتح والداكن، مع جلاس انتقائي وحركة مقصودة بشرط وضوح الاستخدام وإمكانية الوصول وقياس الأداء. دراسة التصميم مسموحة لكنها ليست إذنًا ببرمجة التطبيق.
 - لا تُنشر `docs/` أو تعليمات المساعد أو قواعد البيانات المرجعية أو المرفقات غير اللازمة داخل مجلدات التطبيق العامة. أصول التصميم المستخدمة فعلًا بالتطبيق يمكن ضمها لمسار أصوله بعد اعتمادها.
 
 ### القيود التقنية وحماية البيانات

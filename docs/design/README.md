@@ -1,0 +1,44 @@
+# Global Trading UAE — UI Design Research
+
+| Field | Value |
+|---|---|
+| Stage | Pre-design research and recommendations |
+| Revision | 1.0 |
+| Date | 2026-12-02 |
+| Approval | Visual direction, component foundation, and implementation not yet approved |
+
+## Confirmed Brief
+- The public website is English-only, with left-to-right layout. No public language switcher or translation journey is required.
+- Both light and dark modes are required for the interface design study.
+- Glass-like materials and expressive animation are preferred, subject to legibility, accessibility, and measured performance.
+- V1 covers the public website, authorized read-only LUFLY catalog integration, a complete local DEANTE catalog, and unified administration. Research does not expand this scope.
+- Framework constraints remain Angular, Laravel, and MySQL; production must not require a Node.js runtime.
+
+The website-language decision does not independently settle staff-interface language. That narrower administrative question remains in the SRS decision register. Research examples below assume English labels without proposing an Arabic administrative interface.
+
+## Research Documents
+1. [Annotated Reference Library](reference-library.md) — 35 records across 31 destination hosts, including all five owner-supplied URLs; 34 accessible page/section reviews and one access-restricted source.
+2. [Structured Reference Register](reference-library.json) — original and observed destination URLs, classification, review status, findings, and project application.
+3. [Design Findings and Options](design-findings.md) — themes, color semantics, glass, animation, accessibility, Angular candidates, and decision gates.
+
+The library contains more than 20 distinct reference places even after excluding the restricted Gestalt source and duplicate publisher pages. Gallery overviews and documentation sections were reviewed at the depth described in each record; individual gallery sites and full libraries have not been audited.
+
+## Current Recommendation
+Develop a bespoke Global Trading identity on top of a small semantic-token model, with independently mapped light/dark themes. Explore restrained glass for navigation and transient layers, solid surfaces for technical product content and administration, and an expressive but bounded motion language for public storytelling.
+
+This is a recommendation, not an approved palette or finished Design System. No component package, motion engine, font, or third-party service has been selected or installed.
+
+## Proposed Sequence
+1. Confirm brand assets, staff-language scope, theme behavior, and candidate quality budgets.
+2. Compare two visual directions on the same representative page types, after authorization to begin visual exploration.
+3. Validate contrast, keyboard behavior, reduced motion, variable imagery, and low-end-device behavior.
+4. Approve a direction and document tokens, components, states, responsive rules, and interaction specifications.
+5. After explicit SRS approval and implementation authorization, evaluate the chosen Angular foundation and measure representative interactions and bundles before broader adoption.
+
+Public inspiration does not imply permission to reuse logos, fonts, photographs, code, or proprietary assets. Production imagery, product marks, and fonts require an approved source and usage rights.
+
+## Requirements Context
+- [SRS control and approval status](../srs/README.md)
+- [Scope and decisions](../srs/scope-decisions-and-risks.md)
+- [Decision register](../srs/open-questions.md)
+- [Quality and operational requirements](../srs/nonfunctional-and-operations.md)

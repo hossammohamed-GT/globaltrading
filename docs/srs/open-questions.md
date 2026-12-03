@@ -8,12 +8,13 @@ This register controls unresolved business parameters and service conditions. A 
 |---|---|---|
 | Q-01 | Reference location | Reference documents are available in `DOCS/` on the repository's `main` branch. |
 | Q-02 | First-release scope | Confirmed: public visitor website, secured LUFLY integration, complete DEANTE catalog administration, and unified administration of these capabilities. Transactional quotation, payment, inventory, project operations, procurement, and delivery are not included automatically. |
+| Q-03 | Public website language | Confirmed by the owner: English-only, left-to-right. No public language switcher or translation journey is required. Missing English source content requires an approved publication disposition, not assumed automatic translation. WEB-05; NFR-LOC-01. Staff language is separate under Q-34. |
+| DEC-12 | Visual modes and expression | Confirmed by the owner: study and support light and dark modes. Glass and expressive animation are preferred with performance protected. Palette, theme behavior, detailed visual rules, and technical budgets remain subject to approval. |
 | DEC-11 | Formal documentation language | Confirmed: English throughout the SRS, Markdown publication, HTML publication, and diagram annotations. |
 
 ## 3. Pending Decisions
 | ID | Decision required | Affected scope |
 |---|---|---|
-| Q-03 | Approve launch languages, default language, translation responsibility, and missing-translation fallback. | V1 public and administrative experience; WEB-05; NFR-LOC-01 |
 | Q-04 | Determine whether public or authenticated users may see prices, availability labels, or stock quantities. | V1 catalog presentation; later commercial visibility |
 | Q-05 | Allocate inventory, operational projects, production/procurement, and delivery to subsequent releases and identify prerequisites for commercial launch. | OPS roadmap; V1 boundary remains confirmed |
 | Q-06 | Approve the LUFLY API owner, availability, contract, authentication, authorized fields, publication rules, pagination, and service limits. | V1; INT-01/04 |
@@ -44,11 +45,13 @@ This register controls unresolved business parameters and service conditions. A 
 | Q-31 | Determine whether maintenance or a native mobile application has any separately authorized future scope. | Excluded unless approved; no V1 dependency |
 | Q-32 | Approve current contact details, company identity, logo usage, colors, typography, portfolio references, certificates, and publication rights. | V1 content and design |
 | Q-33 | Define inventory aging and valuation methods and whether financial valuation reports are required. | Inventory reporting; no method inferred from references |
+| Q-34 | Confirm whether the unified staff administration is also English-only; the public website language is already resolved. | V1 administration; NFR-LOC-01 |
+| Q-35 | Approve display conventions for units, date formats, and time zones; resolve currency and commercial formatting under Q-13 where applicable. | V1 technical/public/admin displays; NFR-LOC-01 |
 
 ## 4. Approval Dependencies
 | Release or function | Principal decision dependencies |
 |---|---|
-| V1 website, catalogs, and unified administration | Q-03/04/06/07/08/09/10/11/19/25/26/27/28/29/30/32; Q-13 if prices are displayed |
+| V1 website, catalogs, and unified administration | Q-04/06/07/08/09/10/11/19/25/26/27/28/29/30/32/34/35; Q-13 if prices are displayed |
 | Commercial operations | Q-12/13/14/15/16/17/19/27 |
 | Inventory and fulfillment | Q-05/18/19/20/21/25/28/33 |
 | Project and technical operations | Q-12/19/22/23/24 |

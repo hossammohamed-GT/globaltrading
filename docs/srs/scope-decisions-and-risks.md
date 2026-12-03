@@ -74,7 +74,9 @@ A change request shall identify its origin, rationale, affected requirements, af
 |---|---|
 | V1 website, LUFLY, DEANTE, and unified administration boundary | Confirmed by the owner |
 | Formal documentation language | English confirmed by the owner |
-| Launch languages, visibility rules, source-service parameters, and hosting capability | Pending |
+| Public website language | English-only and left-to-right, confirmed by the owner; Q-03 resolved |
+| Visual modes and expression | Light and dark modes confirmed; glass and expressive animation preferred, subject to accessibility and performance; final visual specification pending |
+| Staff-interface language, display conventions, visibility rules, source-service parameters, and hosting capability | Pending |
 | Operational release allocation | Pending |
 | Financial and engineering policies for subsequent capabilities | Pending |
 | Measurable service and recovery objectives | Pending |

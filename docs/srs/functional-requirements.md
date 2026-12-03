@@ -5,7 +5,7 @@ Each requirement has a stable identifier, release allocation, source reference, 
 
 **V1** is the confirmed first-release scope: the public website, LUFLY integration, complete DEANTE catalog administration, and unified administration of these capabilities. **P2–P5** identify subsequent roadmap stages. **OPS** identifies operational capabilities whose release allocation remains to be approved. A future capability is not included in V1 solely because it appears in this specification.
 
-The exact launch languages, mandatory field sets, source-service conditions, and other unresolved parameters are controlled by the decision register. Acceptance of an affected requirement requires approval of its applicable parameters.
+The public website is English-only with left-to-right layout. Staff-interface language, mandatory field sets, source-service conditions, and other unresolved parameters are controlled by the decision register. Acceptance of an affected requirement requires approval of its applicable parameters.
 
 
 ## Corporate Website
@@ -41,9 +41,9 @@ The system shall record contact inquiries and provide a submission reference.
 ### WEB-05
 **Release:** V1 · **Source:** OWN; Q-03
 
-The system shall support the approved launch languages and their text directions.
+The public website shall provide English-only navigation, interface text, forms, and published page content using left-to-right layout.
 
-**AC-WEB-05:** Navigation, forms, and content follow the selected language; missing translations follow the approved fallback policy.
+**AC-WEB-05:** Public navigation, forms, validation messages, and published page content are English and left-to-right. No public language selector or translation journey is required. Missing source content follows the approved publication policy without invented content or automatic translation. Staff-interface language is governed separately by Q-34; technical-file language remains metadata.
 
 ### WEB-06
 **Release:** V1 · **Source:** OWN; Q-26
@@ -166,7 +166,7 @@ The system shall preserve stable source identities for LUFLY product and variant
 ### INT-04
 **Release:** V1 · **Source:** OWN; DB; Q-06
 
-The system shall map approved source fields, translations, media, specifications, and variant-level overrides.
+The system shall map approved source fields, available English content, media, specifications, and variant-level overrides without inventing missing values or introducing an automatic-translation requirement.
 
 **AC-INT-04:** Contract fixtures cover pagination, publication eligibility, missing optional fields, and variant inheritance; unmapped fields are not inferred as authoritative values.
 

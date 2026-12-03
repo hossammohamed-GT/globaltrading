@@ -5,7 +5,7 @@
 | Field | Value |
 |---|---|
 | Document identifier | GT-SRS |
-| Revision | 0.3 |
+| Revision | 0.4 |
 | Status | For owner approval |
 | Business owner | Global Trading UAE |
 | Classification | Internal |
@@ -21,6 +21,8 @@ Version 1 shall include:
 2. Secure, read-only integration with the published LUFLY catalog.
 3. Complete locally managed DEANTE catalog administration, including families, variants, technical data, media, documents, relationships, publication, quality checks, and validated import.
 4. A unified administration platform for the public website, both brands within their ownership boundaries, technical documents, inquiries, staff access, audit history, and integration oversight.
+
+The public website shall be English-only and left-to-right. The interface shall support light and dark visual modes; final theme behavior and visual specification require design approval. Staff-interface language remains a separate decision.
 
 Administration of LUFLY shall not allow changes to LUFLY-owned master data. Commercial checkout, payment, warehouse operations, internal project execution, procurement, and delivery are outside V1 unless separately approved through scope control.
 
@@ -51,10 +53,11 @@ The consolidated [SRS publication](../Global-Trading-SRS.html) contains the same
 - Conceptual relationships describe information requirements; they do not prescribe a physical database schema.
 
 ## 5. Approval and Change Control
-The owner's first-release scope clarification is incorporated into this revision. Approval of the complete SRS baseline remains outstanding. Unresolved decisions are listed explicitly; they shall not be resolved by implementation assumptions. Approved changes shall update affected requirements, process models, and acceptance coverage.
+The owner's first-release scope, English-only public website, and light/dark interface decisions are incorporated into this revision. Approval of the complete SRS baseline remains outstanding. Unresolved decisions are listed explicitly; they shall not be resolved by implementation assumptions. Approved changes shall update affected requirements, process models, and acceptance coverage.
 
 | Revision | Change |
 |---|---|
 | 0.1 | Initial scope inventory |
 | 0.2 | Expanded requirements, process models, and acceptance coverage |
 | 0.3 | English-language formal specification; confirmed V1 website, LUFLY, DEANTE, and unified administration scope |
+| 0.4 | Confirmed English-only public website and light/dark modes; separated staff-language and display-convention decisions |

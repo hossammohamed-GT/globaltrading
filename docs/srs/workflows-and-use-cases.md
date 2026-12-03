@@ -51,7 +51,7 @@ Project-level completion depends on its applicable requirements and obligations,
 
 **Outcome:** The selection retains actual variant and source identity.
 
-**Exceptions:** Source outage, withdrawn product, or missing translation follows the approved availability and language policies. No substitute or missing technical value is invented.
+**Exceptions:** Source outage, withdrawn product, or missing English source content follows the approved availability and publication policies. The public journey remains English-only; no automatic translation is assumed. No substitute or missing technical value is invented.
 
 **Traceability:** WEB-02; CAT-02/04/05; INT-01/02.
 

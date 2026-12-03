@@ -17,7 +17,7 @@ The business model combines stocked products, factory supply, and external procu
 Version 1 shall deliver the visitor-facing website, the LUFLY catalog integration, the complete locally managed DEANTE catalog, and a unified administration platform for these capabilities.
 
 ### 3.1 Public Website
-The website shall include company information, brand pages, product categories and families, variant-level product details, sectors and solutions, published project portfolios, a technical library, and contact inquiries. The experience shall be responsive across supported desktop, tablet, and mobile devices.
+The website shall include company information, brand pages, product categories and families, variant-level product details, sectors and solutions, published project portfolios, a technical library, and contact inquiries. The public website shall be English-only with left-to-right layout. The interface shall support light and dark modes and be responsive across supported desktop, tablet, and mobile devices. Staff-interface language is governed separately. Glass and expressive motion are design preferences subject to accessibility and measured performance; the visual specification remains pending.
 
 ### 3.2 LUFLY Integration
 LUFLY remains the authority for its product master data. Global Trading shall read products authorized for public display through a secured API. The administration platform shall provide catalog visibility, integration status, data-quality oversight, and permitted local presentation controls without allowing changes to LUFLY-owned master data.
