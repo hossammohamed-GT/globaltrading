@@ -9,6 +9,9 @@
 | Repository path | `docs/design/design-system-explorer.html` |
 | Status | Six proposed systems for selection; no final direction approved |
 
+## Subsequent Owner Feedback
+The owner has provided color/comfort feedback favoring direction 02's light theme and quiet dark treatment, while valuing direction 03's brand-blue presence. [Feedback and proposed refinement](owner-feedback.md) are recorded separately. The original six directions and their PDF remain unchanged; this feedback is not final approval of either full system.
+
 ## PDF Review Edition
 The [41-page PDF companion](Global-Trading-Design-System-Review.pdf) presents every direction in both light and dark modes using three pages per theme: identity/website composition, foundations/working components, and interaction language/identity logic. It also includes a cover/index, six-way comparison, all 132 color/material values, representative product finish/detail-dialog states, filtering/input/switch feedback, and review notes. Navigation bookmarks organize directions and themes.
 

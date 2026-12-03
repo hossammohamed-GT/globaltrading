@@ -1,0 +1,40 @@
+# Design Direction — Owner Feedback
+
+| Field | Value |
+|---|---|
+| Record | GT-DES-FEEDBACK-01 |
+| Subject | Color and visual-comfort feedback on directions 02 and 03 |
+| Status | Preference recorded; refinement proposed; no final system selected |
+| Reviewed artifacts | Six-direction HTML explorer and its PDF review edition |
+
+## 1. Owner's Observations
+- **02 Porcelain Atelier, dark:** appreciated for its simplicity, visual lightness, and comfortable appearance.
+- **03 Orbital Blue, dark:** appreciated for carrying a recognizable logo-related blue into dark mode and therefore expressing the brand more strongly; the overall dark treatment did not feel as comfortable to the owner.
+- **02 Porcelain Atelier, light:** preferred for visual comfort.
+
+These are the owner's qualitative visual preferences, not measured accessibility or medical findings. The feedback concerns color treatment and perceived visual weight. It does not independently approve direction 02's typography, composition, component geometry, motion, or every other system decision, and it does not approve direction 03 as a whole.
+
+## 2. Proposed Refinement
+**Working description: Porcelain Atelier calm with stronger Global Trading blue recognition.** This is a refinement hypothesis, not a seventh approved system or a final palette.
+
+| Area | Proposed treatment | Reason |
+|---|---|---|
+| Light canvas and reading surfaces | Retain direction 02's quiet porcelain/neutral character | Preserve the light-mode quality the owner prefers |
+| Dark canvas and panels | Start from direction 02's neutral dark layers rather than direction 03's broadly blue atmosphere | Preserve a calmer working/reading environment |
+| Brand expression | Concentrate logo-related blue in primary actions, selected states, focus treatment, key lines, and a small number of identity moments | Make the brand recognizable without tinting every surface blue |
+| Large blue gradients and glow | Reduce their area, intensity, and frequency in the proposed refinement | Investigate the owner's discomfort without assuming a single proven cause |
+| Text and hierarchy | Test softer light foregrounds and clear hierarchy while maintaining verified contrast | Avoid replacing visual intensity with illegibility |
+| Glass and motion | Retain them as separate design preferences; tune intensity and placement independently | Comfortable color treatment does not imply rejecting the immersive reference brief |
+
+Do not simply paste direction 03's saturated atmosphere or its entire dark palette onto direction 02. Blue is not required on every background to sustain branding. The original supplied logo remains unchanged. Any candidate accent values must be chosen and tested as interface derivatives, not presented as an approved exact brand-color standard.
+
+## 3. Proposed Next Review
+Prepare a focused visual comparison, after confirmation to refine the preview:
+1. Original direction 02 as the baseline.
+2. A neutral-dark refinement with restrained brand-blue accents.
+3. If useful, a slightly stronger brand-accent variant without restoring the large blue atmospheric treatment.
+
+Show the same hero, product card, dense administration surface, text states, and both themes so that the owner can judge comfort and branding under comparable conditions. Preserve the original six-direction HTML and PDF as the historical review baseline; do not silently mark them as updated or selected.
+
+## 4. Approval Boundary
+No refined HTML/PDF, new color values, final direction approval, or application implementation is implied by recording this feedback. Exact palette, expression level, typography, component foundation, theme behavior, accessibility evidence, and performance budgets remain subject to their appropriate design and requirements decisions.

@@ -31,6 +31,11 @@ Six proposed systems are now available for comparison and selection. This docume
 
 The library contains more than 20 distinct reference places even after excluding restricted/failed sources and duplicate publisher pages. Gallery overviews and documentation sections were reviewed at the depth described in each record; individual gallery sites and full libraries have not been audited.
 
+## Latest Owner Feedback
+The owner prefers direction **02 Porcelain Atelier** for light-mode comfort and its simple, visually lighter dark treatment. Direction **03 Orbital Blue** is valued for stronger logo-related blue recognition in dark mode, but its overall dark treatment felt less comfortable. This is color-treatment feedback, not final approval of either complete system.
+
+See the [feedback and proposed refinement record](owner-feedback.md). The proposed next step is direction 02's calm neutral foundation with more intentional, localized brand-blue accents—not direction 03's entire blue atmosphere. Existing HTML/PDF files remain the original six-direction baseline; no refined visual variant has yet been created.
+
 ## Current Recommendation
 Develop a bespoke Global Trading identity on top of a small semantic-token model, with independently mapped light/dark themes. Explore restrained glass for navigation and transient layers, solid surfaces for technical product content and administration, and an expressive but bounded motion language for public storytelling.
 
