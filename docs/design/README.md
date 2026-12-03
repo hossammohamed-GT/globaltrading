@@ -2,8 +2,8 @@
 
 | Field | Value |
 |---|---|
-| Stage | Pre-design research and recommendations |
-| Revision | 1.1 |
+| Stage | Research and owner-authorized design-direction exploration |
+| Revision | 1.2 |
 | Date | 2026-12-02 |
 | Approval | Visual direction, component foundation, and implementation not yet approved |
 
@@ -15,6 +15,12 @@
 - Framework constraints remain Angular, Laravel, and MySQL; production must not require a Node.js runtime.
 
 The website-language decision does not independently settle staff-interface language. That narrower administrative question remains in the SRS decision register. Research examples below assume English labels without proposing an Arabic administrative interface.
+
+## Interactive Design Directions
+- **[Open the six-direction HTML explorer](design-system-explorer.html)**
+- [Review guide, brand basis, and color mappings](design-system-directions.md)
+
+Six proposed systems are now available for comparison and selection. This documentation prototype does not change the application or constitute approval of a final Design System. The earlier research remains the evidence base.
 
 ## Research Documents
 1. [Annotated Reference Library](reference-library.md) — 50 records, preserving all 15 owner-supplied URLs. Coverage distinguishes section/text reviews, limited extracts, and access/retrieval failures.
@@ -29,11 +35,11 @@ Develop a bespoke Global Trading identity on top of a small semantic-token model
 
 The owner has additionally identified Active Theory as the leading reference for a connected, expressive public experience and perceived smoothness, with Unseen and its delivered work also emphasized. Explore this ambition alongside the earlier restrained direction; the new references are not a final visual selection or measured performance results. See the [focused showcase study](immersive-showcase-references.md).
 
-This is a recommendation, not an approved palette or finished Design System. No component package, motion engine, font, or third-party service has been selected or installed.
+The six-direction explorer now makes these alternatives concrete for owner selection. This remains a recommendation, not an approved palette or finished production Design System. No component package, motion engine, font, or third-party service has been selected or installed.
 
 ## Proposed Sequence
 1. Confirm brand assets, staff-language scope, theme behavior, and candidate quality budgets.
-2. Compare two visual directions on the same representative page types, after authorization to begin visual exploration.
+2. Review the six delivered HTML directions, select a preferred identity, and refine it against the representative public and administration tasks.
 3. Validate contrast, keyboard behavior, reduced motion, variable imagery, and low-end-device behavior.
 4. Approve a direction and document tokens, components, states, responsive rules, and interaction specifications.
 5. After explicit SRS approval and implementation authorization, evaluate the chosen Angular foundation and measure representative interactions and bundles before broader adoption.

@@ -11,13 +11,15 @@
 ## Baseline
 SRS revision 0.4 incorporates the confirmed first-release scope: the public website, LUFLY integration, complete DEANTE catalog administration, and unified administration of these capabilities. The public website is confirmed English-only and left-to-right; both light and dark interface modes are required. Staff-interface language remains a separate decision. The complete requirements baseline remains subject to owner approval.
 
-## UI Design Research
+## UI Design Research and Direction Selection
+- **[Interactive Design System Explorer — six directions](design/design-system-explorer.html)**
+- [Direction Review Guide](design/design-system-directions.md)
 - [Research Overview](design/README.md)
 - [50-Reference Annotated Library](design/reference-library.md)
 - [Design Findings and Options](design/design-findings.md)
 - [Immersive and Product Showcase References](design/immersive-showcase-references.md)
 
-Research precedes visual-system selection and does not authorize application implementation.
+Research and the owner-authorized HTML direction preview support visual-system selection; neither authorizes application implementation.
 
 ## Repository Guidance
 Formal specification documents and diagram annotations use English. Application implementation and explanatory documentation are maintained separately. Internal working instructions and technical verification records are not part of the formal SRS publication.
