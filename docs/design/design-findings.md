@@ -188,3 +188,9 @@ Both options must support light/dark modes, English public content, truthful tec
 - Accessibility checklist, theme/browser/device matrix, and reviewed performance budgets.
 
 Research is complete enough to discuss these choices; it is not a claim that the Design System or application has already been built.
+
+
+## 11. Additional Owner-Selected Experiential References
+The owner has supplied ten further sites, with particular emphasis on Active Theory's interconnected experience and perceived smoothness, and on Unseen including its delivered work. The [focused showcase collection](immersive-showcase-references.md) preserves every supplied URL, adds three related suggestions and two supporting discovery pages, and records review coverage and failures explicitly.
+
+These references raise the creative ambition for public storytelling and continuity without selecting a specific rendering technique or replacing catalog usability and performance gates. A distinctive connected flagship exploration should be compared with the earlier visual directions before choosing the final expression level. The expanded main library now contains 50 records. No live-motion review or performance benchmark is implied by this update.

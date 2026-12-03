@@ -3,15 +3,17 @@
 | Field | Value |
 |---|---|
 | Document | GT-DES-REF |
-| Revision | 1.0 |
+| Revision | 1.1 |
 | Review date | 2026-12-02 |
 | Purpose | Evidence and inspiration for the Global Trading UAE visual design system |
-| Coverage | 35 references; all five owner-supplied URLs preserved |
+| Coverage | 50 references; all 15 owner-supplied URLs preserved |
 
 ## 1. Reference Classification
-Official standards, platform documentation, and first-party design-system guidance support technical decisions. Case studies and galleries support visual exploration only. Review status describes the accessible page or selected sections, not a complete audit of each site. Gestalt is retained but access was restricted.
+Official standards, platform documentation, and first-party design-system guidance support technical decisions. Case studies, portfolio sites, and galleries support visual exploration only. Review status describes accessible content or selected sections, not a complete audit of a site. Gestalt is access-restricted; Active Theory and Igloo returned retrieval errors. Failed retrieval does not establish the site's availability or performance in a normal browser.
 
-Each entry preserves the original address, the observed destination, an independent summary, and a project-specific application. These records preserve useful context if an external link changes; they do not guarantee future availability of the source. [Structured register](reference-library.json).
+Each entry preserves the original address, the observed destination where available, an independent summary, and a project-specific application. For failed retrievals the original address is retained, with resolution explicitly unverified. These records preserve context if a link changes; they do not guarantee future availability. [Structured register](reference-library.json).
+
+The new owner-selected experiential sites, similar references, and proposed review priorities are grouped in [Immersive and Product Showcase References](immersive-showcase-references.md). Text extraction does not validate animation, visual appearance, frame rate, or Core Web Vitals. Live browser interaction and performance measurements remain pending.
 
 ## 2. Index
 | ID | Reference | Classification | Origin |
@@ -51,6 +53,21 @@ Each entry preserves the original address, the observed destination, an independ
 | [R-33](#r-33) | [Web Vitals](https://web.dev/articles/vitals) | Browser-performance guidance | Research |
 | [R-34](#r-34) | [WCAG 2.2: Non-text Contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html) | Accessibility criterion explanation | Research |
 | [R-35](#r-35) | [Design Tokens Format Module 2025.10](https://www.designtokens.org/tr/2025.10/format/) | Community specification | Research |
+| [R-36](#r-36) | [Active Theory](https://activetheory.net/) | Experiential and product inspiration | Owner |
+| [R-37](#r-37) | [Unseen Studio](https://unseen.co/) | Experiential and product inspiration | Owner |
+| [R-38](#r-38) | [Dogstudio](https://dogstudio.co/) | Experiential and product inspiration | Owner |
+| [R-39](#r-39) | [makemepulse](https://www.makemepulse.com/) | Experiential and product inspiration | Owner |
+| [R-40](#r-40) | [Immersive Garden](https://immersive-g.com/) | Experiential and product inspiration | Owner |
+| [R-41](#r-41) | [Apple AirPods Pro](https://www.apple.com/airpods-pro) | Experiential and product inspiration | Owner |
+| [R-42](#r-42) | [Porsche Egypt](https://www.porsche.com/middle-east/_egypt_/) | Experiential and product inspiration | Owner |
+| [R-43](#r-43) | [Igloo Inc.](https://www.igloo.inc/) | Experiential and product inspiration | Owner |
+| [R-44](#r-44) | [Lando Norris](https://landonorris.com/) | Experiential and product inspiration | Owner |
+| [R-45](#r-45) | [Waaark / wrk](https://waaark.com/) | Experiential and product inspiration | Owner |
+| [R-46](#r-46) | [Lusion](https://www.lusion.co/) | Experiential and product inspiration | Research |
+| [R-47](#r-47) | [Resn](https://www.resn.co.nz/) | Experiential and product inspiration | Research |
+| [R-48](#r-48) | [Aristide Benoist](https://www.aristidebenoist.com/) | Experiential and product inspiration | Research |
+| [R-49](#r-49) | [Active Theory V6 — Awwwards listing](https://www.awwwards.com/sites/active-theory-v6) | Supporting discovery reference | Research |
+| [R-50](#r-50) | [Unseen Studio — Projects](https://unseen.co/projects/) | Supporting discovery reference | Research |
 
 ## 3. Annotated References
 
@@ -438,3 +455,168 @@ Each entry preserves the original address, the observed destination, an independ
 - **Review status:** Status, introduction, and terminology reviewed.
 - **Finding:** A stable community-group report defines an exchange format for named design values and references; it is not a W3C Recommendation.
 - **Global Trading application:** Use interoperable token concepts in the design specification; choose export tooling only after the design and implementation process are approved.
+
+<a id="r-36"></a>
+
+### R-36 — Active Theory
+
+- **Publisher:** Active Theory.
+- **Original URL:** <https://activetheory.net/>
+- **Observed destination:** Unverified; original URL retained in the structured register.
+- **Review status:** Retrieval failed: HTTP 500; live interaction not reviewed.
+- **Finding:** The owner identifies this as the leading reference for an interconnected experience and reports smooth interaction on their device. Direct page retrieval failed; the separate Awwwards V6 listing is historical secondary context only.
+- **Global Trading application:** Prioritize continuity between navigation, scenes, and content in a later browser review. Preserve the ambition for immersive public storytelling without assuming a rendering stack or verified performance result.
+
+<a id="r-37"></a>
+
+### R-37 — Unseen Studio
+
+- **Publisher:** Unseen Studio.
+- **Original URL:** <https://unseen.co/>
+- **Observed destination:** <https://unseen.co/>
+- **Review status:** Homepage text/links reviewed; live motion not tested.
+- **Finding:** Extracted content exposes entry with or without audio, selected projects, and Branding, Digital, Motion, and Experiment categories. Project detail content was not exposed by the extracted project index.
+- **Global Trading application:** Study a coherent brand/digital/motion language and the studio's delivered projects, not only its homepage. Keep audio optional and do not make catalog access depend on an entrance interaction.
+
+<a id="r-38"></a>
+
+### R-38 — Dogstudio
+
+- **Publisher:** Dogstudio.
+- **Original URL:** <https://dogstudio.co/>
+- **Observed destination:** <https://dogstudio.co/>
+- **Review status:** Homepage content and case links reviewed; live motion not tested.
+- **Finding:** The homepage presents a showreel, sound toggle, studio navigation, and featured case studies spanning art, design, and technology.
+- **Global Trading application:** Study expressive identity and a strong case-study narrative for Global Trading projects and brand stories. Do not infer accessibility or rendering cost from extracted text.
+
+<a id="r-39"></a>
+
+### R-39 — makemepulse
+
+- **Publisher:** makemepulse.
+- **Original URL:** <https://www.makemepulse.com/>
+- **Observed destination:** <https://www.makemepulse.com/>
+- **Review status:** Homepage opening sections and project links reviewed; live motion not tested.
+- **Finding:** The opening content links immersive, commerce, and game projects and describes combining aesthetics with lightweight creative technology. This description is a studio claim, not benchmark evidence.
+- **Global Trading application:** Investigate how selected delivered projects balance presentation and task intent. Commerce cases are references for product discovery only, not authorization to add checkout, AI shopping, or games to V1.
+
+<a id="r-40"></a>
+
+### R-40 — Immersive Garden
+
+- **Publisher:** Immersive Garden.
+- **Original URL:** <https://immersive-g.com/>
+- **Observed destination:** <https://immersive-g.com/>
+- **Review status:** Homepage content and project links reviewed; media not played.
+- **Finding:** The extracted portfolio includes luxury-brand web experiences, corporate projects, e-shop cases, videos, and links to 3D assets.
+- **Global Trading application:** Use the linked luxury/product campaigns to study sequencing and material presentation. Video and model links do not establish how the live experience renders or performs; request assets only through approved rights and sources.
+
+<a id="r-41"></a>
+
+### R-41 — Apple AirPods Pro
+
+- **Publisher:** Apple.
+- **Original URL:** <https://www.apple.com/airpods-pro>
+- **Observed destination:** <https://www.apple.com/airpods-pro/>
+- **Review status:** Opening product/highlight/detail sections reviewed; live motion not tested.
+- **Finding:** The observed page presents AirPods Pro 3 through a product hero, feature highlights, close-up detail imagery, and supporting explanations. The original URL is preserved despite the trailing-slash destination.
+- **Global Trading application:** Study benefit-to-detail hierarchy and a clear progression from a hero product to technical evidence. Apply to authorized DEANTE/LUFLY content without copying Apple assets or implying identical animation behavior.
+
+<a id="r-42"></a>
+
+### R-42 — Porsche Egypt
+
+- **Publisher:** Porsche.
+- **Original URL:** <https://www.porsche.com/middle-east/_egypt_/>
+- **Observed destination:** <https://www.porsche.com/middle-east/_egypt_/>
+- **Review status:** Regional homepage content and model links reviewed; live motion not tested.
+- **Finding:** The regional page combines a campaign hero, model families, concise distinctions, exploration links, and further brand/discovery content. Extracted media descriptions include a moving-image banner and fallback imagery.
+- **Global Trading application:** Study premium family/variant discovery and the transition from editorial imagery to structured products. Vehicle configuration, inventory, regional settings, and commerce features are not automatically part of Global Trading scope.
+
+<a id="r-43"></a>
+
+### R-43 — Igloo Inc.
+
+- **Publisher:** Igloo Inc..
+- **Original URL:** <https://www.igloo.inc/>
+- **Observed destination:** Unverified; original URL retained in the structured register.
+- **Review status:** Retrieval failed: HTTP 500; live interaction not reviewed.
+- **Finding:** Retained as an owner-selected immersive reference. Page retrieval failed, so no site-specific visual, interaction, or implementation conclusion is asserted.
+- **Global Trading application:** Queue a browser review of composition, transitions, navigational clarity, and fallback behavior before deriving any specific pattern. Do not treat retrieval failure as evidence of poor real-user performance.
+
+<a id="r-44"></a>
+
+### R-44 — Lando Norris
+
+- **Publisher:** Lando Norris.
+- **Original URL:** <https://landonorris.com/>
+- **Observed destination:** <https://landonorris.com/>
+- **Review status:** Opening homepage, navigation, story, and helmet sections reviewed; live motion not tested.
+- **Finding:** Extracted content includes On Track/Off Track navigation, a photographic story, a helmet collection, and interaction prompts including tap to lock and back to scroll.
+- **Global Trading application:** Study continuity between identity, editorial sections, and collection presentation. Evaluate scroll/orientation interactions critically rather than importing them into keyboard, landscape, or catalog journeys by default.
+
+<a id="r-45"></a>
+
+### R-45 — Waaark / wrk
+
+- **Publisher:** Waaark.
+- **Original URL:** <https://waaark.com/>
+- **Observed destination:** <https://waaark.com/>
+- **Review status:** Homepage navigation text reviewed; limited extraction; live motion not tested.
+- **Finding:** The extracted homepage presents Works, Vision, and Studio routes with a concise description of custom-designed websites; animated behavior is not established by this extraction.
+- **Global Trading application:** Queue focused inspection of route continuity, typography, and navigation. Use delivered work as an additional discovery route, not as already audited examples.
+
+<a id="r-46"></a>
+
+### R-46 — Lusion
+
+- **Publisher:** Lusion.
+- **Original URL:** <https://www.lusion.co/>
+- **Observed destination:** <https://lusion.co/>
+- **Review status:** Homepage overview and featured project links reviewed; live motion not tested.
+- **Finding:** The studio explicitly presents 3D visual storytelling, motion, interactive brand experiences, and featured projects including Porsche: Dream Machine.
+- **Global Trading application:** A close additional reference for integrated 3D/product storytelling. Review the linked work and its controls separately; descriptive claims of technical seamlessness are not measured performance.
+
+<a id="r-47"></a>
+
+### R-47 — Resn
+
+- **Publisher:** Resn.
+- **Original URL:** <https://www.resn.co.nz/>
+- **Observed destination:** <https://www.resn.co.nz/>
+- **Review status:** Minimal homepage text extracted; live motion not tested.
+- **Finding:** The available extract exposes Discover, Showreel, Audio, and project-view controls but does not reveal enough content to assess visual execution.
+- **Global Trading application:** Retain as a related experiential reference for later browser review. Do not derive technical, accessibility, or performance claims from the limited extract.
+
+<a id="r-48"></a>
+
+### R-48 — Aristide Benoist
+
+- **Publisher:** Aristide Benoist.
+- **Original URL:** <https://www.aristidebenoist.com/>
+- **Observed destination:** <https://aristidebenoist.com/>
+- **Review status:** Selected portfolio listings reviewed; linked experiences not reviewed.
+- **Finding:** Portfolio records distinguish project type, development/motion roles, and client context, including promotional, ecommerce, furniture, and architecture work.
+- **Global Trading application:** Explore focused examples of transitions and product/editorial composition. Select specific cases for later review rather than treating all listed projects as assessed implementations.
+
+<a id="r-49"></a>
+
+### R-49 — Active Theory V6 — Awwwards listing
+
+- **Publisher:** Awwwards.
+- **Original URL:** <https://www.awwwards.com/sites/active-theory-v6>
+- **Observed destination:** <https://www.awwwards.com/sites/active-theory-v6>
+- **Review status:** Opening listing, description, and element links reviewed; secondary historical source.
+- **Finding:** The listing identifies the V6 edition and links navigation, project information, contact, and particle-effect highlights. It is dated February 2024 and may not represent the current live site.
+- **Global Trading application:** Supporting discovery route for R-36, not a substitute for current-site browser review. Award scores and technology descriptions are not performance or accessibility certification.
+
+<a id="r-50"></a>
+
+### R-50 — Unseen Studio — Projects
+
+- **Publisher:** Unseen Studio.
+- **Original URL:** <https://unseen.co/projects/>
+- **Observed destination:** <https://unseen.co/projects/>
+- **Review status:** Project index text reviewed; detailed project content not exposed.
+- **Finding:** The index exposes Branding, Digital, Motion, and Experiment filters, but the retrieved content does not identify detailed project records for individual review.
+- **Global Trading application:** Preserve an explicit route to the owner-requested delivered-work research. Record specific case URLs and observations only after they are accessible and actually reviewed.

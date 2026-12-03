@@ -13,8 +13,9 @@ SRS revision 0.4 incorporates the confirmed first-release scope: the public webs
 
 ## UI Design Research
 - [Research Overview](design/README.md)
-- [35-Reference Annotated Library](design/reference-library.md)
+- [50-Reference Annotated Library](design/reference-library.md)
 - [Design Findings and Options](design/design-findings.md)
+- [Immersive and Product Showcase References](design/immersive-showcase-references.md)
 
 Research precedes visual-system selection and does not authorize application implementation.
 

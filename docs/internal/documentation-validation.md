@@ -35,3 +35,10 @@ The owner has confirmed the V1 scope, English formal-document language, English-
 - Whitespace checks passed. Research recommendations, timing ranges, and candidate performance budgets are not implementation measurements or approved business commitments.
 
 The reference library records selected documentation sections, overview pages, or gallery listings, not complete site audits. No gallery example, component library, glass effect, or animation has undergone an application benchmark in this change. Existing browser/print/Mermaid validation limitations remain applicable.
+
+## Experiential Reference Expansion Verification
+- Expanded the design library from 35 to 50 unique reference IDs and original URLs; all 15 owner-supplied URLs are retained, including the ten new experiential/product sites exactly as supplied.
+- Added a focused showcase collection and checked links from the documentation index, design overview, findings, and reference register.
+- Verified JSON/Markdown record agreement and local Markdown targets/anchors. Existing SRS validation and whitespace checks passed; no application/dependency files changed.
+- New review coverage is explicitly limited to extracted homepage sections, navigation, or portfolio listings. Active Theory and Igloo returned HTTP 500 on retrieval; Resn and Waaark exposed limited content. The separate Active Theory V6 listing is historical secondary evidence, not a review of the current live experience.
+- The owner's smoothness observation remains qualitative feedback. No live-browser motion, visual, accessibility, or performance audit was performed for these additions.

@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Stage | Pre-design research and recommendations |
-| Revision | 1.0 |
+| Revision | 1.1 |
 | Date | 2026-12-02 |
 | Approval | Visual direction, component foundation, and implementation not yet approved |
 
@@ -17,14 +17,17 @@
 The website-language decision does not independently settle staff-interface language. That narrower administrative question remains in the SRS decision register. Research examples below assume English labels without proposing an Arabic administrative interface.
 
 ## Research Documents
-1. [Annotated Reference Library](reference-library.md) — 35 records across 31 destination hosts, including all five owner-supplied URLs; 34 accessible page/section reviews and one access-restricted source.
+1. [Annotated Reference Library](reference-library.md) — 50 records, preserving all 15 owner-supplied URLs. Coverage distinguishes section/text reviews, limited extracts, and access/retrieval failures.
 2. [Structured Reference Register](reference-library.json) — original and observed destination URLs, classification, review status, findings, and project application.
 3. [Design Findings and Options](design-findings.md) — themes, color semantics, glass, animation, accessibility, Angular candidates, and decision gates.
+4. [Immersive and Product Showcase References](immersive-showcase-references.md) — all ten newly supplied experiential/product sites, three related suggestions, supporting discovery links, the owner’s Active Theory continuity brief, and a browser-review plan.
 
-The library contains more than 20 distinct reference places even after excluding the restricted Gestalt source and duplicate publisher pages. Gallery overviews and documentation sections were reviewed at the depth described in each record; individual gallery sites and full libraries have not been audited.
+The library contains more than 20 distinct reference places even after excluding restricted/failed sources and duplicate publisher pages. Gallery overviews and documentation sections were reviewed at the depth described in each record; individual gallery sites and full libraries have not been audited.
 
 ## Current Recommendation
 Develop a bespoke Global Trading identity on top of a small semantic-token model, with independently mapped light/dark themes. Explore restrained glass for navigation and transient layers, solid surfaces for technical product content and administration, and an expressive but bounded motion language for public storytelling.
+
+The owner has additionally identified Active Theory as the leading reference for a connected, expressive public experience and perceived smoothness, with Unseen and its delivered work also emphasized. Explore this ambition alongside the earlier restrained direction; the new references are not a final visual selection or measured performance results. See the [focused showcase study](immersive-showcase-references.md).
 
 This is a recommendation, not an approved palette or finished Design System. No component package, motion engine, font, or third-party service has been selected or installed.
 
