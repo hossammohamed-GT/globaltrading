@@ -1,86 +1,81 @@
-# النطاق وخطة الإصدارات والقرارات والمخاطر
+# Scope and Governance
 
-## 1. حالة الوثيقة والاعتماد
-- النسخة: **0.2 — حزمة SRS للمراجعة**.
-- المصدر: وصف المالك والمراجع المبينة في سجل المراجعة.
-- النطاق الوظيفي العام موثق؛ نطاق الإصدار الأول والتفاصيل التجارية المفتوحة **غير معتمدة بعد**.
-- كتابة الوثيقة كاملة الأقسام لا تعني حسم كل سؤال. البنود المفتوحة ليست تصريحات لبدء التنفيذ.
-- لم يُحدد جدول زمني أو ميزانية أو قدرة استضافة أو SLA نهائي.
+## 1. Business Scope
+The platform connects Global Trading UAE's public presence and multi-brand catalog with commercial and operational capabilities. It shall preserve traceability from customer requirements to approved products, commercial terms, supply quantities, documentation, and delivery outcomes as those capabilities are released.
 
-## 2. قرارات مؤكدة من المالك
-| الرمز | القرار | الأثر |
+## 2. Confirmed Version 1 Boundary
+| Area | Included capability | Boundary |
 |---|---|---|
-| DEC-01 | Laravel للباك وAngular للفرونت | API منفصل ومسؤوليات واضحة |
-| DEC-02 | MySQL على السيرفر | اختبار الترقيات على MySQL لا الاكتفاء بـ SQLite |
-| DEC-03 | لا Node runtime بالإنتاج؛ رفع build الفرونت | لا اعتماد على SSR runtime؛ SEO وبناء الصفحات يحتاجان قرارًا |
-| DEC-04 | الدومينان globaltradinguae.com وapi.globaltradinguae.com | HTTPS وضبط جلسات/أصول حسب الحل المعتمد |
-| DEC-05 | الحفاظ على البيانات بين الإصدارات | لا إعادة استيراد DB أو overwrite uploads، وترقيات مدروسة |
-| DEC-06 | لا كود قبل اكتمال واعتماد SRS | هذه الحزمة توثيق فقط |
-| DEC-07 | كل الشرح والتصميم والمراجع تحت docs، وتعليقات الكود قصيرة بالإنجليزية | لا إضافة مستندات شرح داخل التطبيق ولا نشر حزمة الوثائق |
-| DEC-08 | LUFLY API قراءة لمنتجات منشورة؛ SQL للفهم فقط؛ DEANTE محلي | فصل ملكية البيانات وعدم استيراد قاعدة LUFLY |
-| DEC-09 | بنية متعددة العلامات، وSOLID بصورة عملية | لا ربط النظام بعلامتين ثابتتين ولا تجريد زائد بلا داعٍ |
+| Public website | Company pages, brands, catalog, product families and variants, sectors and solutions, public project portfolios, technical library, and inquiries | Public project portfolios do not constitute internal operational project management |
+| LUFLY | Authorized published catalog integration, public presentation, source mapping, quality visibility, and integration oversight | Master data remains read-only; no direct source-database access or replication of unrelated source records |
+| DEANTE | Local brand and catalog management; categories, families, variants/SKUs, specifications, dimensions, materials, finishes, media, document associations, related products, publication, quality controls, and validated import | “Complete DEANTE” concerns catalog and content administration, not automatic inclusion of payment, procurement, or warehousing |
+| Unified administration | All included website and brand functions; content publication, technical-library revisions, inquiries, staff permissions, audit history, and role-based dashboards | LUFLY controls are limited to permitted local presentation and integration oversight; source master-data editing is prohibited |
+| Release controls | Static frontend deployment, secure Laravel/MySQL operation, environment separation, persistent-file protection, reviewed upgrades, backups, and health verification | Hosting capabilities and measurable service objectives require confirmation |
 
-## 3. أساس مقترح لـ Premium V1 — يحتاج توقيع Q-02
-**مقترح حدود البداية، لا قرار نيابة عن المالك:**
-- موقع الشركة وصفحات العلامات والقطاعات والحلول ومشروعات العرض.
-- كتالوج بعائلات وإصدارات مع بحث أساسي وصفحات منتج ومكتبة فنية عامة/مقيدة حسب حدود متفق عليها.
-- قراءة LUFLY بعقد معتمد وإدارة DEANTE محليًا.
-- استفسارات تواصل، ولوحة موظفين للمحتوى والمنتجات والملفات وصلاحيات أساسية وتدقيق.
-- تصميم متجاوب ولغات يعتمدها المالك وSEO ملائم للنشر الثابت.
-- متطلبات سلامة النشر وحفظ البيانات والأسرار والنسخ الاحتياطي التي تخص هذا الإصدار.
+Catalog import requirements IMP-01–03 and local product requirements CAT-01–07 are included in V1. Comparison and saved lists, CAT-08–09, remain in the subsequent commercial stage.
 
-**لا يدخل افتراضيًا:** RFQ بسلة، عروض وقبول ودفع وفواتير، بوابة عميل كاملة، مخزون حي موثوق، إدارة مشروعات تشغيلية، إنتاج وشراء وشحن وتسليم، مقارنات وقوائم محفوظة، bulk import متقدم، 3D، CRM/ERP/محاسبة، تطبيق موبايل أو صيانة. يمكن نقل أي منها إلى V1 بقرار نطاق وتبعيات ومعايير قبول، وليس بإلغاء المتطلبات.
-
-## 4. التبعيات والترتيب
-| الحزمة | التبعيات الرئيسية | ملاحظات |
+## 3. Subsequent Capabilities
+| Allocation | Capability | Principal dependencies |
 |---|---|---|
-| الكتالوج والمكتبة | هوية وأدوار وملكية بيانات وعقد LUFLY ومحتوى | قاعدة لاستخدامات الطلبات والمشروعات |
-| عروض وطلبات | كتالوج ثابت الهوية وقواعد مالية واعتمادات ومستندات | التوافر الدقيق يحتاج مخزونًا موثوقًا أو مراجعة يدوية معلنة؛ لا نعرض رقمًا حيًا وهميًا |
-| مخزون وتشغيل | SKUs ووحدات ومواقع وافتتاحي وحالات وقواعد حجز | موعد تنفيذه Q-05، وقد يلزم قبل قبول طلبات تشغيلية كثيرة |
-| مشروعات | كتالوج ووثائق ومراجعات وصلاحيات وعروض | اعتماد فني بشري؛ لا OCR/AI افتراضي |
-| توريد وتسليم | طلبات مؤكدة وتخصيص ومخزون واستلام | لا يؤجل تصميم الثوابت وإن تأجل التنفيذ |
-| بوابة عميل | ملكية حسابات وجهات وأدوار وبيانات المعاملات | روابط محدودة قد تلزم مبكرًا للعروض؛ نطاقها قرار منفصل |
-| Central Vacuum | منتجات متوافقة وقواعد فنية وأصول 3D | لا يعرقل إطلاق الموقع |
-| تكاملات مستقبلية | عقد مع كل نظام وملكية وتطابق وتسوية | ليست تكليفًا بكل التكاملات مرة واحدة |
+| P2 | Commercial requests, prices, quotation revisions, customer decisions, order confirmation, payments, and commercial documents; advanced comparison and saved lists | Stable catalog identities, approved financial rules, permissions, reliable availability review |
+| P3 | Customer accounts and workspaces, private transaction visibility, document review, and notifications | Customer/organization ownership model and established transaction records |
+| P4 | Central Vacuum exploration, preliminary configuration, recommendations, and estimated BOM | Approved technical rules, compatible products, and suitable model assets |
+| P5 | External integrations and expanded automation | Named target systems, ownership rules, reconciliation, and approved contracts |
+| OPS | Warehouses, inventory, internal project workflows, procurement, production, inbound logistics, and delivery execution | Release placement requires an explicit business decision; some capabilities may be prerequisites for later commercial operation |
 
-الخريطة الأصلية ذات خمس مراحل محفوظة في الملف التعريفي؛ هذا الجدول يوضح التبعيات والفجوات ولا يستبدلها بخطة معتمدة.
+Limited customer decision access may be needed before the full portal. Its allocation and security requirements shall be approved with the corresponding commercial function.
 
-## 5. خارج النطاق ما لم يُعتمد تغيير
-- بناء ERP أو نظام محاسبي/رواتب/موارد بشرية كامل.
-- بوابات مستقلة للمصنع أو المورد أو شركات الشحن دون طلب محدد.
-- كتابة بيانات LUFLY أو نسخ مستخدميه أو مخزونه إلى Global.
-- تطبيق جوال أصلي أو إدارة صيانة وخدمة ما بعد البيع لمجرد ذكرها في ملف الشركة.
-- فحص هندسي نهائي أو اختراع أداء/منحنيات أو توليد Shop Drawings معتمدة ذاتيًا.
-- ضمان تحديث لحظي أو zero-downtime أو توافق قانوني شامل دون متطلبات ووسائل تحقق.
+## 4. Explicit Exclusions
+Unless approved through change control, the scope does not include:
+- A complete ERP, general ledger, payroll, or human-resources system.
+- A native mobile application or maintenance/service-management system.
+- Independent factory, supplier, consultant, or carrier portals.
+- Editing LUFLY master data or importing its user, customer, or operational database into Global Trading.
+- Automatically certified engineering equivalence, manufactured performance values, or approved installation drawings generated without specialist review.
+- Unspecified CRM, ERP, accounting, tax, or logistics integrations.
+- Guaranteed real-time synchronization, zero-downtime releases, or service levels not supported by approved requirements and hosting capability.
 
-## 6. سجل المخاطر
-| المعرّف | الخطر | الأثر | الإجراء وصاحب القرار المقترح |
+## 5. Baseline Decisions
+| ID | Decision | Requirement impact |
+|---|---|---|
+| DEC-01 | Laravel backend and Angular frontend | Separate presentation, business behavior, and API responsibilities |
+| DEC-02 | MySQL production database | Database behavior and upgrade tests shall use a compatible MySQL environment |
+| DEC-03 | No production Node.js runtime | Frontend build occurs outside production; indexing and content-refresh strategy must support static hosting |
+| DEC-04 | Public host `globaltradinguae.com`; API host `api.globaltradinguae.com` | HTTPS, session, origin, and routing controls apply to both hosts |
+| DEC-05 | Persistent business data and uploaded files must survive version changes | Reviewed upgrades, separate persistent storage, and no destructive reset deployment |
+| DEC-06 | SRS approval precedes application implementation | Documentation changes do not authorize implementation |
+| DEC-07 | Documentation and design references remain under `docs/` | Application deployment excludes reference and explanatory materials |
+| DEC-08 | LUFLY published data is externally owned and read-only; DEANTE is locally managed | Source-specific authorization and data-ownership controls |
+| DEC-09 | Multi-brand design and pragmatic SOLID principles | Defined domain responsibilities and replaceable integration boundaries |
+| DEC-10 | V1 includes the public website, LUFLY integration, complete DEANTE catalog, and their unified administration | V1 allocation is confirmed; it is no longer an unresolved release-boundary proposal |
+| DEC-11 | Formal SRS and its publications shall use English | English Markdown, HTML, diagram annotations, and formal supporting records |
+
+## 6. Risk Register
+| ID | Risk | Consequence | Required response |
 |---|---|---|---|
-| R-01 | استضافة بلا CLI/cron/workers أو document root آمن | تعذر تشغيل وظائف وترقيات بأمان | فحص مبكر مع مزود الاستضافة؛ المالك/مسؤول التشغيل |
-| R-02 | SEO لمتجر static بمحتوى كثير التغير | فهرسة ناقصة أو أسعار/منتجات قديمة | قرار CSR/prerender وتجديد/إزالة الصفحات؛ المالك والتقني |
-| R-03 | API LUFLY غير موثق أو يتعطل | كتالوج ناقص أو IDs متغيرة | عقد وfreshness وفشل واختبارات؛ مسؤول المصدر |
-| R-04 | حجز وصرف متزامنان | بيع زائد أو رصيد غير صحيح | قواعد ذرية واختبارات سباق وتسوية؛ تشغيل وتقني |
-| R-05 | تضخم V1 | تأخر الإطلاق وتداخل الأنظمة | توقيع قائمة داخل/خارج وتبعيات؛ المالك |
-| R-06 | أرقام/مصطلحات الرسوم تُفهم كاعتماد | قرارات مالية وهندسية خاطئة | C-01 حتى C-12 وقاموس واعتماد مختص |
-| R-07 | مرفقات SQL أو مشاريع حساسة في Git/مجلد عام | تسريب بيانات | لا تكرار raw dumps، مراجعة وصول وتنقيح؛ مسؤول أمان |
-| R-08 | migration هدامة أو backup غير مجرب | فقد بيانات وتوقف | تجارب MySQL واستعادة وخطة expand/contract؛ التشغيل |
-| R-09 | عدم تحديد ضرائب وفواتير وردود | مستندات غير صحيحة أو نزاعات | مراجعة مالية وقانونية قبل إطلاق التجارة |
-| R-10 | تاريخ مستند يتغير بعد تحديث الكتالوج | اعتماد غير قابل للإثبات | snapshots ونسخ manifest واعتماد لكل إصدار |
-| R-11 | بيانات مخزون افتتاحي ناقصة | أرقام ظاهرها دقيق وغير موثوقة | نطاق حصر موثق ومؤشر موثوقية وخطة تدريجية |
-| R-12 | رسوم 3D ومطابقة تقنية بلا بيانات | توصيات مضللة وتكلفة مرتفعة | MVP مستقل وقواعد وبيانات تحقق ومراجعة بشرية |
+| R-01 | Hosting lacks required CLI, scheduled tasks, process support, or secure document-root control | Unsafe or unavailable deployment and background processing | Verify hosting capability before selecting operational mechanisms |
+| R-02 | Static product pages are not refreshed or indexed correctly | Outdated public information or poor discoverability | Approve indexing, rebuild, removal, and freshness policies |
+| R-03 | LUFLY API contract or identifiers change | Catalog gaps, duplicates, or broken references | Approve the source contract, mapping, error behavior, and compatibility tests |
+| R-04 | Concurrent reservations or duplicate dispatch | Overselling or incorrect stock | Enforce quantity integrity and test concurrency and retries |
+| R-05 | V1 is expanded implicitly into a full operational platform | Delayed delivery and uncontrolled dependencies | Apply the confirmed boundary and explicit change control |
+| R-06 | Illustrative reference values are treated as policy | Incorrect commercial or engineering outcomes | Require financial and technical approval of operative values |
+| R-07 | Sensitive reference or project files are publicly accessible | Confidentiality breach | Classify, restrict, and review stored and published materials |
+| R-08 | Destructive migration or untested backup | Data loss or extended outage | Rehearse MySQL upgrades, recovery, and compatible rollback procedures |
+| R-09 | Unapproved tax, invoice, or refund rules | Invalid documents or commercial disputes | Obtain finance and applicable legal review before commercial release |
+| R-10 | Issued documents change after source updates | Loss of approval evidence | Preserve transaction snapshots, document versions, and package manifests |
+| R-11 | Incomplete opening inventory is presented as reliable availability | Incorrect allocation commitments | Define verified opening scope and progressive reconciliation |
+| R-12 | Recommendations lack technical evidence | Unsafe or unsuitable product selection | Require verified compatibility, provenance, and specialist review |
 
-## 7. آلية تغيير المتطلبات
-طلب تغيير برمز CR ← سبب ومصدر ← متطلبات/رسومات/اختبارات متأثرة ← أثر نطاق وبيانات وأمان وتكلفة ووقت ← بدائل ← قرار مالك موثق ← تحديث نسخة الوثائق ومصفوفة التتبع. لا يُعتبر تعليق غير محسوم موافقة تنفيذ.
+## 7. Change Control
+A change request shall identify its origin, rationale, affected requirements, affected releases, data and migration implications, security and operational impact, acceptance changes, alternatives, and decision authority. Approved changes shall update the baseline revision and traceability matrix. Unapproved requests shall not alter implementation commitments.
 
-## 8. سجل التوقيع
-| البند | الحالة |
+## 8. Approval Record
+| Approval item | Status |
 |---|---|
-| مراجعة المالك للملف التعريفي | بانتظار المراجعة |
-| اعتماد نطاق V1 وموعد أنظمة OPS | لم يصدر |
-| اعتماد قواعد المال والصلاحيات واللغات والبيانات | لم يصدر |
-| تحقق الاستضافة وSEO وLUFLY | غير مكتمل |
-| اعتماد NFR ومعايير القياس والاسترجاع | لم يصدر |
-| إغلاق الحواجز أو استبعاد الوظائف التابعة لها صراحةً | لم يتم |
-| اعتماد SRS النهائي والسماح ببدء التنفيذ | **لم يصدر — لا تنفيذ** |
-
-قد تُؤجل تفاصيل مرحلة مستقبلية بشرط اعتماد حدودها وعدم تأثيرها على سلامة الإصدار الحالي. في غياب هذا القرار لا نعلن اكتمال الاعتماد.
+| V1 website, LUFLY, DEANTE, and unified administration boundary | Confirmed by the owner |
+| Formal documentation language | English confirmed by the owner |
+| Launch languages, visibility rules, source-service parameters, and hosting capability | Pending |
+| Operational release allocation | Pending |
+| Financial and engineering policies for subsequent capabilities | Pending |
+| Measurable service and recovery objectives | Pending |
+| Complete SRS baseline and implementation authorization | Pending owner approval |

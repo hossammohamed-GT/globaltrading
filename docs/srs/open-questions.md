@@ -1,64 +1,56 @@
-# سجل الأسئلة والقرارات المفتوحة
+# Decision Register
 
-البنود التالية مفتوحة ما لم يُذكر خلاف ذلك، وليست افتراضات معتمدة. نناقشها على دفعات، ثم نوثق إجابة المالك وأثرها والمتطلبات المرتبطة بها. لا يلزم الإجابة عنها كلها مرة واحدة.
+## 1. Purpose and Status
+This register controls unresolved business parameters and service conditions. A decision shall record its authority, outcome, and affected requirements. A pending value shall not be replaced by an implementation assumption.
 
-## الدفعة الأولى — تحديد النطاق
-| المعرّف | السؤال | سبب أهميته |
+## 2. Resolved Scope Decisions
+| ID | Subject | Disposition |
 |---|---|---|
-| Q-01 | تم حسم مكان المرفقات: `DOCS/` على `origin/main` عند `4167622`. المراجعة الأولية موثقة في سجل المراجع؛ الحسم التجاري للتعارضات ما زال مطلوبًا. | المكان محسوم؛ المراجعة مفتوحة |
-| Q-02 | هل Premium V1 موقع وكتالوج واستفسارات فقط، أم يشمل طلب أسعار بسلة؟ وهل يشمل عروضًا واعتمادًا أو دفعًا؟ | تحديد رحلة قابلة للإطلاق ومنع إدخال المرحلة التجارية كلها ضمنيًا |
-| Q-03 | هل لغات V1 الإنجليزية والعربية؟ ما اللغة الافتراضية؟ وما سياسة المحتوى الناقص بإحدى اللغات؟ | المحتوى والهوية والروابط وSEO والاتجاهات |
-| Q-04 | هل تظهر الأسعار والمخزون للعامة، للعملاء المسجلين، لفئات محددة، أم لا تظهر في V1؟ | حماية البيانات وتحديد تجربة الكتالوج |
-| Q-05 | هل المخزون والمشروعات التشغيلية والتوريد والتسليم مطلوبون في أول تشغيل داخلي؟ وما ترتيبهم بعد V1 إن لم يكونوا ضمنه؟ | الخريطة الحالية لا تخصص لهم مرحلة صريحة |
+| Q-01 | Reference location | Reference documents are available in `DOCS/` on the repository's `main` branch. |
+| Q-02 | First-release scope | Confirmed: public visitor website, secured LUFLY integration, complete DEANTE catalog administration, and unified administration of these capabilities. Transactional quotation, payment, inventory, project operations, procurement, and delivery are not included automatically. |
+| DEC-11 | Formal documentation language | Confirmed: English throughout the SRS, Markdown publication, HTML publication, and diagram annotations. |
 
-## البيانات والمنتجات والتكامل
-- Q-06: هل LUFLY API متاح بالفعل؟ ما مالكه وعقده وحقوله وآلية توثيقه وحدوده؟ نحتاج وثائق منقحة لا أسرارًا.
-- Q-07: هل يُسمح بكاش لمنتجات LUFLY وملفاتها؟ ما الحد الأقصى لعمر البيانات؟ ما الذي يظهر عند فشل الخدمة أو سحب منتج من النشر؟ وكيف نحتفظ بمراجع المخزون ونسخ الطلبات التاريخية دون نسخ الكتالوج بالكامل؟
-- Q-08: من يملك أسعار وتوافر LUFLY لدى Global؟ وما صلاحيات تعديل البيانات المحلية المرتبطة بمنتج خارجي؟
-- Q-09: ما نطاق تفرد SKU: داخل العلامة أم المنصة؟ كيف تُربط العائلات والمتغيرات بالمصدر الخارجي؟
-- Q-10: ما عدد المنتجات والمتغيرات والصور والملفات المتوقع الآن وخلال ثلاث سنوات؟ وما أحجام وتكرار ملفات الاستيراد؟
-- Q-11: هل الاستيراد إضافة فقط أم تحديث أيضًا؟ كيف يُعالج التكرار والفشل الجزئي وإعادة المحاولة؟ وما مصير الصور القديمة؟
+## 3. Pending Decisions
+| ID | Decision required | Affected scope |
+|---|---|---|
+| Q-03 | Approve launch languages, default language, translation responsibility, and missing-translation fallback. | V1 public and administrative experience; WEB-05; NFR-LOC-01 |
+| Q-04 | Determine whether public or authenticated users may see prices, availability labels, or stock quantities. | V1 catalog presentation; later commercial visibility |
+| Q-05 | Allocate inventory, operational projects, production/procurement, and delivery to subsequent releases and identify prerequisites for commercial launch. | OPS roadmap; V1 boundary remains confirmed |
+| Q-06 | Approve the LUFLY API owner, availability, contract, authentication, authorized fields, publication rules, pagination, and service limits. | V1; INT-01/04 |
+| Q-07 | Approve caching permission, freshness interval, withdrawal handling, outage behavior, and historical reference retention for LUFLY. | V1; INT-02/03 |
+| Q-08 | Confirm ownership of local LUFLY-related commercial prices and permitted Global presentation fields. | V1 source boundary and later commercial operation |
+| Q-09 | Define SKU uniqueness across brands, stable source identity, code changes/reuse, and family-to-variant mapping. | V1 catalog and all downstream references |
+| Q-10 | Confirm initial and expected catalog volumes, images, file sizes, import row counts, and import frequency. | V1 performance, storage, and bulk import |
+| Q-11 | Approve import creation/update policy, duplicate handling, validation severity, partial failure, retry behavior, and image replacement. | V1 DEANTE administration; IMP-01–03 |
+| Q-12 | Define individual versus organization customers, company members and branches, delegated authority, guest lists, and claiming pre-account transactions. | Subsequent customer/commercial capabilities |
+| Q-13 | Approve markets, currencies, exchange rates, tax rules, inclusive/exclusive pricing, discount order, rounding, and customer price agreements. | Commercial release and any V1 public price display |
+| Q-14 | Approve quotation validity, revision eligibility, acceptance evidence, confirmation conditions, deposit schedules, and credit arrangements. | P2 commercial operations |
+| Q-15 | Select payment provider and define refund, dispute, event verification, and reconciliation responsibilities. | P2 payment |
+| Q-16 | Define amendment, cancellation, return, and replacement rights after acceptance, procurement, production, or dispatch. | Commercial and operational capabilities |
+| Q-17 | Confirm invoice authority, numbering, tax requirements, credit notes, and the relationship to any existing accounting system. | Commercial documents |
+| Q-18 | Define reservation start/expiry/release, shortage rules, units, conversions, batches, restrictions, count cut-offs, and opening balances. | Inventory and sourcing |
+| Q-19 | Approve staff roles, publication authority, approval thresholds, separation of duties, exceptional discounts, extra supply, adjustments, and partial-delivery authority. | V1 staff/publication controls; later business approvals |
+| Q-20 | Approve real factory/supplier/transport workflows, direct-to-customer delivery policy, rejection handling, and required proof of delivery. | Supply and delivery |
+| Q-21 | Define customer-visible source, milestone, shipping, date, pricing, and document information versus confidential internal information. | Customer tracking and portal |
+| Q-22 | Confirm matching scope, use of rules or AI, supported input formats, OCR requirements, evidence, and technical-review responsibilities. | Operational projects |
+| Q-23 | Approve quotation, datasheet, submittal, drawing, and PO examples and the company's drawing and approval terminology. | Technical and commercial documents |
+| Q-24 | Approve performance evidence, verification responsibilities, compatible Vacuum products, recommendation rules, routing limits, and BOM precision. | Performance documentation and P4 |
+| Q-25 | Verify PHP/MySQL versions, extensions, document roots, CLI, dependency delivery, scheduling, background processing, storage, resource limits, and deployment access. | V1 hosting and release readiness |
+| Q-26 | Approve public indexing, static rendering, URL conventions, rebuild triggers, content freshness, removal, and redirect behavior without production Node.js. | V1 SEO and catalog publication |
+| Q-27 | Approve staff authentication, MFA, session controls, guest-link lifetime/revocation, and additional verification for sensitive actions. | V1 staff security; later guest access |
+| Q-28 | Approve representative workload, performance and availability objectives, recovery objectives, monitoring, and incident ownership. | V1 quality and operations |
+| Q-29 | Approve personal-data collection, retention, deletion, storage jurisdiction, document protection, and relevant legal obligations. | All releases |
+| Q-30 | Select email service and define recipients, message volumes, delivery monitoring, and any mandatory launch integrations beyond LUFLY. | V1 inquiries and notifications |
+| Q-31 | Determine whether maintenance or a native mobile application has any separately authorized future scope. | Excluded unless approved; no V1 dependency |
+| Q-32 | Approve current contact details, company identity, logo usage, colors, typography, portfolio references, certificates, and publication rights. | V1 content and design |
+| Q-33 | Define inventory aging and valuation methods and whether financial valuation reports are required. | Inventory reporting; no method inferred from references |
 
-## العملاء والتجارة والمال
-- Q-12: هل العميل فرد أو شركة لها عدة مستخدمين وفروع وصلاحيات؟ كيف نربط معاملات موظف أُنشئت دون حساب بحساب لاحق بعد التحقق؟
-- Q-13: ما الأسواق والعملات والضريبة وسياسة شمول السعر والتقريب وسعر الصرف؟ هل توجد قوائم أسعار واتفاقات خاصة؟
-- Q-14: ما مدة صلاحية العرض وآلية نسخه وتعديله وقبوله؟ وما شروط تأكيد الطلب والعربون والأقساط والائتمان؟
-- Q-15: ما بوابة الدفع المقصودة ومتطلبات الاسترجاع والمطابقة المالية؟ لا نخزن بيانات البطاقات الحساسة في المنصة.
-- Q-16: ما حدود الإلغاء والتعديل والمرتجعات والاستبدال بعد الاعتماد والتصنيع والشحن؟ ومن يعتمدها؟
-- Q-17: هل الفواتير ضمن نظام محاسبي قائم أم تصدر من المنصة؟ ما متطلبات الترقيم والضريبة والإشعارات الدائنة المعتمدة؟
-
-## التشغيل والمخزون والمشروعات
-- Q-18: متى يبدأ الحجز ومتى ينتهي أو يُحرر؟ هل يسمح بالعجز/البيع الزائد؟ وما قواعد تحويل الوحدات والتالف والفحص والدفعات والجرد الافتتاحي؟
-- Q-19: من يوافق على التسليم الجزئي والكميات الإضافية وتسويات المخزون وتعديل الأسعار والخصومات؟ وما حدود كل صلاحية؟
-- Q-20: ما القوالب الواقعية للإنتاج والتوريد والشحن؟ هل يوجد تسليم مباشر من المورد للعميل دون المستودع؟ وهل يوجد إثبات تسليم أو رفض استلام؟
-- Q-21: ما معلومات المصدر والتوريد التي يُسمح للعميل برؤيتها تحديدًا، وما المعلومات الداخلية المخفية؟
-- Q-22: هل ترشيح المطابقات يعتمد على بحث وقواعد فقط أم خدمات AI لاحقًا؟ هل استخراج PDF/الصور/OCR مطلوب أم Excel فقط؟ وما جودة النتائج ومعيار مراجعتها؟
-- Q-23: ما نماذج عروض الأسعار والداتا شيت وTechnical Submittal والرسومات والموافقات؟ ما المصطلحات التي يعتمدها الفريق؟
-- Q-24: ما مصادر بيانات التدفق والأداء الموثقة؟ وما نطاق الدقة والمراجعة الهندسية لتجربة Central Vacuum وقائمة المواد؟
-
-## الاستضافة والأمان والجودة
-- Q-25: ما إمكانيات الاستضافة الفعلية: PHP وإضافاته وMySQL وdocument root وCLI وCron وworkers والتخزين وHTTPS وحدود الموارد؟
-- Q-26: ما أولويات SEO، وتكرار تغيير المنتجات، وآلية إعادة البناء والنشر المتاحة دون Node في الإنتاج؟
-- Q-27: ما الأدوار الفعلية؟ هل يلزم MFA للموظفين؟ ما مدة روابط الضيوف وإمكانية إلغائها والتحقق من الإجراءات الحساسة؟
-- Q-28: ما حدود الأداء والتزامن والتوفر المطلوبة؟ وما أقصى فقد بيانات ومدة استرجاع مقبولين؟ ومن يختبر النسخ الاحتياطية؟
-- Q-29: ما سياسة الاحتفاظ بالملفات والسجلات والبيانات الشخصية وحذفها، وما المتطلبات القانونية ومناطق تخزين البيانات؟
-- Q-30: ما قنوات الإشعارات والبريد وحجم الإرسال؟ وهل توجد تكاملات ملزمة بالفعل في أول إصدار؟
-
-## أسئلة أضافتها مراجعة المراجع
-- Q-31: هل خدمات الصيانة/ما بعد البيع أو تطبيق الموبايل المذكوران بملف الشركة القديم نطاق مطلوب فعلًا؟ يبقيان خارج النطاق دون اعتماد.
-- Q-32: ما بيانات التواصل والهوية والألوان والخطوط والمشروعات والشهادات المسموح بنشرها؟ بعض مواد 2024 تشير لدومين مختلف وتحتاج تحديثًا.
-- Q-33: ما طريقة حساب عمر وتقييم المخزون ونطاق التقرير المالي إن كان مطلوبًا؟ لا نعتمد FIFO أو متوسط تكلفة أو غيره من رسم مرجعي.
-
-## حواجز الاعتماد بحسب الوظيفة
-| النطاق | الأسئلة الحاجزة الرئيسية |
+## 4. Approval Dependencies
+| Release or function | Principal decision dependencies |
 |---|---|
-| V1 والمحتوى والكتالوج | Q-02/03/04/05/06/07/08/09/10/25/26/27/28/29/32، وباقي الأسئلة بقدر الوظائف المختارة |
-| الاستيراد | Q-10/11 وحدود رفع الملفات من Q-25 |
-| التجارة والدفع | Q-12/13/14/15/16/17/19/27/30 |
-| المخزون والتوريد والتسليم | Q-05/18/19/20/21/25/28/33 |
-| المشروعات والفني والتجربة | Q-22/23/24 وحدود العملاء والموافقات من Q-12/19 |
+| V1 website, catalogs, and unified administration | Q-03/04/06/07/08/09/10/11/19/25/26/27/28/29/30/32; Q-13 if prices are displayed |
+| Commercial operations | Q-12/13/14/15/16/17/19/27 |
+| Inventory and fulfillment | Q-05/18/19/20/21/25/28/33 |
+| Project and technical operations | Q-12/19/22/23/24 |
 
-الحاجز إما يُحسم أو تُستبعد الوظيفة التابعة له من الإصدار صراحةً؛ لا نسجل الإجابة الافتراضية كقرار.
-
-## سجل القرارات
-Q-01 حُسم تحديد مكانه من المالك، والمراجعة الأولية موثقة. باقي إجابات الأسئلة لم تصدر بعد. القرارات المؤكدة من المحادثة محفوظة في [النطاق والقرارات](scope-decisions-and-risks.md). اقتراحات الحلول والأهداف الرقمية في حزمة 0.2 ليست موافقات من المالك.
+A dependent capability shall have an approved decision, an explicitly accepted constraint, or an approved exclusion before implementation acceptance. Release placement is not reopened by an unresolved detail within an already confirmed V1 area.

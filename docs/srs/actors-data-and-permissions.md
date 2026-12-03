@@ -1,106 +1,106 @@
-# المستخدمون والمصطلحات والبيانات والصلاحيات
+# Actors, Data Ownership, and Permissions
 
-> مسودة 0.2. هذا نموذج أعمال مفاهيمي، **ليس مخطط SQL أو قرار تقسيم جداول**. الأدوار التالية مقترحة لتوزيع المسؤوليات، وتحتاج مطابقة الهيكل الفعلي للشركة.
-
-## 1. الأطراف
-| الطرف | الغرض | حدود الوصول |
+## 1. Actors and Responsibilities
+| Actor | Responsibility | Access boundary |
 |---|---|---|
-| زائر | تصفح واستفسار أو طلب احتياج بحسب الإصدار | المحتوى العام فقط |
-| عميل بحساب | إدارة معاملاته المسموح بها | متعلقاته فقط؛ علاقة الفرد بالشركة/الفروع تحتاج Q-12 |
-| عميل برابط | إجراء محدود على معاملة محددة | نطاق وعمر وتحقق محدد، ليس بديلًا عن حساب إدارة |
-| محرر محتوى | صفحات عامة ومشروعات تسويقية | لا أسعار عملاء ولا مخزون افتراضيًا |
-| مدير منتجات | كتالوج محلي وجودة بيانات وملفات | لا تعديل لأصل LUFLY |
-| مبيعات/طلبات | متطلبات وعروض وطلبات وتواصل | ضمن نطاق العملاء والحدود المالية الممنوحة |
-| مختص مشروعات | متطلبات ومطابقة ومستندات ورسومات | لا اعتماد نهائي نيابة عن العميل دون تفويض |
-| مشتريات/توريد | طلبات مصانع وموردين ومراحل وشحن وارد | لا تعديل إجمالي عرض معتمد |
-| أمين مستودع | استلام وفحص وتجهيز وصرف وجرد | التسويات الحساسة حسب اعتماد منفصل |
-| مسؤول توصيل | شحن صادر وتسليم وإثباته | لا تحويل dispatch إلى paid |
-| مالية/معتمد تجاري | تحقق دفعات/فواتير وحدود اعتماد حسب السياسة | لا تخزين بيانات بطاقة أو تغيير تاريخ بلا أثر |
-| مدير/معتمد | موافقات واستثناءات ضمن حدود | ليس تجاوزًا للسلامة أو محوًا للتدقيق |
-| مسؤول تقني | مستخدمون وتكاملات وإعدادات وفق تفويض | دور تقني لا يعني موافقة تجارية تلقائية |
-| خدمات خارجية | LUFLY والدفع والبريد وغيرها | فقط عقود التكامل والبيانات المصرح بها |
+| Visitor | Explore public company, brand, product, and technical content; submit inquiries | Published public information only |
+| Authenticated customer | Review authorized transactions, documents, and decisions | Own permitted customer or organization scope |
+| Guest recipient | Access a specifically authorized transaction through a limited link | Approved action, resource, and validity period only |
+| Content editor | Maintain public pages, sectors, solutions, and portfolio content | No commercial or warehouse authority by default |
+| Product manager | Maintain DEANTE and other locally managed catalog data, quality, and documents | Cannot edit LUFLY-owned master data |
+| Sales officer | Review requests, prepare quotations, and manage customer communication | Assigned access scope and commercial limits |
+| Project specialist | Review requirements, technical matches, submittals, and drawing revisions | No implicit authority to approve for the customer |
+| Procurement officer | Manage factory and supplier requests and inbound milestones | Cannot rewrite accepted customer terms |
+| Warehouse officer | Receive, inspect, reserve, pick, issue, transfer, and count stock | Adjustments and exceptions require applicable authorization |
+| Delivery officer | Manage outgoing delivery and evidence | Dispatch authority does not imply payment or commercial authority |
+| Finance officer | Review payments and financial documents within policy | No sensitive card-data storage or unaudited correction |
+| Business approver | Authorize specified exceptions and sensitive actions | Assigned thresholds and separation-of-duties policy |
+| System administrator | Manage delegated staff access and technical configuration | Technical responsibility does not confer customer or financial approval automatically |
+| External service | Provide LUFLY product data, payment processing, email, or another approved service | Contract-defined data and operations only |
 
-## 2. مصفوفة الصلاحيات المقترحة
-`R` قراءة بالنطاق، `W` إنشاء/تعديل مسودة، `A` اعتماد بصلاحية وحدود، `—` ممنوع افتراضيًا. كل صلاحية تُفرض على الخادم، بما في ذلك التنزيل والتصدير والعمليات الجماعية. دمج الأدوار ممكن فقط بعد اعتماد الفصل المطلوب بين المهام.
+Factory and supplier portals are not assumed. The customer organization and delegated-user model remains subject to Q-12.
 
-| الإجراء | عميل | محتوى | منتجات | مبيعات | مشروعات | توريد | مستودع | توصيل | مالية | معتمد |
+## 2. Authorization Model
+Access shall be denied unless an explicit permission and applicable record scope permit the action. Server-side checks shall apply to reads, writes, publication, downloads, exports, bulk operations, approvals, and configuration changes.
+
+The following matrix defines the proposed responsibility model. Role assignment, financial thresholds, and approval separation require business confirmation. **R** = scoped read; **W** = create or maintain permitted work; **A** = approval within delegated authority; **—** = no default permission.
+
+| Action | Customer | Content | Products | Sales | Projects | Procurement | Warehouse | Delivery | Finance | Approver |
 |---|---|---|---|---|---|---|---|---|---|---|
-| صفحات عامة/مشروعات تسويقية | R | W | R | R | R | R | R | R | R | A |
-| بيانات منتجات محلية | R عام | — | W | R | R | R | R | R | R | A |
-| أصل بيانات LUFLY | R عام | — | R | R | R | R | R | R | R | R |
-| نشر ملف فني عام | R عام | — | W | R | W | — | — | — | — | A |
-| طلب وعرض تجاري | R/قرار خاص | — | — | W | R خاص | R لازم | R لازم | R لازم | R | A |
-| تجاوز خصم/سعر | — | — | — | طلب | — | — | — | — | مراجعة | A |
-| مطابقة ومتطلبات مشروع | R خاص | — | R لازم | R لازم | W | R لازم | — | — | — | A |
-| اعتماد عميل لإصدار | A مفوض | — | — | تسجيل إثبات* | تسجيل إثبات* | — | — | — | — | — |
-| إنتاج وشراء وشحن وارد | R محدود | — | — | R | R | W | R | R | R | A |
-| استلام/فحص/حجز/صرف | R محدود | — | — | طلب/R | طلب/R | R | W | R | R | A حسب النوع |
-| تسوية مخزون | — | — | — | — | — | طلب | طلب | — | مراجعة | A |
-| تسليم وإثباته | R خاص | — | — | R | R | R | R | W | R | A للاستثناء |
-| إثبات/رد دفعة | R خاص | — | — | طلب/R | — | — | — | — | W | A حسب الحد |
-| سجل تدقيق | — | R نطاقه | R نطاقه | R نطاقه | R نطاقه | R نطاقه | R نطاقه | R نطاقه | R نطاقه | R مفوض |
+| Public content and portfolio | Public R | W | R | R | R | R | R | R | R | A |
+| Local catalog data | Public R | — | W | R | R | R | R | R | R | A |
+| LUFLY source master data | Public R | — | R | R | R | R | R | R | R | R |
+| Technical document publication | Public R | — | W | R | W | — | — | — | — | A |
+| Requests and quotations | Own R/decision | — | — | W | Assigned R | Necessary R | Necessary R | Necessary R | R | A |
+| Exceptional discount | — | — | — | Request | — | — | — | — | Review | A |
+| Project requirements and matches | Own R | — | Necessary R | Assigned R | W | Necessary R | — | — | — | A |
+| Customer revision approval | Delegated A | — | — | Evidence entry | Evidence entry | — | — | — | — | — |
+| Procurement and inbound milestones | Limited R | — | — | R | R | W | R | R | R | A |
+| Stock receipt, reservation, and issue | Limited R | — | — | Request/R | Request/R | R | W | R | R | As required |
+| Inventory adjustment | — | — | — | — | — | Request | Request | — | Review | A |
+| Delivery and evidence | Own R | — | — | R | R | R | R | W | R | Exception A |
+| Payment confirmation or refund | Own R | — | — | Request/R | — | — | — | — | W | Threshold A |
+| Audit access | — | Scoped R | Scoped R | Scoped R | Scoped R | Scoped R | Scoped R | Scoped R | Scoped R | Delegated R |
 
-\* تسجيل دليل موافقة خارجية ليس انتحال دخول العميل؛ يحفظ المسجل وقناة الإثبات والشخص الممثل والوقت والإصدار. قبول هذه الوسيلة يحتاج Q-14/19.
+Recording external customer approval shall retain the recording employee, claimed approving party, authority, channel, revision, and evidence. It shall not impersonate a customer login.
 
-**صلاحيات منفصلة لا تُدمج تلقائيًا:** عرض تكلفة الشراء وهامش الربح، عرض أسعار عميل آخر، تنزيل ملف خاص، تصدير بيانات شخصية، نشر محتوى، تغيير صلاحيات، فك حجز، اعتماد تسوية، إلغاء بعد تصنيع، استرجاع مالي.
+Separate permissions shall govern purchase cost, margin, other customers' prices, private downloads, personal-data exports, publication, permission changes, reservation release, inventory adjustment, post-confirmation cancellation, and refunds.
 
-## 3. قاموس المصطلحات
-| المصطلح | التعريف العملي |
+## 3. Business Glossary
+| Term | Definition |
 |---|---|
-| Brand / Source | العلامة التجارية ومصدر حقيقة حقولها؛ العلامة ليست دائمًا المصنع أو المورد |
-| Product Family | تجميع عرضي لمنتجات/إصدارات مرتبطة؛ لا يُصرف منه رصيد مباشرة |
-| Variant / SKU | إصدار فعلي قابل للتسعير والطلب والمخزون؛ تفرد الكود يحتاج حسمًا بين العلامات |
-| Catalog Reference | هوية تربط SKU بمصدره؛ ليست إذنًا لنسخ الكتالوج الخارجي |
-| RFQ / Request | احتياج أولي للمراجعة لا وعد تجاري نهائي |
-| Quotation Revision | نسخة عرض محددة الشروط والأسعار والبنود والصلاحية |
-| Commercial Order | معاملة مؤكدة بعد تحقق شروطها، تحتفظ بلقطة مرجعية |
-| Customer PO | أمر شراء وارد من العميل، يُقارن بالعرض المعتمد |
-| Supplier PO | أمر شراء صادر من الشركة لمورد؛ ليس هو Customer PO |
-| Product Requirement | بند أصلي مطلوب بمشروع مع مصدره وكميته ومواصفاته |
-| Project Schedule | ربط المتطلبات بالإصدارات المختارة والكميات والفروقات |
-| Submittal | حزمة فنية ذات إصدار ومحتويات ثابتة ومراجعات |
-| Approval | قرار على موضوع وإصدار محدد، مع فاعل وتفويض وتوقيت |
-| Supply Allocation | ربط كمية عميل بمصدر مخزون أو توريد، منفصل عن الإضافي |
-| Inbound Shipment | شحنة واردة قد تخدم عدة تخصيصات؛ وصولها لا يثبت قبولها |
-| Outbound Delivery | شحنة/تسليم للعميل يستهلك كميات محددة من الطلب |
-| GRN / DN / POD | إثبات استلام بضاعة / مذكرة تسليم / إثبات تسليم؛ المحتوى القانوني يحتاج اعتمادًا |
-| Inventory Ledger | أحداث كمية موثقة، مع فصل ما يغير الفعلي عما يغير الحجز أو القيود |
-| ATP / Available | الكمية القابلة للتخصيص الآن بعد القيود المعتمدة، لا إجمالي الكميات المتوقعة |
-| Flow Requirement | أداء يطلبه العميل؛ لا يعادل أداء المنتج الفعلي |
-| Verified Performance | نقاط أداء مرتبطة بإصدار ومصدر وظروف اختبار ووحدات ومراجعة |
+| Brand / Source | Commercial brand and authority for its data; a brand need not be the supplying factory or vendor |
+| Product Family | Browsing group of related actual variants; not an independently stocked or dispatched item |
+| Variant / SKU | Identifiable actual product version used for pricing, inventory, requests, and fulfillment |
+| Catalog Reference | Stable link to a source product or variant; not permission to replicate the source database |
+| Request / RFQ | Preliminary customer requirement awaiting commercial review |
+| Quotation Revision | Fixed issued version of offered products, quantities, prices, validity, and terms |
+| Commercial Order | Confirmed commercial commitment after the required conditions are satisfied |
+| Customer PO | Purchase order received from a customer and checked against accepted terms |
+| Supplier PO | Purchase order issued by Global Trading to a supplier |
+| Product Requirement | Original project line with quantity, specifications, and source provenance |
+| Project Product Schedule | Reviewed mapping from customer requirements to selected variants and quantities |
+| Technical Submittal | Issued technical package with an identifiable revision and fixed document manifest |
+| Approval | Attributable decision on a specific subject and revision by an authorized party |
+| Supply Allocation | Assignment of customer quantity to stock or a supply source, separate from extra stock |
+| Inbound Shipment | Incoming transport record with linked supply quantities; arrival does not imply accepted stock |
+| Outbound Delivery | Customer fulfillment record containing specific order-line quantities |
+| GRN / DN / POD | Goods Receipt Note / Delivery Note / Proof of Delivery, subject to approved evidence requirements |
+| Inventory Ledger | Attributable quantity events with distinct physical, reservation, and restriction effects |
+| Available Stock | Eligible physical stock less applicable active reservations; incoming supply is excluded |
+| Flow Requirement | Performance requested by the customer, not verified product performance |
+| Verified Performance | Source-backed observations for an applicable SKU with units, pressures, test conditions, and verification |
 
-## 4. ملكية البيانات ومصادر الحقيقة
-| المجال | المالك/المصدر | سياسة النسخ والتغيير |
+## 4. Sources of Truth
+| Information | Authority | Change and retention policy |
 |---|---|---|
-| تعريف LUFLY الفني والنشر | LUFLY API | قراءة فقط؛ كاش مصرح به عند الاتفاق؛ لا mirror كامل افتراضيًا |
-| تعريف DEANTE/علامة محلية | Global | تحرير مخول وتدقيق وإصدارات للوثائق |
-| السعر المحلي التجاري | Global مبدئيًا، يحتاج Q-08/13 | لا يُستنتج من حقل price في قاعدة المرجع |
-| رصيد مستودعات Global | Ledger Global | لا يُستبدل بـ stock_status الخاص بـ LUFLY |
-| عرض/طلب/مستند صادر | النسخة الصادرة في Global | بيانات ثابتة تاريخيًا؛ التصحيح بمراجعة، لا إعادة توليد صامت من الكتالوج |
-| حالة معاملة دفع | تحقق مزود/إثبات مخول ثم سجل Global | لا اعتماد على redirect أو قول المتصفح |
-| متطلب عميل | المستند الأصلي وإصداره | محفوظ منفصلًا عن المنتج المرشح |
-| أداء منتج | اختبار/مصدر فني متحقق | لا تعبئة من مواصفة العميل بلا تحقق |
-| تقدم توريد | تحديث مخول موثق/تكامل معتمد | لا قراءة تلقائية لردود بريد عادية لتغيير الحالة |
-| مستند عميل/مشروع | Global مع مالك ونطاق وصول | خاص افتراضيًا ما لم يعتمد نشره |
+| LUFLY technical definition and publication | Authorized LUFLY API | Read-only; any caching requires approved scope and lifetime |
+| DEANTE and locally managed product data | Global Trading | Authorized maintenance, publication control, and audit |
+| Global commercial prices | Approved commercial policy | Not inferred automatically from LUFLY's reference price field |
+| Global warehouse balance | Global inventory events | Not replaced by a source catalog's stock-status label |
+| Issued offer, order, or commercial document | Issued Global transaction revision | Preserve historical content; corrections require a traceable revision |
+| Payment outcome | Verified provider event or approved evidence | Browser redirection is insufficient evidence |
+| Original project requirement | Submitted source and revision | Preserve separately from proposed or selected products |
+| Product performance | Verified technical evidence | Customer requirements are not measured observations |
+| Supply milestone | Authorized staff update or approved integration | Ordinary email replies do not change operational state |
+| Private customer/project document | Classified Global document record | Access restricted to the approved scope and document version |
 
-## 5. العلاقات المفاهيمية
-- علامة ← عائلات ← إصدارات فعلية؛ ربط المصدر يعتمد mapping معتمدًا ولا يفرض شكل جدول `products` في LUFLY على Global.
-- عميل/جهة ← عدة مشروعات ومعاملات؛ تعدد مستخدمي الجهة مفصول لحين Q-12.
-- مشروع ← متطلبات ← مراجعات اختيار ← جدول منتجات؛ مشروع له عدة عروض وطلبات وPO ومستندات.
-- عرض له مراجعات، وكل مراجعة لها بنود وقرارات. الطلب يشير للنسخة المقبولة، لا «آخر عرض» ديناميكي.
-- سطر طلب له عدة تخصيصات؛ مصدر واحد قد يخدم عدة طلبات. لا نفترض علاقة واحد لواحد بين الطلب والشحنة.
-- توريد/شحنة واردة ← بنود استلام وفحص؛ المقبول يرتبط بالحركة والموقع والحجز إن لزم.
-- تسليم صادر ← عدة أسطر طلب وكميات مسلمة؛ إثباته لا يغير المدفوع تلقائيًا.
-- مستند له عدة إصدارات؛ الحزمة الصادرة تربط إصدارات محددة؛ الاعتماد يتعلق بالإصدار وليس باسم الملف فقط.
+## 5. Conceptual Relationships
+- A brand supplies a catalog of families and variants. LUFLY mapping shall be agreed rather than inferred from source table names.
+- A customer or organization may have several projects and transactions. Organization membership and delegated authority require explicit definition.
+- A project has requirements, review decisions, product schedules, quotation revisions, document packages, customer POs, orders, and shipments.
+- A customer decision references a specific quotation or document revision. An accepted order does not point dynamically to the latest quotation.
+- An order line can have several allocations. Supply and transport may consolidate requirements from several orders.
+- Receipts retain inspection outcomes and link accepted quantities to location and inventory effects.
+- Outbound delivery lines identify the actual order quantities delivered. Delivery status does not establish payment status.
+- Document packages reference fixed document versions. Approval does not transfer automatically to a successor version.
 
-راجع الرسم المفاهيمي D-10 في [الرسومات](diagrams.md). لا يحتوي هذا الملف migrations أو جداول تنفيذية.
-
-## 6. ثوابت سلامة مقترحة للاعتماد
-1. لا كميات تخصيص عميل أو صرف أو تسليم تتجاوز المسموح بها دون تعديل تجاري موثق.
-2. كل كمية إضافية لها غرض ومصدر ولا تغير احتياج العميل.
-3. `available = eligible physical − active reservations on eligible stock`، مع تعريف مجموعات القيود لمنع الخصم المزدوج. ليس جمع ledger لحركات مختلفة المعنى بلا تمييز.
-4. معادلة حفظ الكميات لكل توريد/استلام: المتوقع والمستلم والمقبول والمرفوض والنقص ليست كلها مجموعات متنافية؛ يجب تعريف كل بُعد. مثال: المستلم = المقبول + المرفوض + قيد الفحص، والنقص = المتوقع − المستلم وفق سياسة السماح بالزيادة.
-5. المدفوع والتجاري والتنفيذ والفحص والتسليم حالات مستقلة؛ لا حالة واحدة تختزلها وتسمح بتجاوز الشروط.
-6. المبالغ بوحدة عملة واضحة وdecimal ثابت الدقة أو وحدات صغيرة وفق العملة؛ لا floating point للأموال. الدقة والتقريب بحاجة اعتماد مالي.
-7. لا حذف تاريخ تجاري أو حركة مالية/مخزون لتصحيح الخطأ؛ نحتاج عكسًا/تسوية/مراجعة مخولة وسياسة احتفاظ قانونية.
-8. هوية الطلب والوثيقة ثابتة، وإعادة المحاولة لا تكرر الدفع أو التخصيص أو الصرف أو إنشاء التنفيذ.
+## 6. Integrity Rules
+1. Customer allocation, issue, and delivery shall remain within the authorized quantity unless an approved amendment changes the commitment.
+2. Extra supply shall retain its purpose and shall not change customer demand.
+3. Available quantity shall equal eligible physical quantity less active reservations against that eligible quantity, using restriction categories that do not double-count deductions.
+4. Inspection quantity dimensions shall reconcile: received quantity equals accepted, rejected, and pending-inspection quantities. Shortage and over-receipt shall be measured separately against the approved expectation.
+5. Commercial, payment, supply, inspection, and delivery states shall remain independent.
+6. Money shall use an explicit currency and fixed-precision representation with approved rounding; floating-point arithmetic shall not determine authoritative financial totals.
+7. Corrections shall preserve original inventory, financial, and commercial history through authorized reversals, adjustments, or revisions, subject to legal retention policy.
+8. Retried operations shall not duplicate settlement, confirmation, reservation, issue, or delivery effects.

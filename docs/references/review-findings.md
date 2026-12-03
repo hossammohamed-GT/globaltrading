@@ -1,60 +1,58 @@
-# مراجعة المراجع والتعارضات
+# Reference Reconciliation
 
-## 1. سجل المصادر
-| الرمز | المصدر | ما تمت مراجعته | حدود الثقة |
+## 1. Coverage and Authority
+| Source | Relevant content | Qualification |
+|---|---|---|
+| OWN | Owner's platform description and subsequent instructions | Current scope decisions take precedence over historical examples |
+| VIS | Product, inventory, order, project, delivery, and Vacuum concepts | Identifies the concepts as subject to business validation; examples are illustrative |
+| IMG | Illustrated workflows across 14 pages | Process models support requirements interpretation but do not establish commercial or engineering policies |
+| PROF | Company positioning, sectors, solutions, and project references | Historical corporate content requires currency and publication-rights approval |
+| DB | LUFLY schema definitions, fields, indexes, and relationships | Structural evidence only; does not establish API behavior or publication filters |
+| LOGO | Supplied Global Trading logo | Final brand specifications and usage rights require approval |
+
+## 2. Illustrated Reference Index
+| IMG page | Subject |
+|---|---|
+| 1 | Warehousing and inventory |
+| 2 | Brands, families, and product variants |
+| 3 | Order-management overview |
+| 4 | Website request flow |
+| 5 | Administrative order flow |
+| 6 | Project workflow overview |
+| 7 | Specifications and product matching |
+| 8 | Quotation management |
+| 9 | Technical Submittal and datasheets |
+| 10 | Drawings, revisions, approval, and customer PO |
+| 11 | Delivery lifecycle overview |
+| 12 | Allocation, production, procurement, and international shipping |
+| 13 | Receiving, preparation, delivery, and tracking |
+| 14 | Central Vacuum experience |
+
+## 3. Source-System Structural Findings
+The LUFLY reference contains 50 table definitions and 46 foreign-key declarations. Relevant structures separate product definitions, variants, translations, media, documents, dimensions, specifications, relationships, and SEO information.
+
+`product_variants` links to a source product and defines a unique `sku` within that source table. This does not establish the required cross-brand uniqueness rule for Global Trading. Source product-to-family semantics and stable external identities require an approved mapping.
+
+Several technical structures allow optional variant-level applicability. The API contract must define product-level defaults and variant overrides. Source media paths must not be assumed to be publicly accessible URLs.
+
+The source variant includes price and stock-status fields. These fields do not establish Global Trading's commercial price authority or warehouse quantity. Likewise, source status and deletion fields do not independently define the authorized published-product filter.
+
+No requirement authorizes transfer of source user accounts, passwords, customer records, or unrelated operational logs to Global Trading.
+
+## 4. Reconciliation Register
+| ID | Reference difference | Specification disposition | Decision reference |
 |---|---|---|---|
-| OWN | وصف المالك الطويل والاتفاقات في المحادثة | الرؤية والأنظمة وقواعد العمل والتقنيات وعدم بدء الكود | المرجع الأحدث للنية؛ الأسئلة غير المجابة تبقى مفتوحة |
-| VIS | `DOCS/Global_Trading_Key_Systems_Visual_Reference.pdf` على main | طبقة النص كاملة، 10 صفحات | ص1–2 تؤكد أنه تصور مقترح للمراجعة، والأرقام والأمثلة توضيحية |
-| IMG | `DOCS/SRS.pdf` على main | مراجعة بصرية لكل الصفحات الـ14 بعد تحويلها محليًا إلى صور | ملف رسوم مرجعية مصورة، وليس SRS نصية مكتملة أو موافقة تنفيذ |
-| PROF | `DOCS/Global Trading Profile & Pre Qualification  June2024.pdf` على main | طبقة النص عبر 31 صفحة | صفحات 21–23 و29–30 بلا نص مستخرج؛ لم تُراجع الصور والشهادات بصريًا؛ محتوى 2024 يحتاج تحديثًا وتفويض نشر |
-| DB | `DOCS/lufly_db.sql` على main | تعريفات الجداول والحقول والفهارس والعلاقات كنص، دون تنفيذ أو استيراد ودون استخدام بيانات الصفوف في التوثيق | بنية snapshot لا تثبت عقد API أو قواعد نشر المنتجات |
-| LOGO | `DOCS/globalTrading.png` على main | مراجعة بصرية | شعار أزرق ورمادي؛ الخطوط وقيم الألوان والنسخ القانونية للهوية لم تُعتمد |
+| C-01 | IMG p.2 refers to real-time synchronization without a measurable service definition | Use an explicitly approved freshness, caching, and outage contract rather than an implied real-time commitment | Q-06/07 |
+| C-02 | IMG p.1 refers to updating quantities | Require attributable ledger events; prohibit unrecorded balance replacement | Q-18/19 |
+| C-03 | IMG p.4 shows payment before confirmation; p.5 abbreviates acceptance/payment | Both channels shall satisfy approved confirmation conditions | Q-14 |
+| C-04 | IMG p.9 allows performance input from a customer file | Distinguish requested performance from verified product observations | Q-24 |
+| C-05 | IMG pp.6/10 use drawing and approval abbreviations not yet confirmed | Use company-approved engineering terminology | Q-23 |
+| C-06 | IMG pp.7/8/11/13 contain illustrative matching percentages, financial figures, progress, and KPIs | Do not adopt these as thresholds, formulas, or performance commitments | Q-13/14/22/28 |
+| C-07 | IMG p.5 includes possible direct delivery; the principal description uses warehouse receipt | Direct delivery requires an explicit workflow without fictitious warehouse receipt | Q-20 |
+| C-08 | PROF p.11 describes CRM, maintenance, and an application | These do not expand the authorized platform scope automatically | Q-31 |
+| C-09 | PROF p.31 contains historical contact and domain details | Use the owner-confirmed production hosts; obtain current publication details | Q-32 |
+| C-10 | Logo and process illustrations use different visual treatments | Require a separate approved brand and interface standard | Q-32 |
+| C-11 | Source SKU uniqueness is defined within LUFLY, while Global Trading is multi-brand | Define stable source identity and cross-brand code handling | Q-09 |
+| C-12 | Earlier scope allocation left V1 boundaries open | Resolved by the owner: V1 includes the public site, LUFLY integration, complete DEANTE catalog, and unified administration; OPS release placement remains open | DEC-10; Q-05 |
 
-مصدر ملفات Git هو commit `4167622` كما في الفهرس. لم نكرر الملفات الكبيرة أو SQL داخل الفرع، ولم ننقل أي أسرار أو بيانات صفوف.
-
-## 2. فهرس صفحات الرسومات IMG
-| الصفحة | الموضوع |
-|---:|---|
-| 1 | المستودعات والمخزون |
-| 2 | المنتجات والعلامات والعائلات والمتغيرات |
-| 3 | الطلبات — النظرة العامة |
-| 4 | مسار طلب الموقع |
-| 5 | مسار طلب الإدارة |
-| 6 | نظرة عامة للمشروعات |
-| 7 | المواصفات والمطابقة |
-| 8 | عروض الأسعار |
-| 9 | Technical Submittal وDatasheets |
-| 10 | الرسومات والمراجعات والاعتماد وPO |
-| 11 | التوصيل — المسار العام |
-| 12 | التخصيص والإنتاج والشراء والشحن الدولي |
-| 13 | الاستلام والتجهيز والتسليم والمتابعة |
-| 14 | Central Vacuum |
-
-## 3. الاستنتاجات البنيوية من قاعدة LUFLY
-- وُجدت 50 عبارة `CREATE TABLE` و46 تعريف `FOREIGN KEY` في الملف؛ هذا وصف للمرجع وليس لتصميم Global.
-- `products` يتضمن هوية المنتج والتصنيف والمجموعة والعلامة والحالة، و`product_variants` يتضمن `product_id` و`sku` بفهرس unique على مستوى الجدول. لا نعتبر `products` عائلة بالمعنى التجاري المطلوب إلا بعد توثيق mapping رسمي.
-- `product_translations` و`category_translations` و`languages` تشير إلى فصل الترجمات. وجودها لا يحسم لغات Global.
-- بعض الجداول تدعم `variant_id` اختياريًا، ومنها المواصفات والأبعاد والوسائط والملفات. نحتاج قاعدة API لوراثة بيانات المنتج وتجاوزها على مستوى الإصدار.
-- توجد علاقات للوسائط والمستندات والتصنيفات والبدائل/العلاقات والسمات وSEO. لا نستخدم روابط التخزين الداخلية باعتبارها روابط عامة تلقائيًا.
-- `product_variants` يحتوي `price` و`stock_status`، لكن ذلك لا يثبت ملكية أسعار Global أو رصيد مستودعاته؛ لا تُستخدم `stock_status` كدليل على مخزون Global.
-- وجود `status` و`deleted_at` لا يحدد وحده قاعدة «منشور ومسموح للعرض». LUFLY يجب أن يعرّف الفلتر المصرح به في API.
-- لم تُنسخ جداول المستخدمين أو كلمات المرور أو السجلات أو بيانات العملاء. لا توجد حاجة وظيفية لتصديرها إلى Global.
-
-## 4. سجل التعارضات والفجوات
-| الرمز | الملاحظة والمصدر | المعالجة في المسودة | القرار المتبقي |
-|---|---|---|---|
-| C-01 | IMG ص2 تستخدم Real-Time؛ VIS ص2–3 يصف التكامل عمومًا؛ OWN لا يحدد زمنًا | لا وعد بتزامن لحظي؛ INT-02 يطلب freshness معلومًا وفشلًا واضحًا | Q-06/07، وسيلة التحديث والمدة |
-| C-02 | IMG ص1 تقول Update quantities | اعتماد ledger وعدم تعديل الرصيد مباشرة وفق OWN وVIS ص4 | تفاصيل التسويات والعكس Q-18/19 |
-| C-03 | IMG ص4 يضع الدفع قبل التأكيد؛ ص5 لا يعرض قبول العميل والدفع صراحةً | كلا المسارين يخضعان لشروط التأكيد؛ الرسم المختصر ليس إعفاءً | Q-14، ائتمان/عربون/إثبات موافقة |
-| C-04 | IMG ص9 يذكر Flow values from client file | ملف العميل قد يمثل requirement لا أداءً معتمدًا؛ لا يُحوّل لأداء فعلي دون تحقق | Q-24، مصادر واعتماد الاختبارات |
-| C-05 | IMG ص6/10 تستخدم Lux Drawings وAFC/AFA | لا تثبيت لمصطلحات هندسية محتمل التباسها؛ تُسمّى رسومات بمصطلح معتمد لاحقًا | Q-23 |
-| C-06 | IMG ص7 يعرض نسب تطابق؛ ص11/13 نسب تقدم وKPIs؛ ص8 عملات وضريبة وشروط دفع مثال | الأرقام ليست thresholds أو حسابات أو سياسات معتمدة | Q-13/14/22/28 |
-| C-07 | IMG ص5 يذكر الشحن المباشر؛ OWN يركز على الاستلام بالمستودع | الشحن المباشر مسار مشروط لا نبنيه افتراضيًا ولا نضيف رصيد مستودع وهميًا | Q-20 |
-| C-08 | PROF ص11 يذكر CRM وتطبيقًا وصيانة | مرجع تسويقي لا يضيف تطبيق موبايل أو نظام صيانة إلى النطاق تلقائيًا | Q-31: هل مطلوب نطاق ما بعد البيع؟ |
-| C-09 | PROF ص31 يذكر دومينًا وبيانات اتصال أقدم من الدومين الذي حدده المالك | دومينا المحادثة معتمدان؛ نصوص الاتصال والتراخيص والمشروعات تحتاج موافقة محتوى | Q-32: بيانات الهوية والتواصل والنشر |
-| C-10 | LOGO أزرق/رمادي؛ IMG يمزج شعارات وأخضر/ذهبي | لا نعتمد ألوان الرسوم كـ Design System | Q-32 |
-| C-11 | SQL فريد SKU داخل LUFLY؛ Global متعدد العلامات | نحتاج هوية مصدر ثابتة؛ نطاق تفرد كود Global لم يُحسم | Q-09 |
-| C-12 | خريطة OWN لا تحدد مرحلة التشغيل للمخزون والمشروعات والتسليم | لا نعدها وظائف V1 ضمنيًا | Q-02/05 |
-
-## 5. ترتيب الحسم
-عند اختلاف مرجع مع كلام المالك الأحدث، نسجل الاختلاف ونرجع له للحسم. الرسوم ليست تصريحًا لتجاوز قواعد السلامة أو شرط اعتماد SRS. قرار جديد يسجل مع أثره على المتطلبات والاختبارات والرسومات.
+Unresolved items shall be approved by the appropriate business or technical authority and propagated to affected requirements and acceptance criteria.

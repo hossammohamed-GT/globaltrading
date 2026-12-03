@@ -1,51 +1,60 @@
-# Global Trading UAE — حزمة SRS
+# Global Trading UAE
+# Software Requirements Specification
 
-## حالة الوثيقة
-**الإصدار 0.2 — مسودة موسعة جاهزة للمراجعة واتخاذ القرارات، وليست اعتمادًا نهائيًا.**
+## Document Control
+| Field | Value |
+|---|---|
+| Document identifier | GT-SRS |
+| Revision | 0.3 |
+| Status | For owner approval |
+| Business owner | Global Trading UAE |
+| Classification | Internal |
+| Language | English |
+| Approval authority | Project owner |
 
-تصف الحزمة المنصة بالكامل، وتشمل 86 متطلبًا وظيفيًا و23 متطلب جودة/تشغيل، و15 حالة استخدام و22 سيناريو UAT و13 رسمًا. كل اختبار مخطط ولم يُنفذ؛ وكل توزيع تفصيلي على الإصدارات مقترح حتى يوافق المالك. لا يوجد إذن لبدء كود التطبيق.
+## 1. Purpose
+This specification defines the functional, information, security, operational, and acceptance requirements for the Global Trading UAE platform. It establishes the first-release boundary and describes subsequent platform capabilities without implicitly including them in Version 1.
 
-## ابدأ من هنا
-- لشرح مبسط لغير التقنيين: [المشروع من البداية للنهاية](../PROJECT_OVERVIEW.ar.md).
-- لقراءة الحزمة كاملة مع الرسومات دون الحاجة إلى دعم Mermaid: [نسخة HTML المجمعة](../Global-Trading-SRS.html).
-- للقرارات المطلوبة الآن: [الأسئلة المفتوحة](open-questions.md).
-- لنتائج فحص الملفات وحدوده: [فحص سلامة التوثيق](documentation-validation.md).
+## 2. Confirmed First-Release Scope
+Version 1 shall include:
+1. The complete visitor-facing corporate and product website within the public-content scope.
+2. Secure, read-only integration with the published LUFLY catalog.
+3. Complete locally managed DEANTE catalog administration, including families, variants, technical data, media, documents, relationships, publication, quality checks, and validated import.
+4. A unified administration platform for the public website, both brands within their ownership boundaries, technical documents, inquiries, staff access, audit history, and integration oversight.
 
-## فهرس الحزمة وترتيب القراءة
-| الترتيب | المستند | المحتوى |
-|---:|---|---|
-| 1 | [شرح المشروع](../PROJECT_OVERVIEW.ar.md) | الرؤية والأنظمة والرحلة والتشغيل ومراحل التطوير بلغة واضحة |
-| 2 | [النطاق والقرارات والمخاطر](scope-decisions-and-risks.md) | ما هو مؤكد، اقتراح حدود V1، التبعيات والخارج عن النطاق والاعتماد |
-| 3 | [مراجعة المراجع](../references/review-findings.md) | المصادر وصفحاتها وبنية LUFLY والتعارضات وحدود المراجعة |
-| 4 | [المستخدمون والمصطلحات والصلاحيات](actors-data-and-permissions.md) | الأدوار والمصفوفة وملكية البيانات والثوابت المفاهيمية |
-| 5 | [المتطلبات الوظيفية](functional-requirements.md) | 86 بندًا بمعرّفات ومصادر وإصدارات مقترحة ومعايير قبول |
-| 6 | [دورات التشغيل وحالات الاستخدام](workflows-and-use-cases.md) | الحالات والانتقالات والشروط والاستثناءات و15 رحلة |
-| 7 | [قاموس المعلومات والشاشات](data-and-screen-catalog.md) | بيانات الأعمال والمخرجات وخريطة العام والإدارة والبوابة |
-| 8 | [الجودة والأمان والتشغيل](nonfunctional-and-operations.md) | 23 متطلبًا وعقود التكامل والبيئات والترقية والاسترجاع |
-| 9 | [الرسومات](diagrams.md) | 13 SVG مع مصدر Mermaid وشرح عربي |
-| 10 | [القبول والتتبع](acceptance-and-traceability.md) | ربط كل متطلب بمعياره واختباره ورحلته، و22 UAT وبوابات الإغلاق |
-| 11 | [الأسئلة المفتوحة](open-questions.md) | القرارات التي لا يجوز اختراعها أو اعتبارها معتمدة |
+Administration of LUFLY shall not allow changes to LUFLY-owned master data. Commercial checkout, payment, warehouse operations, internal project execution, procurement, and delivery are outside V1 unless separately approved through scope control.
 
-## تعريف المنصة
-منصة رقمية وتشغيلية لشركة Global Trading UAE تربط موقع الشركة والكتالوج متعدد العلامات والمشروعات والمستندات والتجارة والمخزون والتوريد والتسليم وبوابة العميل. طلب الموقع يبدأ مراجعة وتسعيرًا وتحققًا، وليس افتراض دفع فوري ومخزون جاهز.
+## 3. Specification Structure
+| Section | Controlled document |
+|---|---|
+| Business overview | [Platform Overview](../PROJECT_OVERVIEW.md) |
+| Scope, baseline decisions, dependencies, and risks | [Scope and Governance](scope-decisions-and-risks.md) |
+| Actors, terminology, ownership, and authorization | [Actors, Data, and Permissions](actors-data-and-permissions.md) |
+| Functional requirements and acceptance criteria | [Functional Requirements](functional-requirements.md) |
+| States, business journeys, and exceptions | [Workflows and Use Cases](workflows-and-use-cases.md) |
+| Information requirements, screens, and outputs | [Information and Interface Catalog](data-and-screen-catalog.md) |
+| Security, quality, integration, and release controls | [Nonfunctional and Operational Requirements](nonfunctional-and-operations.md) |
+| System and process models | [Diagrams](diagrams.md) |
+| Verification and acceptance coverage | [Acceptance and Traceability](acceptance-and-traceability.md) |
+| Unresolved business and service parameters | [Decision Register](open-questions.md) |
+| Supporting references | [Reference Register](../references/README.md) |
 
-## قواعد قراءة الوثيقة
-1. **مؤكد من المالك:** Laravel وAngular وMySQL، لا Node في الإنتاج، الدومينان المحددان، حماية البيانات بين الإصدارات، LUFLY قراءة فقط وDEANTE محلي، والتوثيق خارج التطبيق.
-2. **مستخلص للمراجعة:** صياغة متطلب أو حالة أو معيار من رؤية المالك أو المراجع؛ يحتاج اعتماد النطاق والسياسة.
-3. **مقترح:** حدود V1 التفصيلية، بعض الضوابط التقنية، الأدوار، الأهداف الرقمية، الحلول التشغيلية؛ لا تتحول إلى اتفاق بسبب كتابتها.
-4. **مفتوح:** ما يحتاج إجابة فعلية مثل اللغات والأسعار والضريبة والبوابة ومواعيد أنظمة OPS وإمكانيات الاستضافة.
-5. الرسومات مفاهيمية وليست واجهات نهائية أو ERD تنفيذية؛ SQL LUFLY مرجع بنيوي فقط، لا أساس استيراد.
+The consolidated [SRS publication](../Global-Trading-SRS.html) contains the same business requirements and models. The source documents remain the controlled basis for revisions.
 
-## ما أُنجز وما بقي
-- **أُنجز توثيقيًا:** شرح موحد، تغطية المجالات المذكورة، مراجعة الرسوم والنصوص المتاحة وبنية المرجع، متطلبات ومعايير قبول وصلاحيات وحالات ورسومات وتتبّع وخطة اختبارات ونشر.
-- **ينتظر المالك/المختص:** إجابات القرارات، اعتماد حدود الإصدار والسياسات والبيانات الفنية/المالية والتحقق من الاستضافة وعقد LUFLY.
-- **لم يبدأ:** كود التطبيق، مخطط SQL تنفيذي، migrations، إعدادات استضافة، Design System نهائي، اختبارات تطبيق فعلية.
+## 4. Interpretation
+- **Shall** indicates a required capability or control within its allocated release.
+- **V1** identifies the confirmed first-release scope.
+- **P2–P5** identify later roadmap stages.
+- **OPS** identifies operational capabilities awaiting release allocation.
+- A requirement depending on an unresolved parameter shall not be accepted until that parameter has an approved value or disposition.
+- Examples illustrate expected behavior and do not establish prices, tax rates, approval thresholds, service commitments, or engineering values.
+- Conceptual relationships describe information requirements; they do not prescribe a physical database schema.
 
-## سياسة الاعتماد
-تُراجع الأسئلة على دفعات. نحدّث الإجابات وأثرها في المتطلبات والحالات والرسومات والتتبع، ثم نصدر نسخة خط أساس يعتمدها المالك صراحةً. يجوز تأجيل متطلبات مرحلة لاحقة بقرار واضح، وليس تجاهل حواجز الإصدار المختار. **اعتماد نهائي: لم يصدر. السماح بالتنفيذ: لا.**
+## 5. Approval and Change Control
+The owner's first-release scope clarification is incorporated into this revision. Approval of the complete SRS baseline remains outstanding. Unresolved decisions are listed explicitly; they shall not be resolved by implementation assumptions. Approved changes shall update affected requirements, process models, and acceptance coverage.
 
-## سجل النسخ
-| النسخة | التغيير | الحالة |
-|---|---|---|
-| 0.1 | خريطة نطاق أولية من المحادثة وأسئلة اكتشاف | استُبدلت بالتوسعة 0.2 |
-| 0.2 | مراجعة المراجع وتوسيع حزمة SRS والرسومات ومعايير القبول والتتبع | للمراجعة، غير معتمدة |
+| Revision | Change |
+|---|---|
+| 0.1 | Initial scope inventory |
+| 0.2 | Expanded requirements, process models, and acceptance coverage |
+| 0.3 | English-language formal specification; confirmed V1 website, LUFLY, DEANTE, and unified administration scope |

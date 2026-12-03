@@ -1,159 +1,222 @@
-# دورات التشغيل وحالات الاستخدام والاستثناءات
+# Workflows and Use Cases
 
-> مسودة للمراجعة. أسماء الحالات الإنجليزية لتسهيل التتبع وليست enums تنفيذية معتمدة. لا تُعتبر المراحل سلسلة إلزامية لكل مشروع؛ المراحل الاختيارية والمتوازية تُحسم وفق السياسة.
+## 1. State Models
+States represent distinct business conditions. A state in one domain shall not implicitly satisfy a condition in another domain. Project activities may be optional, iterative, or parallel according to the approved process.
 
-## 1. نماذج الحالات المستقلة
-
-### عرض السعر — لكل إصدار
-| من | الحدث | إلى | الشرط/الأثر |
+### 1.1 Quotation Revision
+| Current state | Event | Result | Guard or effect |
 |---|---|---|---|
-| Draft | إصدار | Issued | اكتمال التسعير والشروط والصلاحية والمراجعة؛ تجميد محتوى النسخة |
-| Issued | فتح | UnderReview | لا يُعتبر الفتح موافقة |
-| Issued/UnderReview | طلب تعديل | ChangesRequested | تعليق وهوية وإصدار؛ تجهيز إصدار جديد بدل إعادة كتابة الصادر |
-| Issued/UnderReview | قبول | Accepted | موافقة مخولة على النسخة السارية وفق سياسة انتهاء/استبدال العرض |
-| Issued/UnderReview | رفض | Rejected | حفظ السبب إن اشترطته السياسة |
-| Issued/UnderReview | انتهاء | Expired | لا قبول تجاري بعد المدة دون إجراء تجديد معتمد |
-| Issued/UnderReview | إصدار بديل | Superseded | تظل النسخة القديمة مؤرشفة؛ أثر القبول المتزامن يحتاج قاعدة حسم Q-14 |
+| Draft | Issue | Issued | Mandatory commercial inputs and internal approvals are complete; revision content becomes fixed |
+| Issued | Open | Under Review | Opening does not constitute acceptance |
+| Issued / Under Review | Request change | Changes Requested | Record actor, comments, and revision; prepare a successor without rewriting the issued revision |
+| Issued / Under Review | Accept | Accepted | Authorized party accepts an eligible, valid revision |
+| Issued / Under Review | Reject | Rejected | Retain decision and required reason |
+| Issued / Under Review | Validity expires | Expired | Acceptance requires the approved renewal or reissue process |
+| Issued / Under Review | Replace | Superseded | Retain the preceding revision; apply the approved rule for concurrent acceptance and reissue |
 
-لا نفترض أن Accepted يساوي Paid أو Confirmed. تغيير Accepted يحتاج مسار تعديل/إلغاء لا إعادة فتح صامتة.
+Accepted does not imply Paid or Confirmed. Changes after acceptance require a controlled amendment or cancellation.
 
-### المعاملة التجارية
-`PendingReview → PreparingOffer → AwaitingCustomer → AwaitingConfirmationConditions → Confirmed → Closed`
+### 1.2 Commercial Transaction
+Primary progression: **Pending Review → Preparing Offer → Awaiting Customer → Awaiting Confirmation Conditions → Confirmed → Closed**.
 
-- `ChangesRequested` يرجع للمراجعة ويولد نسخة عرض جديدة.
-- الرفض أو الإلغاء أو OnHold انتقالات مشروطة بصلاحية وأثر مالي وتشغيلي.
-- Confirmed لا تعني أن البضاعة صُنعت أو خرجت.
-- Closed يحتاج تحقق إغلاق جميع الالتزامات المتفق عليها؛ اكتمال التسليم وحده قد لا يكفي ماليًا.
-- الطلب المتعثر أو المتأخر له سبب ومهمة متابعة، وليس دائمًا مرحلة تجارية جديدة.
+- A change request returns the relevant work for review and may produce a new quotation revision.
+- Rejection, hold, amendment, and cancellation require permission and applicable financial and operational impact review.
+- Confirmation does not imply production, dispatch, or delivery.
+- Closure requires reconciliation of all applicable obligations; delivery completion alone may not establish financial closure.
+- Delay is an exception against an expectation, not necessarily a new commercial state.
 
-### الدفع
-`NotRequested / Pending / PartiallyPaid / Paid / Failed / RefundPending / PartiallyRefunded / Refunded / Disputed` هي حالات مرشحة تتحدد حسب المزود والاتفاق.
+### 1.3 Payment
+Applicable states may include Not Requested, Pending, Partially Paid, Paid, Failed, Refund Pending, Partially Refunded, Refunded, and Disputed. The approved provider and financial process shall define applicable transitions.
 
-كل محاولة لها مرجع وحالة خاصة؛ فشل محاولة لاحقة لا يلغي دفعة صحيحة سابقة. لا يعود إشعار قديم بالحالة للخلف دون قواعد تحقق. تفاصيل التسوية والنزاع تحتاج Q-15/17.
+Each attempt retains its own outcome. A failed later attempt does not erase an earlier valid payment. Delayed events shall not reverse authoritative outcomes without the applicable reconciliation rules.
 
-### التنفيذ والشحن
-- خطة التنفيذ: `Unplanned → Planned → InProgress → PartiallyFulfilled → Fulfilled`، مع hold/cancel حسب ما تم فعليًا.
-- مراحل مصدر: `NotStarted / InProgress / Completed / Blocked / SkippedWithApproval` مقترحة؛ تغيير الترتيب أو التخطي يحتاج سببًا وصلاحية.
-- وارد: `Expected → Arrived → Inspecting → Accepted/PartiallyAccepted/Rejected` على مستوى الكمية؛ ليست Accepted بالضرورة حالة وحيدة لكل الشحنة.
-- صادر: `Draft → Picking → Packed → Dispatched → PartiallyDelivered/Delivered` مع فشل/رفض/إعادة محاولة تسليم موثق.
-- التأخير مقياس مقابل الموعد، لا دليل تلقائي على نسبة إنجاز. لا نسب تقدم بلا قاعدة حساب معتمدة.
+### 1.4 Supply and Delivery
+- Execution plan: **Unplanned → Planned → In Progress → Partially Fulfilled → Fulfilled**, with controlled hold or cancellation.
+- Milestone: **Not Started / In Progress / Completed / Blocked / Skipped with Approval**.
+- Receipt quantities: **Expected → Arrived → Inspecting → Accepted / Rejected / Pending Review**. A receipt may have quantities in several outcomes.
+- Outbound fulfillment: **Draft → Picking → Packed → Dispatched → Partially Delivered / Delivered**, with controlled failed or rejected delivery handling.
+- Progress percentages require an approved calculation and shall not be inferred from illustrative reference values.
 
-### المشروع والوثيقة
-المشروع يجمع حالات بنوده وحزم مستنداته وعروضه؛ لا نغلق مشروعًا لأن مستندًا واحدًا اعتُمد.
+### 1.5 Project and Document Review
+Document progression: **Draft → Internal Review → Issued → Approved / Revise / Rejected / More Information**. A successor revision retains its relationship to the preceding version without inheriting approval automatically.
 
-إصدار وثيقة: `Draft → InternalReview → Issued → Approved / Revise / Rejected / MoreInformation`، ثم قد يصدر إصدار جديد مع علاقة supersedes. الاعتماد القديم لا ينتقل تلقائيًا للجديد.
+Project-level completion depends on its applicable requirements and obligations, not approval of one document alone.
 
-## 2. حالات استخدام تفصيلية
-كل حالة أدناه تُختبر مع مستخدم مخول وآخر غير مخول، ومع التكرار والفشل إن كان لها أثر تجاري.
+## 2. Use Cases
 
-### UC-01 — تصفح عائلة واختيار SKU
-- **الممثل:** زائر/عميل. **شرط البداية:** منتج مسموح بعرضه.
-- **المسار:** اختيار علامة/تصنيف أو بحث ← فتح عائلة ← اختيار تشطيب ← عرض بيانات الإصدار وملفاته المسموحة ← إضافة لقائمة احتياج إذا كانت هذه الوظيفة ضمن الإصدار.
-- **النتيجة:** يحتفظ الاختيار بهوية الإصدار والمصدر والكمية لا اسم العائلة فقط.
-- **البديل:** مصدر خارجي متوقف/منتج سُحب/ترجمة ناقصة → رسالة أو سياسة كاش معتمدة؛ لا بديل أو بيانات مخترعة.
-- **التتبع:** WEB-02، CAT-02/04/05، INT-01/02.
+### UC-01 — Browse a Product and Select a Variant
+**Actors:** Visitor or customer. **Precondition:** Product is eligible for public display.
 
-### UC-02 — إرسال احتياج من الموقع
-- **الممثل:** عميل؛ شرط وجود الحساب لم يُحسم.
-- **المسار:** اختيار SKUs وكميات ← إدخال تواصل/موقع مشروع عند الحاجة ← مراجعة التنبيه أنه طلب تسعير ← إرسال ← حفظ رقم مرجعي ← إشعار فريق المبيعات.
-- **النتيجة:** PendingReview، دون حجز أو دفع أو موعد مضمون افتراضيًا.
-- **الفشل:** بيانات ناقصة تُرد دون سجل ناقص منشور؛ انقطاع بعد الحفظ يسمح بمعرفة المرجع دون إنشاء طلب ثان؛ فشل البريد لا يفقد الطلب.
-- **التتبع:** ORD-01، NOT-01/02، Q-02/12/18.
+**Main flow:** Browse or search → open a family → select a finish or variant → display applicable SKU information and authorized files → add to a requirement list if enabled in the release.
 
-### UC-03 — إنشاء طلب يدوي
-- **الممثل:** مبيعات مخول.
-- **المسار:** تحديد عميل قائم أو جديد ← حفظ التواصل والعنوان والمشروع الاختياري ← إدخال الإصدارات والكميات ← مراجعة مصادرها ← تجهيز عرض.
-- **النتيجة:** معاملة لها مصدر إنشاء وموظف وتاريخ، دون إنشاء حساب عميل تلقائيًا.
-- **الاستثناء:** تكرار هوية عميل يُعرض للمراجعة؛ تسجيل قبول خارجي يتطلب دليلًا وتفويضًا، لا انتحال العميل.
-- **التتبع:** ORD-02/03، ADM-02، Q-12/14.
+**Outcome:** The selection retains actual variant and source identity.
 
-### UC-04 — إصدار عرض ومراجعته وقبوله
-- **الممثلون:** مبيعات، معتمد، عميل مخول.
-- **البداية:** مراجعة أكواد وكميات وتوافر ومصادر ومدد وتسعير.
-- **المسار:** احتساب الباك ← طلب اعتماد تجاوز إن وجد ← معاينة ← إصدار نسخة ثابتة ← مشاركة ← قبول/رفض/طلب تعديل على النسخة المحددة.
-- **النتيجة:** نسخة مؤرخة وقرار متعلق بها، ثم تحقق شروط التأكيد.
-- **الاستثناءات:** انتهاء الصلاحية، قبول متزامن مع إصدار بديل، تغيير كمية، خصم خارج الحد، رابط منتهي → لا تأكيد صامت؛ قرار مسجل/عرض جديد حسب السياسة.
-- **التتبع:** ORD-03 حتى ORD-08، CUS-02/03.
+**Exceptions:** Source outage, withdrawn product, or missing translation follows the approved availability and language policies. No substitute or missing technical value is invented.
 
-### UC-05 — تحصيل وتأكيد آمن
-- **الممثلون:** عميل، مزود دفع، مالية، خدمة تأكيد.
-- **المسار:** ربط محاولة بمبلغ وعملة ومرجع ← دفع مستضاف لدى المزود ← إشعار متحقق منه ← مطابقة ← تسجيل الدفعة مرة واحدة ← فحص بقية الشروط ← تأكيد مرة واحدة وإنشاء/إرسال التنفيذ مرة واحدة.
-- **البديل:** دفعة يدوية/ائتمان فقط إذا اعتمدت سياستها وصلاحيتها.
-- **الفشل:** تأخر أو تكرار أو تزوير webhook، اختلاف قيمة، فشل تسليم التنفيذ بعد نجاح التأكيد → حالة قابلة للمراجعة/الاستئناف، لا تكرار مالي ولا فقد للطلب.
-- **التتبع:** PAY-01/02/03، ORD-08/09.
+**Traceability:** WEB-02; CAT-02/04/05; INT-01/02.
 
-### UC-06 — استيراد منتجات محلية
-- **الممثل:** مدير منتجات مخول.
-- **المسار:** تنزيل القالب المعتمد ← رفع Excel وZIP ← فحص أمان وحقول وتكرار وربط صور ← معاينة أخطاء وتغييرات ← موافقة ← تنفيذ حسب سياسة atomicy/دفعات معتمدة ← تقرير نهائي.
-- **الاستثناء:** ZIP traversal/ملف ضخم/صورة SKU آخر/كود LUFLY/تكرار تشغيل → رفض أو عزل دون كتابة غير مقصودة. الاستئناف لا يكرر المنتجات؛ كيفية التحديث مقابل الإضافة تحتاج Q-11.
-- **التتبع:** IMP-01/02/03، CAT-01، NFR-SEC-04.
+### UC-02 — Submit a Website Requirement
+**Actor:** Customer; account requirements depend on the approved channel policy.
 
-### UC-07 — مشروع ومطابقة فنية
-- **الممثل:** فريق المشروعات ومراجع مختص.
-- **المسار:** إنشاء مشروع ← ملفات خاصة وإصدارات ← تحليل Excel بمعاينة ← متطلبات تحفظ الأصل ← مرشحون/بحث يدوي ← مقارنة الوحدات والمواصفات ← تسجيل فروقات وقرار ← جدول منتجات ← عرض مرتبط.
-- **الاستثناء:** ملف PDF فقط لا يعني OCR تلقائيًا؛ معلومات ناقصة تبقى معلقة؛ لا نسب تطابق مُدعاة ولا اعتماد آلي.
-- **التتبع:** PRJ-01 حتى PRJ-06، Q-22.
+**Main flow:** Select actual SKUs and quantities → provide required contact and project details → review the preliminary-request notice → submit → receive a reference → notify the assigned staff.
 
-### UC-08 — Submittal واعتماد وPO
-- **الممثلون:** مشروعات، مراجع فني، عميل/استشاري مخول، مبيعات.
-- **المسار:** اختيار إصدارات منتجات ووثائق ← توليد Datasheets من معتمد فقط ← manifest للحزمة ← مراجعة وإصدار ← ملاحظات/قرار ← إصدار تعديل عند الحاجة ← استلام PO ← مقارنة الأكواد والكميات والأسعار والشروط ← حسم الاختلافات ← تسليم الطلبات للتأكيد حسب شروطها.
-- **الاستثناء:** اعتماد بعض البنود فقط، ملف قديم، تدفق غير موثق، PO مختلف، رسومات متأخرة → يحتفظ بالقرار الجزئي ويمنع اعتماد الباقي ضمنيًا.
-- **التتبع:** DOC-02 حتى DOC-06، PRJ-07/08، ORD-08/10.
+**Outcome:** Pending Review, without automatic reservation, settlement, or final delivery commitment.
 
-### UC-09 — توزيع مصادر التوريد
-- **الممثلون:** توريد ومستودع ومعتمد.
-- **المسار:** قراءة طلب مؤكد ← فحص المتاح الفعلي ← حجز جزء ← طلب تصنيع/شراء الناقص ← تحديد إضافي للمخزون منفصل ← تثبيت نسخة قالب المسار ← مسؤولين ومواعيد.
-- **النتيجة:** كل كمية مرتبطة بغرض ومصدر دون تجاوز احتياج العميل.
-- **الاستثناء:** تعارض حجز، مورد يرفض، تأخير، تغيير مصدر أو كمية → إعادة تخطيط موثقة تحفظ تاريخ الحجوزات والأوامر؛ لا يتم تصنيع إضافي بلا صلاحية.
-- **التتبع:** INV-04/05، FUL-01 حتى FUL-06.
+**Exceptions:** Invalid fields prevent submission. An interrupted response after saving shall not require an unrecognized duplicate request. Mail failure does not remove the saved transaction.
 
-### UC-10 — استلام وفحص
-- **الممثل:** مستودع/فاحص ومعتمد عند الحاجة.
-- **المسار:** ربط بوارد/PO ← تسجيل وصول وعدد ← فحص مقبول/مرفوض/قيد المراجعة ← توثيق نقص/زيادة/تلف ← اعتماد الكمية المقبولة ← تسجيل حركة وموقع وحجز مخصص إن كان مطلوبًا.
-- **النتيجة:** المتاح لا يشمل المرفوض أو المعلق. تسجيل الفحص وحده لا يصرف المنتج للعميل.
-- **الاستثناء:** استلام مكرر، دفعة ناقصة، رقم SKU مختلف، وحدات غير معتمدة → لا ترحيل صامت؛ تسوية مخولة مع مرجع.
-- **التتبع:** FUL-07، INV-02/03/08/09.
+**Traceability:** ORD-01; NOT-01/02; Q-12/18. **Allocation:** P2, not V1 contact inquiry.
 
-### UC-11 — تسليم جزئي وإغلاق
-- **الممثل:** مستودع وتوصيل ومبيعات/معتمد وعميل.
-- **المسار:** التحقق من موافقة التجزئة ← تخصيص صالح ← picking/packing ← وثائق ← صرف مرة واحدة ← إرسال ← إثبات تسليم بالكميات المستلمة فعليًا ← تحديث المسلم والمتبقي ← إشعار.
-- **النتيجة:** 4 مسلمة من 10 تبقي 6 مفتوحة؛ إغلاق التنفيذ بعد تسوية الباقي وفق السياسة.
-- **الاستثناء:** فقد/رفض/تلف أثناء التوصيل أو غياب POD → اختلاف موثق وإجراء معالجة لا تعليم الكل Delivered.
-- **التتبع:** FUL-08/09/10، CUS-04، NOT-02.
+### UC-03 — Create a Staff-Entered Request
+**Actor:** Authorized sales officer.
 
-### UC-12 — جرد/تحويل/تصحيح
-- **الممثل:** مستودع ومعتمد مستقل حسب السياسة.
-- **المسار:** تحديد نطاق وزمن قطع للجرد ← مقارنة ← فروقات بأسباب ← اعتماد ← حركة تصحيح. التحويل له خروج وفي الطريق ثم استلام منفصل.
-- **الاستثناء:** حركات تحدث أثناء الجرد، تحويل جزئي أو مفقود، إعادة تسجيل افتتاحي → منع خصم مزدوج وإبقاء أثر الفرق؛ سياسة زمن القطع تحتاج اعتماد.
-- **التتبع:** INV-06/07/10، ADM-04.
+**Main flow:** Select or register the customer → record contact and delivery details and optional project → select variants and quantities → review sourcing → prepare the commercial offer.
 
-### UC-13 — وصول عميل بدون حساب
-- **الممثل:** عميل يستلم رابطًا من جهة مخولة.
-- **المسار:** إصدار رمز محدود ← تحقق الصلاحية والنطاق ← قراءة مسموحة ← تحقق إضافي عند إجراء حساس وفق السياسة ← تسجيل الحدث دون تسريب الرمز.
-- **الاستثناء:** إعادة توجيه الرابط، انتهاؤه، إلغاؤه، تغيير المعرف، زيارة آلية من ماسح البريد → لا تغيير حالة عبر GET ولا توسع وصول.
-- **التتبع:** CUS-03، NFR-SEC-01/03، Q-27.
+**Outcome:** A transaction identifies its channel, employee, and creation time without creating a customer login implicitly.
 
-### UC-14 — تكوين Central Vacuum
-- **الممثل:** زائر/عميل وفريق فني للمراجعة.
-- **المسار:** فهم النظام ← استكشاف مكونات ← غرف ونقاط ومسارات أولية ← تطبيق قواعد موثقة ← BOM تقديري بإصدارات وقيم ← مشاركة للمراجعة.
-- **الاستثناء:** جهاز غير داعم، مكوّن غير متوافق، بيانات فنية ناقصة → بديل عرض/تحذير/عدم توصية، لا مخطط تنفيذ هندسي معتمد تلقائيًا.
-- **التتبع:** VAC-01/02/03، Q-24.
+**Exceptions:** Potential duplicate customer identities require review. External approval evidence shall identify the recording employee and the actual approving party.
 
-### UC-15 — نشر وترقية دون فقد البيانات
-- **الممثل:** مسؤول نشر مخول، لا مستخدم موقع.
-- **المسار:** اختبار الإصدار والترقية ← backup قابل للاسترجاع ← حزمة تستبعد الوثائق والأسرار والملفات الدائمة ← تغييرات قاعدة متوافقة قدر الإمكان ← تحويل الإصدار وفحصه ← مراقبة/معالجة الفشل.
-- **الاستثناء:** لا CLI، migration تقفل جدولًا كبيرًا، فشل جزئي، إصدار قديم لا يفهم حقلًا جديدًا → إيقاف/صيانة/خطة بديلة متفق عليها؛ لا reset ولا استرجاع backup يمحو طلبات أحدث بلا قرار واعٍ.
-- **التتبع:** NFR-REL-01/02/03، Q-25/28.
+**Traceability:** ORD-02/03; ADM-02; Q-12/14.
 
-## 3. مصفوفة الاستثناءات المشتركة
-| الاستثناء | ما لا يجوز | الإجراء المطلوب |
+### UC-04 — Issue and Review a Quotation
+**Actors:** Sales officer, business approver, authorized customer.
+
+**Main flow:** Review line data and terms → calculate authoritative totals → obtain required exceptions approval → preview → issue a fixed revision → share → record acceptance, rejection, or requested changes against that revision.
+
+**Outcome:** A traceable commercial decision followed by confirmation-condition review.
+
+**Exceptions:** Expiration, replacement, concurrent acceptance, changed quantity, excessive discount, or expired access shall not produce silent confirmation. Apply the approved revision or exception process.
+
+**Traceability:** ORD-03–08; CUS-02/03.
+
+### UC-05 — Verify Payment and Confirm Once
+**Actors:** Customer, provider, finance officer, confirmation service.
+
+**Main flow:** Register attempt with amount, currency, and reference → use approved provider flow → receive and verify event → reconcile → apply payment effect once → verify remaining conditions → confirm and hand over execution once.
+
+**Alternative:** Authorized manual payment or credit terms follow their approved evidence and authority rules.
+
+**Exceptions:** Forged, delayed, repeated, or mismatched events enter the relevant rejection or reconciliation path. Failed execution handover remains recoverable without duplicate financial or allocation effects.
+
+**Traceability:** PAY-01–03; ORD-08/09.
+
+### UC-06 — Import Locally Managed Products
+**Actor:** Authorized product manager. **Allocation:** V1 for DEANTE.
+
+**Main flow:** Obtain the accepted template → upload spreadsheet and image archive → validate file security, columns, identifiers, duplicates, and images → review proposed changes and errors → confirm → apply the approved import policy → retain results.
+
+**Exceptions:** Unsafe archive paths, decompression abuse, mismatched images, LUFLY-owned changes, and repeated submissions shall not cause unauthorized or duplicate modifications. Creation, update, failure isolation, and retry policy are subject to Q-11.
+
+**Traceability:** IMP-01–03; CAT-01/03; NFR-SEC-04.
+
+### UC-07 — Review Project Requirements
+**Actors:** Project specialist and technical reviewer.
+
+**Main flow:** Register the project → retain classified source revisions → validate spreadsheet extraction → create individual requirements → retrieve candidates or search manually → compare units and specifications → record deviations and decision → assemble the schedule → prepare a linked offer.
+
+**Exceptions:** PDF upload does not imply automatic OCR. Insufficient information remains unresolved; suggested matches do not constitute technical approval.
+
+**Traceability:** PRJ-01–06; Q-22.
+
+### UC-08 — Issue a Technical Package and Validate a PO
+**Actors:** Project specialist, technical reviewer, authorized customer or consultant, sales officer.
+
+**Main flow:** Select approved variants and document revisions → generate permitted datasheets → assemble the package manifest → review and issue → collect revision-specific decisions → revise where necessary → receive customer PO → compare products, quantities, prices, and terms → resolve differences → hand over for commercial confirmation.
+
+**Exceptions:** Partial approval, superseded files, unverified performance, late drawings, or PO discrepancies shall not approve unrelated or unresolved content.
+
+**Traceability:** DOC-02–06; PRJ-07/08; ORD-08/10.
+
+### UC-09 — Allocate Supply Sources
+**Actors:** Procurement officer, warehouse officer, applicable approver.
+
+**Main flow:** Read confirmed demand → check eligible available stock → reserve the stock portion → request production or procurement for the shortage → identify extra stock separately → apply a workflow-template version → assign owners and dates.
+
+**Outcome:** Each quantity has an identified purpose and source within approved demand.
+
+**Exceptions:** Conflicting reservations, supplier refusal, delay, or source changes require traceable replanning rather than silent replacement of prior allocations.
+
+**Traceability:** INV-04/05; FUL-01–06.
+
+### UC-10 — Receive and Inspect Goods
+**Actors:** Warehouse officer, inspector, applicable approver.
+
+**Main flow:** Link incoming documents → record arrival and count → classify accepted, rejected, and pending quantities → record discrepancies and evidence → approve eligible receipt → post the appropriate inventory and location effects and allocation where required.
+
+**Outcome:** Rejected and pending quantities do not become available. Receipt does not constitute customer dispatch.
+
+**Exceptions:** Duplicate receipt, incorrect SKU, shortage, overage, or unknown unit conversion requires controlled resolution.
+
+**Traceability:** FUL-07; INV-02/03/08/09.
+
+### UC-11 — Deliver Partially and Reconcile Outstanding Quantity
+**Actors:** Warehouse, delivery, sales or approver, customer.
+
+**Main flow:** Verify partial-delivery authority → confirm eligible allocation → pick and pack → prepare documents → issue once → dispatch → record accepted delivery quantities and required evidence → update delivered and outstanding quantities → notify authorized parties.
+
+**Outcome:** Delivering four of ten units leaves six outstanding. Execution closes only when remaining obligations are resolved under policy.
+
+**Exceptions:** Damage, loss, rejected delivery, or missing proof remains a recorded exception rather than full-delivery completion.
+
+**Traceability:** FUL-08–10; CUS-04; NOT-02.
+
+### UC-12 — Count, Transfer, or Correct Inventory
+**Actors:** Warehouse officer and applicable separate approver.
+
+**Main flow:** Define count scope and cut-off → compare physical and recorded quantities → explain discrepancies → approve → post traceable adjustment. A transfer separately records issue, transit, and receipt.
+
+**Exceptions:** Concurrent movements, incomplete transfer, and duplicate opening registration shall not cause double deduction or unrecorded stock creation.
+
+**Traceability:** INV-06/07/10; ADM-04.
+
+### UC-13 — Access a Transaction without an Account
+**Actor:** Authorized guest recipient.
+
+**Main flow:** Issue a scoped link → validate token, expiry, revocation, and resource scope → display permitted content → perform additional verification for sensitive actions → record the event without exposing the complete token.
+
+**Exceptions:** Forwarded, expired, revoked, or altered links shall not expand access. Automated email scanners and GET visits shall not accept an offer or change operational state.
+
+**Traceability:** CUS-03; NFR-SEC-01/03; Q-27.
+
+### UC-14 — Prepare a Central Vacuum Configuration
+**Actors:** Visitor or customer; specialist reviewer.
+
+**Main flow:** Explore system and components → configure preliminary rooms and inlets → apply verified routing and compatibility rules → generate an estimated BOM with rule and product revisions → share for technical review.
+
+**Exceptions:** Unsupported devices receive an alternative view. Missing technical data or incompatible components prevent unsupported recommendations.
+
+**Traceability:** VAC-01–03; Q-24.
+
+### UC-15 — Upgrade a Release without Replacing Business Data
+**Actor:** Authorized deployment operator.
+
+**Main flow:** Verify release tests and compatibility → verify backup and recovery plan → prepare the release excluding secrets and persistent data → apply reviewed compatible database changes → switch release and verify health → monitor and reconcile.
+
+**Exceptions:** Missing CLI, long table locks, partial database failure, or incompatible prior code requires a controlled maintenance or recovery plan. A destructive reset or automatic database restore shall not erase newer business records as a routine remedy.
+
+**Traceability:** NFR-REL-01–05; NFR-DR-01; Q-25/28.
+
+## 3. Cross-Domain Exception Controls
+| Exception | Prohibited outcome | Required disposition |
 |---|---|---|
-| سحب منتج LUFLY | حذف طلباته التاريخية أو إبقاؤه للبيع دون سياسة | حفظ snapshot وروابط الهوية ومعالجة العرض الحالي |
-| نقص مخزون عند تأكيد متزامن | حجز نفس الوحدة مرتين | حسم متسق وإعادة مراجعة أو توريد حسب الاتفاق |
-| تعطل البريد | فقد المعاملة/تكرارها | حفظ الحدث ومتابعة الفشل وإعادة إرسال منضبطة |
-| قبول/اعتماد قديم | تطبيقه على أحدث نسخة تلقائيًا | قرار مرتبط بالنسخة وفحص صلاحيتها |
-| تعديل قالب مراحل | إعادة كتابة الطلبات القائمة | نسخة جديدة للقادم وتعديل خاص مدقق للقائم |
-| استلام ناقص/تالف | اعتبار كامل المتوقع متاحًا | فصل الأبعاد والكميات والأسباب والأدلة |
-| إلغاء بعد الإنتاج | مسح الإنتاج أو الدفع | تحليل الأثر وتفويض وتعويضات/ردود حسب سياسة معلنة |
-| إخفاق استيراد جزئي | إعلان نجاح كامل أو إعادة الكل بلا كشف تكرار | تقرير وحالة واستئناف وفق Q-11 |
-| خلاف ضريبة/فاتورة | اعتماد مثال الرسم كقانون | مراجعة مالية/قانونية قبل إصدار وظيفتها |
+| LUFLY publication withdrawal | Deleting historical transactions or silently continuing to offer ineligible data | Preserve transaction evidence; apply the current source-display policy |
+| Concurrent demand for final stock | Allocating the same eligible unit twice | Consistent reservation outcome and approved shortage response |
+| Email failure | Lost or repeated business transaction | Retained transaction, observable failure, controlled retry |
+| Decision on obsolete revision | Applying approval automatically to the latest content | Revision-specific eligibility check and recorded decision |
+| Workflow-template change | Rewriting ongoing execution history | New template version and separately controlled instance amendments |
+| Short or damaged receipt | Making all expected quantity available | Explicit received, accepted, restricted, and discrepancy quantities |
+| Cancellation after production | Deleting production or payment evidence | Authorized impact review and applicable compensation or refund process |
+| Partial import failure | Declaring complete success or duplicating successful rows on retry | Row-level outcome and approved recovery policy |
+| Unresolved tax or invoice rule | Treating an illustrative figure as policy | Finance and applicable legal approval before release |
+
+## 4. V1 Administration Use Case
+
+### UC-16 — Administer the Public Website and Both Catalogs
+**Actors:** Authorized content editor, product manager, and system administrator.
+
+**Main flow:** Sign in → open the role-appropriate unified dashboard → maintain and publish approved public content → inspect LUFLY source status and eligible product presentation without editing source master data → create or update DEANTE categories, families, variants, technical information, images, relationships, and documents → validate completeness → publish → review the public result and attributable history.
+
+**Outcome:** Visitors receive approved content and eligible product information from both brands; staff operate the included V1 capabilities through one administration platform.
+
+**Exceptions:** Missing mandatory DEANTE data prevents publication; insufficient permission prevents direct and interface operations; source failure follows the approved LUFLY policy; a file replacement retains its preceding document revision; unauthorized LUFLY master-data editing is rejected.
+
+**Traceability:** WEB-01–06; CAT-01–07; IMP-01–03; INT-01–04; DOC-01/02; ADM-01–03; NOT-01.

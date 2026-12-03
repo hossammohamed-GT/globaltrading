@@ -1,25 +1,18 @@
 # Global Trading UAE — Documentation
 
-هذا هو المكان المركزي لشرح المشروع ومتطلباته وتصميمه وتشغيله. لا توجد موافقة على بدء التنفيذ حتى الآن.
+## Formal Documents
+- [Platform Overview](PROJECT_OVERVIEW.md)
+- [Software Requirements Specification](srs/README.md)
+- [Consolidated SRS Publication](Global-Trading-SRS.html)
+- [Scope and Governance](srs/scope-decisions-and-risks.md)
+- [Decision Register](srs/open-questions.md)
+- [Reference Register](references/README.md)
 
-## المحتويات
-- [تعليمات العمل بالعربية والإنجليزية](../AGENTS.md)
-- [شرح المشروع بلغة واضحة](PROJECT_OVERVIEW.ar.md)
-- [حزمة SRS وحالة الاعتماد](srs/README.md)
-- [نسخة HTML مجمعة مع الرسومات](Global-Trading-SRS.html)
-- [الأسئلة والقرارات المفتوحة](srs/open-questions.md)
+## Baseline
+SRS revision 0.3 incorporates the confirmed first-release scope: the public website, LUFLY integration, complete DEANTE catalog administration, and unified administration of these capabilities. The complete requirements baseline remains subject to owner approval.
 
-## حالة المصادر
-- المصدر المتاح حاليًا: وصف صاحب المشروع في المحادثة والقيود التقنية المتفق عليها فيها.
-- تم العثور على المرفقات على `origin/main` داخل `DOCS/` بحروف كبيرة، عند commit `4167622`، وليست ضمن ملفات الفرع الحالي. راجع [فهرس المراجع](references/README.md). تمت مراجعة المرجع النصي للأنظمة والرسومات الـ14 وطبقة نص ملف الشركة وبنية SQL ومشاهدة اللوجو؛ الحدود والنتائج في [مراجعة المصادر](references/review-findings.md).
-- عند وصول المرفقات نراجعها ونفهرسها هنا، مع تسجيل التعارضات مع الوصف بدل حسمها افتراضيًا.
-- قاعدة LUFLY مرجع للفهم فقط؛ لا تُنفذ أو تُستورد. أي ملخص لها يجب ألا يكشف أسرارًا أو بيانات شخصية.
+## Repository Guidance
+Formal specification documents and diagram annotations use English. Application implementation and explanatory documentation are maintained separately. Internal working instructions and technical verification records are not part of the formal SRS publication.
 
-## تنظيم مقترح عند الحاجة
-- `srs/`: المتطلبات وقواعد العمل والأدوار ومعايير القبول والقرارات.
-- `references/`: المراجع المسموح بحفظها بعد مراجعة حساسيتها.
-- `design/`: توثيق الهوية وتجربة الاستخدام والـ Design System.
-- `architecture/`: المعمارية والعقود التقنية بعد اعتماد متطلباتها.
-- `operations/`: التشغيل المحلي والنشر والترقيات والاسترجاع بعد حسم بيئة الاستضافة.
-
-لا ننشئ ملفات تشغيل أو تطبيق داخل التوثيق كوسيلة لتجاوز شرط عدم البدء في التنفيذ. ملفات التوثيق والمراجع لا تدخل حزمة نشر التطبيق.
+- [Working Instructions](../AGENTS.md)
+- [Internal Documentation Verification](internal/documentation-validation.md)

@@ -8,6 +8,8 @@
 - Current scope and approval status are tracked in `docs/srs/README.md`. Changes after approval require documented impact and owner agreement.
 
 ### Repository boundaries
+- Formal project documents, including every SRS Markdown page, the HTML publication, and diagram annotations, must be written entirely in English using professional business and requirements language. Do not include agent commentary, file-generation details, tool limitations, or explanations of how diagrams were produced in the formal SRS. Keep internal verification records separate and do not embed these bilingual working instructions in the formal publication.
+- V1 scope is confirmed: the public visitor website, secured read-only LUFLY integration, complete local DEANTE catalog administration, and unified administration of the website and both brands within their ownership boundaries. Do not reopen this boundary as an unanswered question or imply LUFLY master data can be edited. Commercial payment, inventory, project execution, procurement, and delivery are not automatically part of V1.
 - All explanatory material belongs under root `docs/`: requirements, architecture, deployment instructions, code explanations, API documentation, design-system documentation/prototypes, references, and decisions.
 - This root `AGENTS.md` is the deliberate exception so future agents can discover these instructions.
 - `frontend/` and `backend/` are reserved for application implementation and necessary runtime/build/dependency/test configuration and assets; do not add standalone explanatory documents there.
@@ -40,6 +42,8 @@
 - حالة النطاق والاعتماد موجودة في `docs/srs/README.md`. التغييرات بعد الاعتماد تحتاج توثيق أثرها والاتفاق عليها.
 
 ### أماكن الملفات وأسلوب الكتابة
+- المستندات الرسمية، ومنها كل صفحات SRS بصيغة Markdown ونسخة HTML وشروح الرسومات، بالإنجليزية بالكامل وبأسلوب مهني. لا يوضع فيها كلام المساعد أو تفاصيل توليد الملفات أو أدوات الرسم وحدودها. سجلات الفحص الداخلي منفصلة ولا تُدمج هذه التعليمات الثنائية اللغة في الوثيقة الرسمية.
+- نطاق V1 محسوم: الموقع العام للزائر، وتكامل LUFLY الآمن للقراءة فقط، وإدارة كتالوج DEANTE بالكامل محليًا، ولوحة موحدة لإدارة الموقع والعلامتين ضمن حدود ملكية البيانات. لا يُعاد طرح هذا النطاق كسؤال غير محسوم، ولا يُفهم منه السماح بتعديل أصل بيانات LUFLY. الدفع والمخزون والمشروعات التشغيلية والتوريد والتسليم ليست ضمن V1 تلقائيًا.
 - كل الشرح داخل `docs/` في الرووت: المتطلبات والمعمارية والتشغيل والنشر وشرح الكود وتوثيق API ومراجع المشروع وقراراته وتوثيق ونماذج الـ Design System.
 - الاستثناء المقصود هو ملف `AGENTS.md` في الرووت كي يقرأه أي مساعد يعمل على المشروع.
 - `frontend/` و`backend/` مخصصان للتطبيق وملفاته اللازمة: الكود وإعدادات البناء والتشغيل والاعتماديات والاختبارات والأصول المستخدمة فعليًا؛ لا نضيف داخلهما ملفات شرح مستقلة.

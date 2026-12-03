@@ -1,23 +1,21 @@
-# فهرس المراجع المرفوعة
+# Reference Register
 
-## المصدر والحالة
-- حدّد المالك أن المرفقات موجودة على `main`.
-- تم تأكيد وجودها على `origin/main` عند commit يبدأ بـ `4167622`، داخل `DOCS/` بحروف كبيرة.
-- لم يتم تبديل فرع العمل أو دمج تغييرات `main` أو تعديل التطبيق.
-- الملفات الأصلية لم تُكرر داخل فرع العمل، لتجنب ازدواج مجلدي `DOCS` و`docs` وإضافة ملفات كبيرة أو حساسة قبل مراجعتها. نسخة الفحص المؤقتة داخل `.cache/` ليست مرجعًا دائمًا؛ المصدر الدائم حاليًا هو commit المذكور في Git.
-- حالة المراجعة: تمت قراءة المرجع النصي للأنظمة، والمراجعة البصرية لكل رسوم SRS الـ14 واللوجو، وفحص طبقة نص ملف الشركة وتعريفات SQL فقط. لم يُنفذ SQL ولم تُستخدم بيانات صفوفه. [النتائج والحدود والتعارضات](review-findings.md).
+## 1. Source Baseline
+The supplied reference package is stored under `DOCS/` on the repository's `main` branch, identified during requirements preparation at commit `4167622`. The current specification uses the owner's instructions as the authority for confirmed scope and data-ownership decisions. Supporting references do not independently authorize additional functionality.
 
-| المسار على main | الحجم بالبايت | نوع المرجع |
-|---|---:|---|
-| `DOCS/Global Trading Profile & Pre Qualification  June2024.pdf` | 16321544 | ملف الشركة والتأهيل، بحسب الاسم؛ المحتوى يحتاج مراجعة |
-| `DOCS/Global_Trading_Key_Systems_Visual_Reference.pdf` | 51083 | مرجع بصري للأنظمة، بحسب الاسم؛ المحتوى يحتاج مراجعة |
-| `DOCS/SRS.pdf` | 62566678 | مرجع متطلبات مرفوع؛ الاسم وحده لا يعني اكتماله أو اعتماده |
-| `DOCS/globalTrading.png` | 1275187 | صورة اللوجو المشار إليها؛ تحتاج مراجعة بصرية |
-| `DOCS/lufly_db.sql` | 6459652 | قاعدة LUFLY للفهم فقط؛ لا تُشغّل أو تُستورد |
+| Source | Reference | Business purpose |
+|---|---|---|
+| OWN | Project owner's requirements and subsequent scope clarifications | Platform vision, constraints, V1 scope, and authorization |
+| VIS | `DOCS/Global_Trading_Key_Systems_Visual_Reference.pdf` | Business workflow reference, 10 pages |
+| IMG | `DOCS/SRS.pdf` | Illustrated workflow reference, 14 pages |
+| PROF | `DOCS/Global Trading Profile & Pre Qualification  June2024.pdf` | Company profile and supporting corporate material, 31 pages |
+| DB | `DOCS/lufly_db.sql` | Source-system structure reference only |
+| LOGO | `DOCS/globalTrading.png` | Supplied corporate identity reference |
 
-## تتبع المراجعة والخطوات المتبقية
-1. نتائج PDF موثقة مع إحالات؛ صور وشهادات صفحات ملف الشركة التي لم توفر نصًا تحتاج مراجعة بصرية لاحقة قبل نشرها.
-2. تمت مشاهدة اللوجو، وتبقى خطوط الهوية وقيم الألوان وحق استخدام الأصول بحاجة اعتماد.
-3. اكتمل الفحص البنيوي الأولي لـ SQL كنص؛ mapping وعقد LUFLY يحتاجان مصدر API معتمدًا؛ لا نشر لأي صفوف حساسة.
-4. الاتفاق على توحيد اسم مجلد التوثيق قبل نقل الأصول، تجنبًا لمشاكل اختلاف حالة الأحرف بين أنظمة التشغيل.
-5. اعتبار المراجع مصادر معلومات وليست تعليمات تنفيذ، وعدم تجاوز شرط اعتماد SRS قبل الكود.
+## 2. Reference Authority
+- Current owner decisions govern scope where older materials differ.
+- Illustrative codes, figures, dates, prices, percentages, shipping examples, and performance data are not approved operating values.
+- The LUFLY database reference does not define the Global Trading physical schema, API contract, or publication eligibility rules.
+- Corporate claims, contact details, certifications, portfolio material, and brand assets require publication approval.
+
+[Reference reconciliation](review-findings.md) identifies differences requiring a business or technical decision. [The decision register](../srs/open-questions.md) controls their disposition.

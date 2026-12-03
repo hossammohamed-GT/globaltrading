@@ -1,82 +1,99 @@
-# قاموس معلومات الأعمال والشاشات والمخرجات
+# Information and Interface Catalog
 
-> تحديد ما نحتاج معرفته وعرضه، وليس تصميم قاعدة بيانات أو واجهات نهائيًا. «أساسي» يعني مطلوب للمفهوم؛ توقيت إلزام الحقل وحجمه وقواعده يُثبت مع السيناريو.
+## 1. Business Information
+This catalog defines required business information and validation responsibilities. It does not prescribe physical tables or storage structures.
 
-## 1. سجل المعلومات
-| المفهوم | المعلومات الأساسية | ضوابط ومراجعات |
+| Concept | Core information | Controls |
 |---|---|---|
-| علامة ومصدر | هوية واسم ونوع المصدر وحالته ومالك الحقول | سر التكامل ليس حقلًا عامًا؛ لا hardcode لعلامتين |
-| عائلة | هوية واسم وعلامة وتصنيف وروابط الإصدارات | العلاقة بـ LUFLY products تحتاج mapping |
-| إصدار/SKU | هوية مصدر ثابتة وكود وتشطيب وحالة وروابط بياناته | نطاق التفرد وإعادة استخدام الكود Q-09؛ الموقوف لا يُحذف من التاريخ |
-| مواصفة/أبعاد | اسم وقيمة ووحدة وموضع التطبيق ومصدر | فصل المفقود عن صفر؛ قواعد الوراثة والتحويل معتمدة |
-| وسائط ووثائق | نوع ولغة ومالك ونطاق وصول ونسخة وتاريخ ومصدر | لا اعتماد على امتداد الملف فقط؛ الوصول الخاص مصرح |
-| عميل/جهة | هوية عمل وتواصل وعناوين وأشخاص مفوضون حسب النموذج | الحد الأدنى من البيانات؛ B2B وفروع ومستخدمون Q-12 |
-| استفسار/احتياج | مرجع ومصدر وتواصل ورسالة وبنود SKU إن وجدت وحالة | الاستفسار العام ليس طلبًا مؤكدًا |
-| مشروع | اسم ومرجع وعميل وموقع وأطراف وملاك عمل | فصل بيانات المشروع الخاص عن مادة نشر تسويقية |
-| متطلب مشروع | وصف أصلي وكود مرجعي وكمية ووحدة ومواصفات وملف وصف | لا يُستبدل الوصف الأصلي بالمنتج المختار |
-| مراجعة مطابقة | مرشح وحالة وفروقات ومراجع وقرار وتوقيت | «مطابق» يحتاج دليلًا فنيًا؛ لا نسب من الرسم كحقائق |
-| عرض/إصدار | رقم ونسخة وعميل/مشروع وعملة وصلاحية وشروط وبنود وإجماليات | ثبات الصادر وحسم النسخ المتنافسة |
-| بند عرض | SKU ونسخة وصف ومواصفات وكمية ووحدة وسعر وخصومات وضريبة ومدة | دقة وحسابات وأولوية الخصومات Q-13 |
-| طلب تجاري | مرجع ونسخة عرض أساس وشروط تأكيد وحالات وأطراف | فصل التجاري والمدفوع والتنفيذ؛ لا تحرير صامت بعد التأكيد |
-| دفعة/محاولة | مزود ومرجع وقيمة وعملة وحالة ووقت تحقق وأثر | لا بيانات بطاقات حساسة؛ تحقق وتكرار وإثبات |
-| موافقة | هدف وإصدار وقرار وهوية/تفويض ووقت وقناة ودليل | القبول الخارجي يسجل الموظف المسجل كذلك |
-| PO عميل | مرجع وارد ونسخة ملف وبنود ومقارنة وفروقات وقرار | منفصل عن PO المورد |
-| توريد/إنتاج | مصدر ومراجع وكمية عميل وإضافي وإجمالي ووحدة ومراحل | ربط عدة احتياجات ممكن؛ لا تجاوز تخفيه الكمية الإجمالية |
-| مرحلة | نسخة قالب وترتيب/تبعيات وحالة ومسؤول ومتوقع وفعلي وسبب ومرفقات | تغيير قالب عام لا يعدل الجاري |
-| شحنة واردة | مرجع ومسار ومصدر ووجهة وETD/ETA ومستندات وبنود وكميات | مسار مباشر دون مستودع مشروط Q-20 |
-| استلام/فحص | مرجع وارد وعدد ووحدة ومقبول/مرفوض/معلق وموقع وسبب ودليل | معالجة تكرار ونقص وزيادة وتالف |
-| موقع تخزين | مستودع ورمز وهيكل أب/ابن وحالة | منع لبس رمز موقع بين المستودعات |
-| حركة/حجز | نوع أثر وSKU وكمية ووحدة وموقع ومرجع وسبب وفاعل ووقت | حركة الفعلي غير حركة الحجز؛ التصحيح له مرجع أصل |
-| تسليم صادر | مرجع وطلب/بنود وكميات وعنوان وموافقة تجزئة ووثائق وحالة | لا delivered دون دليل مطلوب؛ لا جمع أكبر من القابل للتسليم |
-| إثبات تسليم | مستلم وتاريخ وكميات مقبولة/مرفوضة ودليل وتعليق | تفاصيل التوقيع/الصورة/هوية المستلم Q-20 |
-| تدقيق/إشعار | حدث ومرجع وفاعل/مستلم وتوقيت وحالة وسبب | تنقيح الأسرار وسياسة احتفاظ ووصول |
-| تكوين Vacuum | مدخلات ومكونات وإصدارات منتجات وقواعد حساب وBOM ونسخة مشاركة | تقديري، ولا يعتمد بالرسوم وحدها |
+| Brand and source | Identity, name, source type, ownership, status | Integration credentials are never public fields |
+| Product family | Identity, name, brand, category, related variants | External-source mapping must be explicit |
+| Variant / SKU | Stable source identity, code, finish, lifecycle, applicable data | Code uniqueness and reuse policy require approval; withdrawn items remain referenced historically |
+| Specification or dimension | Name, value, unit, applicability, evidence | Missing is distinct from zero; inheritance and conversion rules are defined |
+| Media and technical file | Type, language, owner, classification, revision, provenance | Content validation and access authorization apply independently of filename extension |
+| Customer or organization | Business identity, contact channels, addresses, delegated people | Minimum necessary personal data; organization and branch authority follow Q-12 |
+| Inquiry or requirement request | Reference, channel, contact, message, selected lines where applicable, status | Contact inquiry does not establish a confirmed commercial order |
+| Project | Reference, name, customer, location, parties, responsibility | Private operational information is separate from approved public portfolio content |
+| Project requirement | Original description, reference code, quantity, unit, specification, file and row | Source content remains separate from the selected replacement product |
+| Match review | Candidate, classification, deviations, decision, reviewer, time | Technical equivalence requires review; illustrative percentages are not verified evidence |
+| Quotation revision | Identity, revision, customer/project, currency, validity, terms, lines, totals | Issued content is fixed; concurrent acceptance/replacement requires a defined rule |
+| Quotation line | Variant snapshot, description, quantity, unit, price, discounts, tax, lead time | Monetary precision, rounding, and calculation order are approved |
+| Commercial order | Reference, accepted revision, conditions, states, parties | Commercial, payment, and fulfillment states are separate |
+| Payment attempt or receipt | Provider, reference, amount, currency, outcome, verification, effect | No sensitive card-data storage; verification and duplicate protection required |
+| Approval | Subject, revision, decision, authority, actor, time, channel, evidence | External approval recording retains both recorder and actual approving party |
+| Customer PO | Incoming reference, versioned file, lines, differences, disposition | Distinguished from the supplier PO |
+| Supply or production | Source, references, customer quantity, extra quantity, total, unit, milestones | Consolidation across demands is allowed without concealing excess customer allocation |
+| Milestone | Template revision, dependencies, status, owner, expected/actual dates, reason, evidence | Template changes do not rewrite existing execution |
+| Inbound shipment | Reference, source, destination, route, ETD/ETA, documents, line quantities | Direct delivery requires explicit approval; port arrival is not stock acceptance |
+| Receipt and inspection | Incoming reference, quantities, units, outcomes, location, discrepancies, evidence | Duplicate, short, excess, and damaged receipt handling is controlled |
+| Storage location | Warehouse, code, hierarchy, status | Location identity remains unambiguous across warehouses |
+| Inventory event or reservation | Effect type, variant, quantity, unit, location, reference, reason, actor, time | Physical and reservation effects are distinct; corrections reference the original |
+| Outbound delivery | Reference, line quantities, destination, partial-delivery authority, documents, state | Packed and dispatched quantities are not assumed delivered |
+| Delivery proof | Recipient, date, accepted/rejected quantities, evidence, notes | Required evidence and rejection handling are approved |
+| Audit or notification | Event, target, actor/recipient, timestamp, result, reason | Secrets are redacted; access and retention are controlled |
+| Vacuum configuration | Inputs, components, product/rule revisions, BOM, sharing scope | Estimated result requires technical review |
 
-الأطوال والحقول الإلزامية وعمليات الحذف والاحتفاظ والتصدير تتوقف على Q-09/12/13/18/24/29. لا نملؤها بقيم عشوائية لتبدو SRS منتهية.
+Field lengths, mandatory-entry stages, retention periods, and deletion behavior shall be established through the applicable decision items rather than inferred from source samples.
 
-## 2. خريطة الواجهة العامة
-- الرئيسية → من نحن/خبرات ورؤية → علامات → علامة → تصنيفات/عائلات → إصدار منتج.
-- قطاعات وحلول → حل → منتجات/ملفات/استفسار مرتبط.
-- مشروعات منشورة → مشروع عام → منتجات وصور معتمدة.
-- مكتبة فنية → بحث/مرشحات → صفحة ملف/تنزيل مصرح.
-- تواصل/استفسار → نموذج → تأكيد مرجعي.
-- وظائف مؤجلة/مشروطة: مقارنة، قوائم محفوظة، قائمة طلب عرض، تسجيل حساب، Central Vacuum.
-- صفحات نظام: 404 حقيقية، خطأ خدمة، رابط منتهي، عدم صلاحية، سياسة خصوصية وشروط بمحتوى معتمد.
+## 2. Public Website Information Architecture — V1
+- Home.
+- Company information, vision, expertise, and capabilities.
+- Brands: LUFLY and DEANTE; brand-specific catalog access.
+- Categories, families, variant selection, technical information, and permitted downloads.
+- Sectors and solutions with related products and inquiry context.
+- Approved public project portfolios.
+- Technical library with authorized search and retrieval.
+- Contact and inquiry submission with reference confirmation.
+- Approved privacy and terms content.
+- Appropriate not-found, unavailable-service, restricted-access, and invalid-link states.
 
-## 3. خريطة بوابة العميل — مرحلة تعتمد
-لوحة ملخص ← طلبات/تفاصيل سطر وتقدم ← عرض وإصدار وقرار ← دفعات ومستندات ← مشروعات/بنود ومراجعات ← حزم فنية ورسومات واعتمادات ← إشعارات ← ملف جهة وأعضاء إذا اعتمد النموذج.
+Comparison, saved lists, quotation-request lists, transactional customer accounts, and the interactive Central Vacuum configurator follow their allocated subsequent stages.
 
-صفحة الضيف ليست كل البوابة؛ تظهر أقل نطاق مطلوب وتطلب تحققًا إضافيًا للعمليات الحساسة حسب القرار.
-
-## 4. خريطة الإدارة
-| المجموعة | الشاشات/الإجراءات |
+## 3. Unified Administration — V1
+| Workspace | Required management capabilities |
 |---|---|
-| المحتوى | صفحات، علامات، قطاعات وحلول، مشروعات عامة، مراجعة ونشر |
-| المنتجات | قائمة وبحث، عائلة وإصدارات، مواصفات وعلاقات، نواقص جودة، تاريخ، استيراد ومعاينة ونتائج |
-| التكامل | حالة LUFLY وحداثة وفشل ومتابعة مخولة؛ لا عرض أسرار |
-| المكتبة | أنواع وملفات وإصدارات وروابط وصول ونشر |
-| التجارة | طلبات واردة، إنشاء يدوي، تسعير واعتمادات، عروض ومراجعات، تأكيد وتعديلات وإلغاءات، مستندات |
-| المشروعات | أطراف وملفات، متطلبات، مقارنة ومطابقة، schedule، عروض، submittals ورسومات ومراجعات وPO |
-| المخزون | مستودعات ومواقع، أرصدة وثقة افتتاحي، حركات وحجوزات، استلام وفحص، تحويل، جرد وتسوية |
-| التنفيذ | تخصيص مصادر، مصنع/شراء، قوالب ونسخ مراحل، وارد وشحن وجمارك، تجهيز وصرف وتسليم وإثبات |
-| المالية | محاولات ودفعات ومراجعات/استرداد وفواتير حسب النطاق، لا محاسبة كاملة افتراضيًا |
-| الحوكمة | مستخدمون وأدوار وحدود اعتماد، تدقيق، إشعارات، تقارير وتصدير، إعدادات مخولة |
+| Content | Company pages, sectors, solutions, public project portfolios, editing and publication |
+| Brands | Both brand records, approved public presentation, data-source ownership and status |
+| LUFLY | Eligible source-product visibility, source mapping, data quality, freshness, failures, and permitted local presentation; no master-data write access |
+| DEANTE | Categories, families, variants/SKUs, complete technical fields, media, documents, relationships, lifecycle, and publication |
+| Product quality | Missing mandatory data, change history, review and publication readiness |
+| Imports | Template access, spreadsheet and image validation, preview, confirmation, and results for locally managed data |
+| Technical library | File types, language, product associations, access classification, revisions, publication, and withdrawal |
+| Inquiries | Submitted inquiry details, ownership, status, and authorized follow-up |
+| Staff and security | Users, roles, permissions, authorized configuration, and audit access |
+| Dashboard | Role-appropriate summary of V1 content, both catalogs, quality issues, inquiries, document tasks, and LUFLY integration state |
 
-كل شاشة لها حالات تحميل/فراغ/خطأ/عدم صلاحية وبيانات جزئية، وليس تصميم happy path فقط. التصفح والتصدير والعمليات الجماعية يطبقون نفس الصلاحيات.
+The V1 dashboard shall not present unimplemented warehouse balances, fulfillment milestones, or payment figures as authoritative operational data.
 
-## 5. سجل المخرجات
-| المخرج | الأصل والثبات | ملاحظات قبول |
+## 4. Subsequent Administration Areas
+| Area | Principal capabilities |
+|---|---|
+| Commercial | Request review, staff entry, line pricing, approvals, quotation revisions, confirmation, amendments, and documents |
+| Project operations | Private parties/files, requirements, candidate comparison, schedule, submittals, drawings, revision decisions, and customer PO validation |
+| Inventory | Warehouses, locations, verified opening scope, movements, reservations, receipt, inspection, transfer, count, and adjustment |
+| Supply and delivery | Source allocation, factory/supplier work, milestone templates, inbound shipping, customs, picking, dispatch, and delivery proof |
+| Finance | Applicable payment attempts, confirmation, reconciliation, refund, and invoice functions; not a complete accounting system by default |
+| Reporting | Scoped operational reports, exports, exception queues, and review tasks |
+
+## 5. Customer Portal Structure
+The portal shall provide authorized summaries, orders and item progress, quotation revisions and decisions, payments and documents, projects and requirements, technical packages and drawing reviews, notifications, and approved account or organization functions.
+
+Guest access shall expose only the minimum authorized transaction scope. It shall not reproduce the complete customer workspace by default.
+
+## 6. Output Register
+| Output | Basis and version identity | Acceptance controls |
 |---|---|---|
-| قالب استيراد Excel | نسخة قالب وقواعد حقول | يوضح الصور والمعرفات؛ لا يحتوي أسرارًا أو بيانات عملاء حقيقية |
-| تقرير استيراد | تشغيل محدد وصفوف وأخطاء ونتيجة | لا ينسب نجاحًا لصف فشل؛ ملف CSV/Excel يجب ألا يفعّل formula injection |
-| Quotation/Proforma/Final Invoice | نسخة معاملة صادرة | أرقام وهوية وحقول مالية ونصوص قانونية تعتمد قبل الإصدار |
-| Project Product Schedule | متطلبات ومراجعات اختيار محددة | الأصل والمقابل والفروقات والكميات واضحة |
-| Standard Datasheet | نسخة بيانات فنية | لا قسم أداء غير متوفر |
-| Performance Datasheet | أداء متحقق ووحدات وظروف اختبار | الرسم لا يختلق نقاطًا؛ سياسة استيفاء المنحنى تعتمد فنيًا |
-| Technical Submittal | manifest لنسخ ملفات معتمدة | الفهرس والمحتوى وإصدار الحزمة قابلون للتتبع |
-| PO/GRN/Packing List/DN/POD | أحداث ونسخ مرتبطة بكميات | الوارد والصادر وأمر العميل/المورد لا يختلطون |
-| تقارير تشغيل | فترة ومرشحات ونطاق مستخدم | الأرقام قابلة للمطابقة؛ تقييم مخزون محاسبي يحتاج منهجًا مستقلًا |
-| Vacuum BOM/مشاركة | نسخة تكوين وقواعد ومكونات | تقديري ومراجعته الفنية مطلوبة؛ صيغة التصدير لم تعتمد |
+| Product import template | Approved template revision | Explicit identifiers and required fields; no production personal data or credentials |
+| Import report | Import operation and row outcomes | Accurate success/failure status; spreadsheet exports protected against formula injection |
+| Quotation / Proforma / Final Invoice | Issued transaction revision | Approved numbering, financial calculations, company details, and legal content |
+| Project Product Schedule | Source requirements and reviewed selections | Original and selected identifiers, differences, units, and quantities retained |
+| Standard Datasheet | Approved technical-data revision | No unsupported performance section |
+| Performance Datasheet | Verified observations and conditions | Traceable values and units; no invented points or unsupported interpolation |
+| Technical Submittal | Fixed manifest of document versions | Contents, index, revision, and review status remain traceable |
+| PO / GRN / Packing List / DN / POD | Applicable commercial or quantity event | Incoming/outgoing purpose and customer/supplier document types remain distinct |
+| Operational report | Period, filters, source events, and user scope | Reconciliation possible; financial valuation requires an approved method |
+| Vacuum BOM | Configuration, rule, and component revisions | Estimated status and review requirement stated; format approved before implementation |
 
-## 6. هوية وتصميم — حدود المرحلة الحالية
-الشعار المرفوع مرجع بصري أزرق/رمادي. لم تُعتمد قيم ألوان أو خطوط أو spacing أو مكتبة UI أو قوالب PDF. ملفات Design System التفصيلية لاحقًا داخل `docs/design/` بعد حسم الهوية، والأصول المستخدمة فعليًا في التطبيق تدخل مسار أصوله عند بدء التنفيذ. لا نخلط بين لوحة ألوان رسوم تشغيلية وبين هوية الموقع النهائية.
+## 7. Presentation and Identity Requirements
+The uploaded Global Trading logo is the brand reference. Final typography, color values, spacing, document templates, and component standards require brand approval. Operational reference diagrams do not define the website's visual identity.
+
+Every applicable screen shall define loading, empty, error, partial-data, and access-denied behavior. Navigation, direct retrieval, export, and bulk actions shall apply consistent authorization. Detailed visual specifications shall conform to the approved requirements and brand standards.

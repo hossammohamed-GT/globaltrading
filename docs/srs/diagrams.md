@@ -1,109 +1,107 @@
-# الرسومات التوضيحية للمتطلبات
+# System and Process Models
 
-**مسودة مراجعة 0.2.** الرسومات SVG قابلة للعرض دون إنترنت أو Node، ومع كل رسم مصدر Mermaid قابل للتعديل. التسميات داخل الرسومات بالإنجليزية، والشرح بالعربية. مصادر Mermaid تمثل العلاقات؛ مواقع العناصر في SVG تنسيق توثيقي وليست مولدة آليًا من محرك Mermaid.
+The following models define system boundaries, information ownership, business transitions, and cross-domain controls. Release allocations are governed by the scope baseline. Illustrative quantities do not establish commercial or engineering policy.
 
-الأرقام أمثلة توضيحية. عند اختلاف الرسم وقاعدة عمل أو قرار معتمد، نسجل التعارض ونحدّث الاثنين؛ لا يمنح الرسم صلاحيات أو شروطًا غير معتمدة.
+## D-01 — Platform Context
 
-## D-01 — سياق المنصة والأطراف
+![D-01: Platform Context](diagrams/01-platform-context.svg)
 
-![سياق المنصة والأطراف](diagrams/01-platform-context.svg)
+The platform provides a common interface for customers and authorized staff. LUFLY is an external read-only source. Business records and persistent files remain under the applicable Global Trading ownership and access controls. Payment services belong to a subsequent commercial release.
 
-العملاء والموظفون يصلون إلى منصة واحدة؛ LUFLY مصدر خارجي للقراءة، ولا يصل المتصفح إلى MySQL. الحدود ليست تقسيم Microservices.
+[Model](diagrams/01-platform-context.svg) · [Model source](diagrams/01-platform-context.mmd)
 
-[فتح الرسم](diagrams/01-platform-context.svg) · [مصدر Mermaid](diagrams/01-platform-context.mmd)
+## D-02 — Customer-to-Delivery Journey
 
-## D-02 — رحلة العميل من الاكتشاف إلى التسليم
+![D-02: Customer-to-Delivery Journey](diagrams/02-customer-to-delivery.svg)
 
-![رحلة العميل من الاكتشاف إلى التسليم](diagrams/02-customer-to-delivery.svg)
+The complete business journey connects discovery, requirement review, commercial and technical approval, confirmation, supply, accepted receipt, dispatch, and delivery evidence. This platform-wide model includes subsequent releases; V1 provides the public discovery, catalog, inquiry, and administration capabilities.
 
-مسار تلخيصي؛ مخزون جاهز لا يحتاج تصنيعًا، ومراجعات العميل تعيد البنود للمرحلة المناسبة. الطلب الأولي لا يساوي دفعًا فوريًا.
+[Model](diagrams/02-customer-to-delivery.svg) · [Model source](diagrams/02-customer-to-delivery.mmd)
 
-[فتح الرسم](diagrams/02-customer-to-delivery.svg) · [مصدر Mermaid](diagrams/02-customer-to-delivery.mmd)
+## D-03 — Product Data Ownership
 
-## D-03 — مصادر المنتجات والعائلات والإصدارات
+![D-03: Product Data Ownership](diagrams/03-product-ownership.svg)
 
-![مصادر المنتجات والعائلات والإصدارات](diagrams/03-product-ownership.svg)
+LUFLY master data remains externally owned and read-only. DEANTE is administered locally. Families support browsing; actual variants identify commercial and inventory units. Prices and warehouse quantities are separate information domains. The catalog and both brand-administration boundaries are included in V1.
 
-لا يعني الكتالوج الموحد نسخ قاعدة LUFLY. تفاصيل الكاش والهوية والوراثة تحتاج عقد API. لا يُؤخذ مخزون Global من stock_status الخارجي.
+[Model](diagrams/03-product-ownership.svg) · [Model source](diagrams/03-product-ownership.mmd)
 
-[فتح الرسم](diagrams/03-product-ownership.svg) · [مصدر Mermaid](diagrams/03-product-ownership.mmd)
+## D-04 — Commercial Confirmation Gates
 
-## D-04 — بوابات اعتماد الطلب التجاري
+![D-04: Commercial Confirmation Gates](diagrams/04-commercial-state-gates.svg)
 
-![بوابات اعتماد الطلب التجاري](diagrams/04-commercial-state-gates.svg)
+The commercial process requires review, a revision-specific customer decision, and satisfaction of approved payment or credit conditions before confirmation and execution handover. Alternative decisions retain their history. This capability is allocated to the commercial stage.
 
-اسم الحالة النهائي وشروط الدفع والائتمان تحتاج اعتمادًا. طلب التعديل يولد نسخة عرض جديدة، ولا يحرر النسخة الصادرة. تأكيد الطلب لا يعني تسليمه.
+[Model](diagrams/04-commercial-state-gates.svg) · [Model source](diagrams/04-commercial-state-gates.mmd)
 
-[فتح الرسم](diagrams/04-commercial-state-gates.svg) · [مصدر Mermaid](diagrams/04-commercial-state-gates.mmd)
+## D-05 — Project Review and Revision
 
-## D-05 — المشروعات والمراجعات والاعتماد
+![D-05: Project Review and Revision](diagrams/05-project-revision-workflow.svg)
 
-![المشروعات والمراجعات والاعتماد](diagrams/05-project-revision-workflow.svg)
+Original requirements remain traceable through candidate review, the product schedule, commercial and technical documents, client decisions, and customer PO validation. Revision requests do not rewrite prior issues. Applicable steps may be optional or parallel under the approved project process.
 
-الرسم يرتب العلاقة وليس ترتيبًا إلزاميًا لكل مشروع؛ بعض الخطوات اختيارية أو متوازية. موافقة إصدار لا تنتقل للجديد، وPO العميل غير PO المورد.
+[Model](diagrams/05-project-revision-workflow.svg) · [Model source](diagrams/05-project-revision-workflow.mmd)
 
-[فتح الرسم](diagrams/05-project-revision-workflow.svg) · [مصدر Mermaid](diagrams/05-project-revision-workflow.mmd)
+## D-06 — Mixed-Source Allocation
 
-## D-06 — توزيع الكمية بين مصادر التوريد
+![D-06: Mixed-Source Allocation](diagrams/06-mixed-supply-allocation.svg)
 
-![توزيع الكمية بين مصادر التوريد](diagrams/06-mixed-supply-allocation.svg)
+The example allocates ten customer units between four warehouse units and six factory units. Two additional factory units are for future stock and do not increase customer demand. Additional units become available only after accepted receipt.
 
-الأرقام مثال فقط. الإضافي لا يرفع احتياج العميل، ولا يظهر كمتاح قبل الاستلام والفحص. قد تُجمع مشتريات عدة طلبات؛ لا علاقة واحد لواحد مفترضة.
+[Model](diagrams/06-mixed-supply-allocation.svg) · [Model source](diagrams/06-mixed-supply-allocation.mmd)
 
-[فتح الرسم](diagrams/06-mixed-supply-allocation.svg) · [مصدر Mermaid](diagrams/06-mixed-supply-allocation.mmd)
+## D-07 — Inventory Eligibility
 
-## D-07 — الاستلام والفحص والحجز والصرف
+![D-07: Inventory Eligibility](diagrams/07-inventory-eligibility.svg)
 
-![الاستلام والفحص والحجز والصرف](diagrams/07-inventory-eligibility.svg)
+Expected or arrived quantity is not automatically eligible stock. Inspection separates accepted, restricted, and rejected quantities. Reservation changes allocation eligibility without recording physical departure; dispatch records the applicable physical issue once.
 
-الوارد ليس متاحًا؛ الفحص يقسم الكميات. الحجز لا يخصم الفعلي، والصرف يستهلك الحجز ويخفض الفعلي مرة واحدة. ledger يميز أنواع الأثر ولا يجمع الحجز كخروج فعلي.
+[Model](diagrams/07-inventory-eligibility.svg) · [Model source](diagrams/07-inventory-eligibility.mmd)
 
-[فتح الرسم](diagrams/07-inventory-eligibility.svg) · [مصدر Mermaid](diagrams/07-inventory-eligibility.mmd)
+## D-08 — Payment Verification
 
-## D-08 — التحقق من الدفع ومنع التكرار
+![D-08: Payment Verification](diagrams/08-payment-verification-flow.svg)
 
-![التحقق من الدفع ومنع التكرار](diagrams/08-payment-verification-flow.svg)
+A provider result must be verified against the attempt reference, amount, and currency. Repeated events must not repeat settlement or execution handover. A browser return is a display event, not proof of payment.
 
-هذا مخطط تدفق أمني وليس عقد مزود محدد. الإشعارات المكررة والمزورة والمتأخرة وفشل handover يجب اختبارها، وصفحة نجاح المتصفح لا تؤكد الدفع.
+[Model](diagrams/08-payment-verification-flow.svg) · [Model source](diagrams/08-payment-verification-flow.mmd)
 
-[فتح الرسم](diagrams/08-payment-verification-flow.svg) · [مصدر Mermaid](diagrams/08-payment-verification-flow.mmd)
+## D-09 — Customer Access Boundaries
 
-## D-09 — الوصول للعميل والمستندات الخاصة
+![D-09: Customer Access Boundaries](diagrams/09-customer-access-boundaries.svg)
 
-![الوصول للعميل والمستندات الخاصة](diagrams/09-customer-access-boundaries.svg)
+Authentication or a valid limited token is followed by action-level and record-level authorization. Expiry, revocation, and scope apply to documents and decisions. A viewing link does not authorize unrelated transactions or state changes.
 
-كل قراءة وتنزيل وتصدير واعتماد له نطاق وصلاحية، وليس مجرد إخفاء رابط. الرابط لا يسمح بتغيير الحالة عند زيارة GET أو عند فحصه آليًا من البريد.
+[Model](diagrams/09-customer-access-boundaries.svg) · [Model source](diagrams/09-customer-access-boundaries.mmd)
 
-[فتح الرسم](diagrams/09-customer-access-boundaries.svg) · [مصدر Mermaid](diagrams/09-customer-access-boundaries.mmd)
+## D-10 — Conceptual Information Relationships
 
-## D-10 — العلاقات المفاهيمية — ليست مخطط قاعدة تنفيذية
+![D-10: Conceptual Information Relationships](diagrams/10-conceptual-relationships.svg)
 
-![العلاقات المفاهيمية — ليست مخطط قاعدة تنفيذية](diagrams/10-conceptual-relationships.svg)
+Brands, families, variants, customer projects, quotation revisions, order lines, allocations, document versions, and quantity events retain explicit relationships. One line may have several allocations and deliveries. This model defines business associations rather than a physical storage schema.
 
-يعرض أهم العلاقات فقط، ولا يثبت أسماء أو عدد الجداول. بنود الطلب لها تخصيصات متعددة، والشحنات تربط عدة بنود. ملف Mermaid المجاور يحتوي ER مفاهيميًا أكثر صراحةً.
+[Model](diagrams/10-conceptual-relationships.svg) · [Model source](diagrams/10-conceptual-relationships.mmd)
 
-[فتح الرسم](diagrams/10-conceptual-relationships.svg) · [مصدر Mermaid](diagrams/10-conceptual-relationships.mmd)
+## D-11 — Production Hosting Boundary
 
-## D-11 — التشغيل دون Node في الإنتاج
+![D-11: Production Hosting Boundary](diagrams/11-production-without-node.svg)
 
-![التشغيل دون Node في الإنتاج](diagrams/11-production-without-node.svg)
+Angular is built outside production and deployed as static output to the public host. Authorized browser requests use the Laravel API. MySQL and protected files are not directly accessible to visitors. Approved command, scheduling, and background-task mechanisms support operations.
 
-لا SSR runtime ولا npm على الإنتاج. CSR/prerender وتواتر بناء الصفحات يحتاج اعتماد SEO. MySQL والملفات الخاصة غير مكشوفة، وCLI/cron/workers لم يتم التحقق منها.
+[Model](diagrams/11-production-without-node.svg) · [Model source](diagrams/11-production-without-node.mmd)
 
-[فتح الرسم](diagrams/11-production-without-node.svg) · [مصدر Mermaid](diagrams/11-production-without-node.mmd)
+## D-12 — Release and Data Preservation
 
-## D-12 — الإصدارات وترقية البيانات الآمنة
+![D-12: Release and Data Preservation](diagrams/12-safe-release-lifecycle.svg)
 
-![الإصدارات وترقية البيانات الآمنة](diagrams/12-safe-release-lifecycle.svg)
+A release proceeds through build, staged upgrade verification, recovery preparation, activation, and health checks. Database records, uploads, and secrets persist independently of code releases. Code rollback requires schema compatibility; removal of obsolete schema is a later controlled change.
 
-extract وحده لا يحدّث MySQL. لا fresh ولا استبدال DB. رجوع الكود لا يعكس schema تلقائيًا، واستعادة backup قد تفقد معاملات أحدث؛ لذلك يلزم قرار استرجاع واعٍ.
+[Model](diagrams/12-safe-release-lifecycle.svg) · [Model source](diagrams/12-safe-release-lifecycle.mmd)
 
-[فتح الرسم](diagrams/12-safe-release-lifecycle.svg) · [مصدر Mermaid](diagrams/12-safe-release-lifecycle.mmd)
+## D-13 — Central Vacuum Configuration
 
-## D-13 — التجربة التفاعلية وقائمة المواد التقديرية
+![D-13: Central Vacuum Configuration](diagrams/13-central-vacuum-review.svg)
 
-![التجربة التفاعلية وقائمة المواد التقديرية](diagrams/13-central-vacuum-review.svg)
+Users explore components and prepare preliminary room, inlet, and routing choices. Verified rules and product compatibility determine estimated quantities. The shared result requires specialist review and is not an automatically certified installation design.
 
-المخرج تقديري لا اعتماد هندسي. التوافق لا يُستنتج من شعار العلامة في الرسم، والبيانات المفقودة تؤدي لتنبيه أو توقف توصية لا اختلاق مكونات.
-
-[فتح الرسم](diagrams/13-central-vacuum-review.svg) · [مصدر Mermaid](diagrams/13-central-vacuum-review.mmd)
+[Model](diagrams/13-central-vacuum-review.svg) · [Model source](diagrams/13-central-vacuum-review.mmd)

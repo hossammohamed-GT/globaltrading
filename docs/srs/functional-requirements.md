@@ -1,387 +1,643 @@
-# المتطلبات الوظيفية ومعايير قبولها
+# Functional Requirements
 
-**الحالة: مسودة مراجعة 0.2، غير معتمدة للتنفيذ.** كل بند أدناه التزام مقترح لصياغة الرؤية، وليس موافقة على إدراجه في أول إصدار.
+## Requirement Classification
+Each requirement has a stable identifier, release allocation, source reference, and acceptance criterion. Requirements use “shall” to define the expected system behavior within their allocated scope. Source abbreviations are defined in the reference register.
 
-## مفاتيح القراءة
-- `V1`: مرشح للنسخة الأساسية من وصف المالك؛ الحدود الدقيقة تنتظر Q-02.
-- `V1*` / `P2*` / `P3*` / `P4*` / `P5*`: توزيع مقترح يحتاج اعتمادًا. `OPS*`: تشغيل داخلي لم يحدد المالك مرحلته بعد.
-- جميع البنود أساسية لوظيفتها عند اختيارها للنطاق؛ المقارنة والقوائم والدفعات/الباركود والتجربة ثلاثية الأبعاد والتكاملات المستقبلية توسعات مشروطة بالأولوية. لا توجد أولوية زمنية معتمدة بمجرد الترتيب هنا.
-- المصادر `OWN/VIS/IMG/DB/PROF` موضحة في [مراجعة المراجع](../references/review-findings.md). «توصية سلامة» تعني اقتراحًا مستخلصًا لمنع أخطار، لا تصريحًا سابقًا من المالك.
-- أي معيار يعتمد سياسة غير محسومة لا يصبح قابلًا للإغلاق حتى يُعتمد القرار المرتبط في سجل الأسئلة. الحالات والأرقام أمثلة اختبار وليست أسعارًا أو حدودًا تجارية حقيقية.
+**V1** is the confirmed first-release scope: the public website, LUFLY integration, complete DEANTE catalog administration, and unified administration of these capabilities. **P2–P5** identify subsequent roadmap stages. **OPS** identifies operational capabilities whose release allocation remains to be approved. A future capability is not included in V1 solely because it appears in this specification.
 
+The exact launch languages, mandatory field sets, source-service conditions, and other unresolved parameters are controlled by the decision register. Acceptance of an affected requirement requires approval of its applicable parameters.
 
-## الموقع
 
-### WEB-01 — عرض صفحات الشركة والرؤية والخبرات والقطاعات والحلول من محتوى معتمد قابل للإدارة.
-- **الإصدار:** V1. **المصدر:** OWN؛ PROF ص2–10. **الحالة:** مقترح للمراجعة.
-- **معيار القبول AC-WEB-01:** عند نشر تعديل معتمد يظهر للزائر؛ المسودة لا تظهر للعامة، ولا تنشر نصوص المرجع القديمة تلقائيًا.
+## Corporate Website
 
-### WEB-02 — عرض العلامات التجارية وصفحاتها وربطها بالكتالوج.
-- **الإصدار:** V1. **المصدر:** OWN. **الحالة:** مقترح للمراجعة.
-- **معيار القبول AC-WEB-02:** عند اختيار علامة تظهر منتجاتها المسموح بنشرها فقط، وتستوعب الواجهة علامة جديدة دون صفحة مكتوبة خصيصًا لها.
+### WEB-01
+**Release:** V1 · **Source:** OWN; PROF pp.2–10
 
-### WEB-03 — عرض مشروعات عامة بصور ووصف ومنتجات مرتبطة وفق تفويض النشر.
-- **الإصدار:** V1. **المصدر:** OWN؛ PROF ص24–28. **الحالة:** مقترح للمراجعة.
-- **معيار القبول AC-WEB-03:** مشروع داخلي خاص لا يظهر في الموقع؛ السجل المنشور يعرض المحتوى المعتمد فقط.
+The system shall provide administrable company, vision, expertise, sector, and solution pages.
 
-### WEB-04 — استقبال استفسار وتسجيل مرجعه وإتاحته للمسؤول.
-- **الإصدار:** V1. **المصدر:** OWN. **الحالة:** مقترح للمراجعة.
-- **معيار القبول AC-WEB-04:** إرسال صالح ينشئ سجلًا ويظهر نجاحًا؛ فشل البريد لا يفقد السجل؛ البيانات غير الصالحة لا تُقبل.
+**AC-WEB-01:** An authorized editor can save a revision without publishing it; only the published revision is visible to visitors.
 
-### WEB-05 — دعم اللغات المعتمدة واتجاهاتها وسياسة المحتوى المفقود.
-- **الإصدار:** V1*. **المصدر:** OWN؛ Q-03. **الحالة:** مقترح للمراجعة.
-- **معيار القبول AC-WEB-05:** على كل لغة معتمدة تعمل القوائم والنماذج؛ المحتوى المفقود يعالج حسب القرار المسجل، لا بنصوص مختلطة عشوائيًا.
+### WEB-02
+**Release:** V1 · **Source:** OWN; DEC-10
 
-### WEB-06 — إتاحة SEO للصفحات العامة وروابط مستقرة وcanonical وsitemap ولغات عند اعتمادها.
-- **الإصدار:** V1*. **المصدر:** OWN؛ Q-26. **الحالة:** مقترح للمراجعة.
-- **معيار القبول AC-WEB-06:** الروابط المفهرسة لا تشمل صفحات خاصة؛ منتج عام نموذجي يحقق استراتيجية الفهرسة المعتمدة دون Node في الإنتاج.
+The system shall provide LUFLY and DEANTE brand pages linked to their public catalogs.
 
-## الكتالوج
+**AC-WEB-02:** Selecting either brand displays only its eligible catalog entries; adding a future brand does not require a separately implemented catalog.
 
-### CAT-01 — تحديد مصدر وملكية بيانات كل علامة تجارية.
-- **الإصدار:** V1. **المصدر:** OWN؛ VIS ص2. **الحالة:** مقترح للمراجعة.
-- **معيار القبول AC-CAT-01:** العلامة المحلية تسمح بتحرير بياناتها للمخول؛ العلامة الخارجية لا تسمح بتحرير بيانات مصدرها ولو عبر طلب API مباشر.
+### WEB-03
+**Release:** V1 · **Source:** OWN; PROF pp.24–28
 
-### CAT-02 — عرض العائلات مع اختيار إصدار فعلي ذي SKU.
-- **الإصدار:** V1. **المصدر:** OWN؛ VIS ص2. **الحالة:** مقترح للمراجعة.
-- **معيار القبول AC-CAT-02:** اختيار تشطيب يغيّر الكود والوسائط/المواصفات الخاصة به؛ لا يرسل طلب تجاري على عائلة بلا إصدار محدد.
+The system shall publish approved project portfolios with descriptions, images, and product associations.
 
-### CAT-03 — إدارة تعريف المنتجات المحلية ومواصفاتها وأبعادها وخاماتها وصورها وتصنيفاتها.
-- **الإصدار:** V1. **المصدر:** OWN. **الحالة:** مقترح للمراجعة.
-- **معيار القبول AC-CAT-03:** التعديل يحفظ الحقول المقبولة وروابطها؛ البيانات الأساسية الناقصة تمنع الإجراء الذي تشترط له حسب قائمة إلزامية معتمدة.
+**AC-WEB-03:** A private operational project is not exposed through portfolio pages; published fields match the approved public record.
 
-### CAT-04 — فصل حالة النشر عن النشاط وعن التوافر التجاري.
-- **الإصدار:** V1. **المصدر:** OWN؛ VIS ص2. **الحالة:** مقترح للمراجعة.
-- **معيار القبول AC-CAT-04:** منتج منشور وغير متاح يظل وفق سياسة العرض دون ادعاء وجوده بالمستودع؛ إخفاؤه يمنع عرضه العام.
+### WEB-04
+**Release:** V1 · **Source:** OWN
 
-### CAT-05 — البحث بالاسم والكود والعلامة والتصنيف والعائلة.
-- **الإصدار:** V1. **المصدر:** OWN. **الحالة:** مقترح للمراجعة.
-- **معيار القبول AC-CAT-05:** بيانات الاختبار تعيد الإصدار الصحيح للكود ولا تكشف سجلات خاصة أو غير منشورة للزائر.
+The system shall record contact inquiries and provide a submission reference.
 
-### CAT-06 — تسجيل تاريخ تغييرات المنتجات المحلية وإظهار نواقص الجودة.
-- **الإصدار:** V1*. **المصدر:** OWN؛ Q-02. **الحالة:** مقترح للمراجعة.
-- **معيار القبول AC-CAT-06:** تغيير حالة أو مواصفة ينسب للمستخدم والتوقيت؛ منتج بلا صورة/ملف إلزامي يظهر في قائمة النواقص.
+**AC-WEB-04:** A valid submission creates a retrievable inquiry; notification failure does not remove it; invalid submissions identify field errors.
 
-### CAT-07 — ربط المنتجات بالإكسسوارات وقطع الغيار والبدائل والمكملات.
-- **الإصدار:** P2*. **المصدر:** OWN. **الحالة:** مقترح للمراجعة.
-- **معيار القبول AC-CAT-07:** العلاقة تحدد نوعها وتظهر المنتجات المسموح بعرضها فقط؛ البديل لا يعتبر اعتمادًا فنيًا آليًا.
+### WEB-05
+**Release:** V1 · **Source:** OWN; Q-03
 
-### CAT-08 — توفير مقارنة بين إصدارات مختارة وفق حقول قابلة للمقارنة.
-- **الإصدار:** P2*. **المصدر:** OWN. **الحالة:** مقترح للمراجعة.
-- **معيار القبول AC-CAT-08:** المقارنة تعرض الوحدات والقيم المفقودة بوضوح ولا تحوّل اختلاف الوحدات إلى مساواة مضللة.
+The system shall support the approved launch languages and their text directions.
 
-### CAT-09 — توفير قوائم منتجات محفوظة مع كميات وإصدارات واضحة.
-- **الإصدار:** P2*. **المصدر:** OWN. **الحالة:** مقترح للمراجعة.
-- **معيار القبول AC-CAT-09:** إعادة فتح القائمة تعيد الأكواد المختارة؛ منتج أُوقف يُعلّم ولا يستبدل خفيةً بمنتج آخر؛ ملكية قائمة الضيف تحتاج Q-12.
+**AC-WEB-05:** Navigation, forms, and content follow the selected language; missing translations follow the approved fallback policy.
 
-## الاستيراد
+### WEB-06
+**Release:** V1 · **Source:** OWN; Q-26
 
-### IMP-01 — توفير قالب Excel موحد محدد النسخة مع تعليمات وصلة داخل لوحة الإدارة إلى التوثيق.
-- **الإصدار:** P2*. **المصدر:** OWN؛ VIS ص3. **الحالة:** مقترح للمراجعة.
-- **معيار القبول AC-IMP-01:** ملف مطابق للقالب يُقرأ وتُعرض الأعمدة المفقودة وغير المعروفة؛ نطاقه علامات محلية فقط.
+The system shall provide search-engine metadata, canonical URLs, and a sitemap for eligible public pages.
 
-### IMP-02 — فحص الأكواد والحقول والصور وZIP قبل إنشاء منتجات منشورة.
-- **الإصدار:** P2*. **المصدر:** OWN؛ VIS ص3. **الحالة:** مقترح للمراجعة.
-- **معيار القبول AC-IMP-02:** رفع ملف به تكرار وصورة مفقودة ينتج تقرير صفوف؛ لا ينشئ نشرًا قبل مراجعة وموافقة مخولة.
+**AC-WEB-06:** Representative brand, product, and portfolio pages meet the approved indexing strategy; private records are excluded from indexing outputs.
 
-### IMP-03 — ربط الصور بمعرفات القالب وإظهار ملخص نتيجة الاستيراد.
-- **الإصدار:** P2*. **المصدر:** OWN؛ Q-11. **الحالة:** مقترح للمراجعة.
-- **معيار القبول AC-IMP-03:** صورة كل SKU تُطابق بشكل حتمي؛ تقرير النجاح والفشل والمرفوض قابل للمراجعة؛ قواعد التحديث وإعادة المحاولة تُعتمد أولًا.
+## Product Catalog
 
-## LUFLY
+### CAT-01
+**Release:** V1 · **Source:** OWN; VIS p.2
 
-### INT-01 — قراءة المنتجات المصرح بنشرها عبر API موثق وآمن دون اتصال مباشر بقاعدة LUFLY.
-- **الإصدار:** V1. **المصدر:** OWN؛ VIS ص2. **الحالة:** مقترح للمراجعة.
-- **معيار القبول AC-INT-01:** اختبار العقد يستبعد منتجًا غير منشور ولا يطلب جداول مستخدمين؛ بيانات التوثيق لا تصل إلى المتصفح.
+The system shall enforce each brand's product-data ownership and source policy.
 
-### INT-02 — إظهار حداثة المصدر ومعالجة انقطاعه حسب سياسة معتمدة.
-- **الإصدار:** V1*. **المصدر:** OWN؛ C-01؛ Q-07. **الحالة:** مقترح للمراجعة.
-- **معيار القبول AC-INT-02:** محاكاة timeout أو 429 تعرض السلوك المقرر ولا تخفي فشلًا على أنه لا توجد منتجات؛ لا كاش دائم غير مصرح.
+**AC-CAT-01:** Authorized staff can edit DEANTE master data; neither the interface nor the API permits modification of LUFLY-owned master data.
 
-### INT-03 — الحفاظ على هوية خارجية ثابتة وربط الإصدار المحلي التجاري عند الحاجة.
-- **الإصدار:** V1*. **المصدر:** OWN؛ DB؛ Q-09. **الحالة:** مقترح للمراجعة.
-- **معيار القبول AC-INT-03:** تحديث مصدر بنفس الهوية لا ينشئ SKU مكررًا؛ سحب النشر لا يحذف مستند طلب تاريخي.
+### CAT-02
+**Release:** V1 · **Source:** OWN; VIS p.2
 
-### INT-04 — توثيق mapping للترجمات والوسائط والمواصفات وبيانات الإصدار وعقد الأخطاء.
-- **الإصدار:** V1*. **المصدر:** OWN؛ DB؛ Q-06. **الحالة:** مقترح للمراجعة.
-- **معيار القبول AC-INT-04:** عينات عقد منقحة تغطي pagination والنشر والتجاوز على مستوى variant؛ حقل مفقود يعالج صراحةً لا بتخمين.
+The system shall group related variants for browsing and identify each selectable variant by its SKU.
 
-## المخزون
+**AC-CAT-02:** Selecting a finish displays the applicable SKU and variant information; a commercial request cannot identify only a family without its actual variant.
 
-### INV-01 — إنشاء مستودعات ومواقع تخزين مرنة بمعرفات واضحة.
-- **الإصدار:** OPS*. **المصدر:** OWN؛ VIS ص4. **الحالة:** مقترح للمراجعة.
-- **معيار القبول AC-INV-01:** منتج واحد يظهر بكمياته في مستودعين وموقعين دون دمج الموقع أو فقد الحركة.
+### CAT-03
+**Release:** V1 · **Source:** OWN; DEC-10
 
-### INV-02 — تسجيل كل استلام وصرف وتحويل وحجز وتسوية بسبب وفاعل ومرجع.
-- **الإصدار:** OPS*. **المصدر:** OWN. **الحالة:** مقترح للمراجعة.
-- **معيار القبول AC-INV-02:** لا توجد وسيلة مخولة لتغيير رصيد بلا حركة؛ إعادة احتساب الرصيد من السجلات تطابق العرض.
+The system shall provide complete local administration of DEANTE product definitions, categories, families, variants, specifications, dimensions, materials, finishes, images, and document associations.
 
-### INV-03 — عرض الفعلي والمحجوز والمقيد والمتاح والوارد منفصلة.
-- **الإصدار:** OPS*. **المصدر:** OWN. **الحالة:** مقترح للمراجعة.
-- **معيار القبول AC-INV-03:** رصيد 10 صالح منه 2 مقيد و3 محجوز من الصالح يعطي متاحًا 5؛ وارد 7 لا يرفع المتاح. نموذج عدم تداخل القيود يعتمد أولًا.
+**AC-CAT-03:** Authorized staff can create and maintain a DEANTE family and its variants, populate the approved mandatory fields, and publish the resulting catalog entry; validation prevents incomplete mandatory data from being published.
 
-### INV-04 — منع حجز نفس الكمية لأكثر من طلب عند التزامن وفق سياسة العجز المعتمدة.
-- **الإصدار:** OPS*. **المصدر:** OWN؛ توصية سلامة. **الحالة:** مقترح للمراجعة.
-- **معيار القبول AC-INV-04:** طلبان متزامنان على آخر وحدة لا يحصلان كلاهما على حجز مؤكد؛ تُختبر سياسة الرفض/الانتظار دون تعديلها افتراضيًا.
+### CAT-04
+**Release:** V1 · **Source:** OWN; VIS p.2
 
-### INV-05 — فصل الحجز وتحريره عن الصرف الفعلي.
-- **الإصدار:** OPS*. **المصدر:** OWN. **الحالة:** مقترح للمراجعة.
-- **معيار القبول AC-INV-05:** حجز 3 لا يخفض الفعلي؛ صرفها يخفض الفعلي ويستهلك الحجز مرة واحدة؛ الإلغاء يحرر فقط الكمية القابلة للتحرير.
+The system shall distinguish publication, lifecycle, and commercial availability statuses.
 
-### INV-06 — متابعة التحويل بين مستودعين بحالة في الطريق وتأكيد استلام.
-- **الإصدار:** OPS*. **المصدر:** OWN؛ IMG ص1. **الحالة:** مقترح للمراجعة.
-- **معيار القبول AC-INV-06:** الكمية لا تبقى متاحة في المصدر بعد خروجها ولا تظهر متاحة في الوجهة قبل استلامها؛ النقص مسجل.
+**AC-CAT-04:** An eligible published product may be displayed as unavailable without being represented as warehouse stock; withdrawing publication removes its public listing.
 
-### INV-07 — إدارة الجرد والتسويات والافتتاحي التدريجي بمراجعة وأسباب.
-- **الإصدار:** OPS*. **المصدر:** OWN. **الحالة:** مقترح للمراجعة.
-- **معيار القبول AC-INV-07:** إدخال افتتاحي لنفس الحصر مرتين يُكتشف؛ فرق جرد لا يرحل دون صلاحية/اعتماد، والتصحيح يحفظ الأصل.
+### CAT-05
+**Release:** V1 · **Source:** OWN
 
-### INV-08 — عزل التالف والمرتجع وغير المطابق والعينات حسب الحالة المعتمدة.
-- **الإصدار:** OPS*. **المصدر:** OWN. **الحالة:** مقترح للمراجعة.
-- **معيار القبول AC-INV-08:** استلام مرتجع لا يجعله متاحًا تلقائيًا قبل الفحص؛ تغيير التصنيف له سجل أثر كمي.
+The system shall support catalog search by name, SKU, brand, category, and family.
 
-### INV-09 — دعم وحدات ودفعات وباركود عند اعتماد نطاقها.
-- **الإصدار:** OPS*. **المصدر:** OWN؛ Q-18. **الحالة:** مقترح للمراجعة.
-- **معيار القبول AC-INV-09:** تحويل كرتون إلى وحدات يستخدم معاملًا معتمدًا؛ الحركة تحتفظ بالوحدة والكمية المرجعية والدفعة المطلوبة ولا تخمّن معاملًا ناقصًا.
+**AC-CAT-05:** A known SKU returns the correct variant; public results exclude records that the source or publication policy does not permit visitors to access.
 
-### INV-10 — عرض تنبيهات انخفاض ورصيد وحركة وعمر المخزون حسب صلاحية.
-- **الإصدار:** OPS*. **المصدر:** OWN. **الحالة:** مقترح للمراجعة.
-- **معيار القبول AC-INV-10:** تقرير فترة يطابق دفتر الحركات؛ التنبيه مبني على حد محدد ولا يشمل الوارد كمتاح؛ طريقة العمر والتقييم تحتاج قرارًا.
+### CAT-06
+**Release:** V1 · **Source:** OWN; DEC-10
 
-## التجارة
+The system shall provide product change history and data-completeness checks in administration.
 
-### ORD-01 — استقبال قائمة طلب من الموقع بإصدارات وكميات وحالة انتظار مراجعة.
-- **الإصدار:** P2*. **المصدر:** OWN؛ VIS ص5. **الحالة:** مقترح للمراجعة.
-- **معيار القبول AC-ORD-01:** الإرسال ينشئ مرجعًا ونسخة متطلبات دون تأكيد دفع أو وعد نهائي بالمخزون أو الموعد.
+**AC-CAT-06:** A changed specification or publication status records the actor and time; missing mandatory images or documents are reported for the relevant product.
 
-### ORD-02 — إنشاء موظف طلبًا لعميل جديد أو قائم دون اشتراط حساب.
-- **الإصدار:** P2*. **المصدر:** OWN؛ IMG ص5. **الحالة:** مقترح للمراجعة.
-- **معيار القبول AC-ORD-02:** الموظف المخول يحدد التواصل والعنوان والمشروع الاختياري؛ لا ينشأ حساب أو صلاحية دخول للعميل تلقائيًا.
+### CAT-07
+**Release:** V1 · **Source:** OWN; DEC-10
 
-### ORD-03 — مراجعة التوافر والمصدر والمدة لكل سطر قبل إصدار عرض.
-- **الإصدار:** P2*. **المصدر:** OWN. **الحالة:** مقترح للمراجعة.
-- **معيار القبول AC-ORD-03:** السطر الناقص السعر/المدة/المصدر الإلزامي يوقف الإصدار مع سبب؛ لا يحول المتاح المتوقع إلى وعد نهائي.
+The system shall administer accessories, spare parts, alternatives, and complementary product relationships for locally managed products.
 
-### ORD-04 — احتساب الأسعار والخصومات والضريبة والشحن والتكاليف بالباك وفق قواعد معتمدة.
-- **الإصدار:** P2*. **المصدر:** OWN؛ Q-13. **الحالة:** مقترح للمراجعة.
-- **معيار القبول AC-ORD-04:** تغيير إجمالي المتصفح لا يغيّر الناتج المعتمد؛ حالات التقريب والخصم والضريبة تطابق أمثلة مالية يوقع عليها المالك.
+**AC-CAT-07:** Authorized staff can assign a relationship type; public presentation excludes ineligible targets and does not present an alternative as an approved technical equivalent.
 
-### ORD-05 — تقييد تعديل السعر والخصم واعتماد الاستثناءات.
-- **الإصدار:** P2*. **المصدر:** OWN. **الحالة:** مقترح للمراجعة.
-- **معيار القبول AC-ORD-05:** موظف بلا صلاحية لا يطبق خصمًا عبر الواجهة أو API؛ الخصم الذي يتجاوز الحد ينتظر اعتمادًا مسجلًا.
+### CAT-08
+**Release:** P2 · **Source:** OWN
 
-### ORD-06 — إصدار عروض أسعار مرقمة ذات مراجعات ومحتوى ثابت قابل للمشاركة.
-- **الإصدار:** P2*. **المصدر:** OWN؛ IMG ص8. **الحالة:** مقترح للمراجعة.
-- **معيار القبول AC-ORD-06:** إصدار v2 لا يغير PDF أو بيانات v1؛ رابط/اعتماد يحدد الإصدار المقصود؛ سياسة انتهاء الصلاحية محددة.
+The system shall compare selected variants using comparable technical attributes.
 
-### ORD-07 — تسجيل قبول العرض أو طلب تعديله أو رفضه بهوية وإصدار وتوقيت.
-- **الإصدار:** P2*. **المصدر:** OWN. **الحالة:** مقترح للمراجعة.
-- **معيار القبول AC-ORD-07:** قبول عرض قديم بعد صدور بديله يعالج وفق السياسة؛ مستخدم غير مخول لا يقبل عرض عميل آخر.
+**AC-CAT-08:** Values retain their units; unavailable data is identified explicitly; unlike units are not presented as equivalent values.
 
-### ORD-08 — تأكيد الطلب فقط بعد تحقق الشروط التجارية المعتمدة.
-- **الإصدار:** P2*. **المصدر:** OWN؛ Q-14. **الحالة:** مقترح للمراجعة.
-- **معيار القبول AC-ORD-08:** عرض مقبول بلا دفعة إلزامية لا يؤكد؛ اتفاق ائتمان مخول يعالج حسب السياسة لا بتجاوز غير مسجل.
+### CAT-09
+**Release:** P2 · **Source:** OWN; Q-12
 
-### ORD-09 — إنشاء تسليم تنفيذ مرتبط بالطلب المؤكد مرة واحدة.
-- **الإصدار:** P2*. **المصدر:** OWN. **الحالة:** مقترح للمراجعة.
-- **معيار القبول AC-ORD-09:** إعادة إرسال أمر التأكيد لا ينشئ خطتي تنفيذ أو تخصيصين؛ فشل النقل قابل للاستئناف دون تأكيد وهمي.
+The system shall maintain saved product lists with selected variants and quantities.
 
-### ORD-10 — حفظ نسخة المنتج والوصف والمواصفات والسعر ضمن المعاملة التاريخية.
-- **الإصدار:** P2*. **المصدر:** OWN. **الحالة:** مقترح للمراجعة.
-- **معيار القبول AC-ORD-10:** تعديل الكتالوج والسعر أو إخفاء LUFLY لا يعيد كتابة العرض/الطلب الصادر؛ التصحيح يتم بمراجعة موثقة.
+**AC-CAT-09:** Reopening a list preserves the chosen identities; a withdrawn variant is flagged rather than silently replaced; list ownership follows the approved guest/account policy.
 
-### ORD-11 — فصل Quotation وProforma وFinal Invoice وربط كل منها بمرحلتها.
-- **الإصدار:** P2*. **المصدر:** OWN. **الحالة:** مقترح للمراجعة.
-- **معيار القبول AC-ORD-11:** يمكن معرفة النوع والإصدار والحالة؛ لا تتحول proforma لفاتورة نهائية بمجرد تغيير العنوان في نفس الأرشيف.
+## Product Import
 
-### ORD-12 — توثيق تعديلات وإلغاءات الطلبات وأسبابها وصلاحياتها.
-- **الإصدار:** P2*. **المصدر:** OWN. **الحالة:** مقترح للمراجعة.
-- **معيار القبول AC-ORD-12:** تعديل طلب مؤكد يراجع أثره على الدفع والحجز والتوريد قبل اعتماده؛ لا يحذف السجل السابق.
+### IMP-01
+**Release:** V1 · **Source:** OWN; DEC-10
 
-## الدفع
+The system shall provide a versioned Excel template for importing locally managed product data.
 
-### PAY-01 — توفير دفع عبر مزود معتمد وتسجيل محاولاته ونتائجه.
-- **الإصدار:** P2*. **المصدر:** OWN؛ Q-15. **الحالة:** مقترح للمراجعة.
-- **معيار القبول AC-PAY-01:** التحويل للمزود لا يكشف مفاتيح سرية ولا يخزن PAN/CVV؛ العودة لصفحة نجاح وحدها لا تثبت السداد.
+**AC-IMP-01:** The accepted template identifies required columns and image-matching identifiers; unsupported versions and missing columns generate validation errors.
 
-### PAY-02 — التحقق من إشعار الدفع وقيمته وعملته ومرجعه ومنع تكرار أثره.
-- **الإصدار:** P2*. **المصدر:** توصية سلامة؛ OWN. **الحالة:** مقترح للمراجعة.
-- **معيار القبول AC-PAY-02:** إشعار مزور يُرفض؛ إشعار صحيح مكرر لا يكرر السداد أو تأكيد الطلب؛ اختلاف القيمة يحال للمراجعة.
+### IMP-02
+**Release:** V1 · **Source:** OWN; VIS p.3
 
-### PAY-03 — تسجيل الدفعات اليدوية أو الإلكترونية وربطها بالالتزام التجاري.
-- **الإصدار:** P2*. **المصدر:** OWN؛ Q-14/15. **الحالة:** مقترح للمراجعة.
-- **معيار القبول AC-PAY-03:** الدفعة لا تُعدّل إجمالي العرض خفيةً؛ تعديل/رد دفعة يتبع الصلاحيات والتدقيق والسياسة المعتمدة.
+The system shall validate spreadsheet data and image archives before an authorized import confirmation.
 
-## المشروعات
+**AC-IMP-02:** Duplicate codes, invalid fields, missing images, and unsafe archive entries are reported; validation alone does not publish products or alter LUFLY master data.
 
-### PRJ-01 — تسجيل المشروع وأطرافه وموقعه ومستنداته الخاصة.
-- **الإصدار:** OPS*. **المصدر:** OWN؛ VIS ص6. **الحالة:** مقترح للمراجعة.
-- **معيار القبول AC-PRJ-01:** المرفق يرتبط بالمشروع والإصدار ورافعه؛ عميل مشروع آخر لا يمكنه تنزيله حتى لو عرف المعرف.
+### IMP-03
+**Release:** V1 · **Source:** OWN; Q-11
 
-### PRJ-02 — تحويل صفوف Excel المعتمدة إلى متطلبات مع الاحتفاظ بالأصل.
-- **الإصدار:** OPS*. **المصدر:** OWN. **الحالة:** مقترح للمراجعة.
-- **معيار القبول AC-PRJ-02:** خطأ وحدة أو كمية يظهر على الصف قبل التأكيد؛ كل بند يشير لملف/صف المصدر؛ رفع نسخة جديدة لا يمحو المتطلبات السابقة.
+The system shall associate images deterministically with spreadsheet identifiers and retain an import result report.
 
-### PRJ-03 — عرض مرشحي المطابقة وتصنيفهم دون اعتماد تقني تلقائي.
-- **الإصدار:** OPS*. **المصدر:** OWN؛ IMG ص7. **الحالة:** مقترح للمراجعة.
-- **معيار القبول AC-PRJ-03:** لكل بند يمكن اختيار مرشح أو بحث يدوي أو لا تطابق/معلومات ناقصة؛ غياب نتيجة لا ينتج منتجًا مخترعًا.
+**AC-IMP-03:** The confirmed import applies the approved create/update policy, reports successful and failed rows, and handles retries without unintended duplicate products.
 
-### PRJ-04 — حفظ الفروقات الفنية وقرار المراجع والمتطلب الأصلي.
-- **الإصدار:** OPS*. **المصدر:** OWN. **الحالة:** مقترح للمراجعة.
-- **معيار القبول AC-PRJ-04:** اعتماد بديل يسجل SKU والفروقات والمراجع والتاريخ؛ لا نسبة تطابق مختلقة ولا إخفاء لاختلاف مواصفة.
+## LUFLY Integration
 
-### PRJ-05 — تكوين Project Product Schedule من البنود المعتمدة.
-- **الإصدار:** OPS*. **المصدر:** OWN. **الحالة:** مقترح للمراجعة.
-- **معيار القبول AC-PRJ-05:** الجدول يربط بند العميل بالإصدار المختار والكمية والملاحظات؛ البند غير المحسوم يُعلّم ولا يعتمد ضمنيًا.
+### INT-01
+**Release:** V1 · **Source:** OWN; VIS p.2
 
-### PRJ-06 — ربط عدة عروض ومستندات ورسومات وPO وطلبات وشحنات بالمشروع.
-- **الإصدار:** OPS*. **المصدر:** OWN. **الحالة:** مقترح للمراجعة.
-- **معيار القبول AC-PRJ-06:** يمكن تتبع طلب لسطر جدول وعرض وإصدار اعتماد محدد دون استبدال علاقة الطلب القديم بعرض أحدث.
+The system shall retrieve authorized published LUFLY products through a secured API rather than direct database access.
 
-### PRJ-07 — تسجيل ملاحظات واعتماد أو رفض أو طلب مراجعة/معلومات على المنتج أو إصدار الوثيقة.
-- **الإصدار:** OPS*. **المصدر:** OWN؛ IMG ص10. **الحالة:** مقترح للمراجعة.
-- **معيار القبول AC-PRJ-07:** اعتماد إصدار لا ينتقل تلقائيًا لإصدار لاحق؛ القرار له فاعل وصلاحية وتعليق وتوقيت.
+**AC-INT-01:** Contract tests exclude unpublished products; source credentials and unrelated source records are not exposed to the browser.
 
-### PRJ-08 — مقارنة PO العميل بالعرض المعتمد قبل قبول تحويله للتنفيذ.
-- **الإصدار:** OPS*. **المصدر:** OWN. **الحالة:** مقترح للمراجعة.
-- **معيار القبول AC-PRJ-08:** اختلاف كود أو كمية أو سعر أو شروط يظهر كتعارض؛ لا ينشأ طلب مؤكد من PO مختلف دون حسم مخول.
+### INT-02
+**Release:** V1 · **Source:** OWN; Q-07
 
-## المستندات
+The system shall apply an approved freshness, caching, and outage policy to LUFLY data.
 
-### DOC-01 — تصنيف ملفات المكتبة وربطها بالعلامة والمنتج والإصدار والنوع واللغة.
-- **الإصدار:** V1. **المصدر:** OWN. **الحالة:** مقترح للمراجعة.
-- **معيار القبول AC-DOC-01:** البحث بالكود والنوع يعيد الملفات المنشورة المناسبة؛ الملف الخاص لا يظهر للزائر أو في نتائج عامة.
+**AC-INT-02:** Timeouts and rate limiting invoke the documented fallback; source failure is not represented as an empty catalog; retained data stays within the authorized retention interval.
 
-### DOC-02 — إدارة إصدارات المستندات مع الحفاظ على النسخ المستخدمة تاريخيًا.
-- **الإصدار:** V1*. **المصدر:** OWN. **الحالة:** مقترح للمراجعة.
-- **معيار القبول AC-DOC-02:** نشر نسخة جديدة لا يستبدل بصمت ملف حزمة مشروع صادرة؛ يتاح تمييز الحالي عن السابق حسب الصلاحية.
+### INT-03
+**Release:** V1 · **Source:** OWN; DB; Q-09
 
-### DOC-03 — توليد Standard Datasheet من بيانات إصدار معتمدة دون قسم تدفق.
-- **الإصدار:** OPS*. **المصدر:** OWN؛ VIS ص6. **الحالة:** مقترح للمراجعة.
-- **معيار القبول AC-DOC-03:** الملف يحمل SKU والوحدات الصحيحة؛ البيانات الناقصة لا تملأ بمعلومات افتراضية تبدو معتمدة.
+The system shall preserve stable source identities for LUFLY product and variant references.
 
-### DOC-04 — إصدار Performance Datasheet بمنحنى فقط عند توفر بيانات أداء متحقق منها.
-- **الإصدار:** OPS*. **المصدر:** OWN؛ C-04. **الحالة:** مقترح للمراجعة.
-- **معيار القبول AC-DOC-04:** بيانات عميل غير متحققة تمنع نشرها كأداء؛ النقاط المعروضة لها وحدات وضغط وظروف اختبار ومصدر وإصدار ومراجع.
+**AC-INT-03:** Refreshing the same external identity does not create a duplicate variant; source withdrawal does not delete existing transaction references or historical snapshots.
 
-### DOC-05 — تجميع Technical Submittal بمراجعة بشرية وقائمة محتويات محددة النسخ.
-- **الإصدار:** OPS*. **المصدر:** OWN. **الحالة:** مقترح للمراجعة.
-- **معيار القبول AC-DOC-05:** المراجع يختار الملفات؛ إصدار الحزمة يحفظ manifest وإصداراتها ولا يتغير عند تحديث المكتبة.
+### INT-04
+**Release:** V1 · **Source:** OWN; DB; Q-06
 
-### DOC-06 — تسجيل الرسومات وإصداراتها والملاحظات وإعادة التقديم.
-- **الإصدار:** OPS*. **المصدر:** OWN؛ IMG ص10. **الحالة:** مقترح للمراجعة.
-- **معيار القبول AC-DOC-06:** رسم معدل لا يمحو الأصل؛ المصطلحات ونوع الرسم يطابقان قاموس الشركة المعتمد لا مصطلح Lux الافتراضي.
+The system shall map approved source fields, translations, media, specifications, and variant-level overrides.
 
-## التنفيذ
+**AC-INT-04:** Contract fixtures cover pagination, publication eligibility, missing optional fields, and variant inheritance; unmapped fields are not inferred as authoritative values.
 
-### FUL-01 — تخطيط مصادر كل سطر من طلب مؤكد وتوزيع الكميات.
-- **الإصدار:** OPS*. **المصدر:** OWN؛ VIS ص7. **الحالة:** مقترح للمراجعة.
-- **معيار القبول AC-FUL-01:** طلب 10 يمكن تخصيصه 4 مخزون و6 مصنع؛ إجمالي التخصيص للعميل لا يتجاوز احتياجه دون تعديل معتمد.
+## Inventory and Warehousing
 
-### FUL-02 — فصل كمية العميل والإضافي وإجمالي التوريد.
-- **الإصدار:** OPS*. **المصدر:** OWN. **الحالة:** مقترح للمراجعة.
-- **معيار القبول AC-FUL-02:** توريد 8 منها 6 عميل و2 إضافي لا يعرض طلب العميل 8، ولا يجعل الإضافي متاحًا قبل الاستلام والفحص.
+### INV-01
+**Release:** OPS · **Source:** OWN; VIS p.4
 
-### FUL-03 — إنشاء مسارات إنتاج أو شراء ومراحل مرتبطة بمصدر التوريد.
-- **الإصدار:** OPS*. **المصدر:** OWN؛ VIS ص7. **الحالة:** مقترح للمراجعة.
-- **معيار القبول AC-FUL-03:** الاختيار من المصنع ينشئ مراحله؛ المورد له PO صادر مستقل عن PO العميل؛ تواريخ ومسؤوليات كل مسار محفوظة.
+The system shall manage multiple warehouses and hierarchically organized storage locations.
 
-### FUL-04 — تثبيت نسخة قالب المراحل عند بدء التنفيذ مع تعديل مخول للمعاملة.
-- **الإصدار:** OPS*. **المصدر:** OWN. **الحالة:** مقترح للمراجعة.
-- **معيار القبول AC-FUL-04:** تعديل قالب عام لا يغير مراحل خطة قائمة؛ التعديل الخاص يظهر في سجلها فقط وبسببه.
+**AC-INV-01:** The same SKU can be reported separately by warehouse and location without merging balances or losing movement provenance.
 
-### FUL-05 — تسجيل المتوقع والفعلي والحالة والمسؤول والتأخير والمرفقات لكل مرحلة.
-- **الإصدار:** OPS*. **المصدر:** OWN. **الحالة:** مقترح للمراجعة.
-- **معيار القبول AC-FUL-05:** مرحلة متأخرة تظهر للمسؤول وفق التاريخ والمنطقة الزمنية المتفق عليها؛ تغيير الموعد لا يمحو الموعد السابق من التدقيق.
+### INV-02
+**Release:** OPS · **Source:** OWN
 
-### FUL-06 — تتبع شحنات واردة ومستندات وتواريخ التصدير والميناء والجمارك والنقل المحلي.
-- **الإصدار:** OPS*. **المصدر:** OWN؛ IMG ص12. **الحالة:** مقترح للمراجعة.
-- **معيار القبول AC-FUL-06:** شحنة تضم عدة أسطر/تخصيصات ترتبط بها بوضوح؛ وصول الميناء لا يعني إتاحة مخزون.
+The system shall record receipts, issues, transfers, reservations, and adjustments as attributable inventory events.
 
-### FUL-07 — تسجيل وصول وفحص الكميات مقابل PO وPacking List قبل اعتمادها.
-- **الإصدار:** OPS*. **المصدر:** OWN. **الحالة:** مقترح للمراجعة.
-- **معيار القبول AC-FUL-07:** استلام 8 من 10 مع 1 تالف يسجل النقص والتالف؛ فقط المقبول يُرحّل للحالة المسموح تخصيصها دون تكرار.
+**AC-INV-02:** A posted balance change has an event type, reference, actor, timestamp, and applicable reason; balances can be reconciled to the event record.
 
-### FUL-08 — تجهيز المنتجات وصرفها بوثائق شحن وتسليم وتتبّع الكميات.
-- **الإصدار:** OPS*. **المصدر:** OWN. **الحالة:** مقترح للمراجعة.
-- **معيار القبول AC-FUL-08:** إعادة تأكيد الصرف لا تخرج نفس الكمية مرتين؛ الكمية المجهزة ليست مسلمة تلقائيًا.
+### INV-03
+**Release:** OPS · **Source:** OWN
 
-### FUL-09 — دعم تسليمات جزئية بعد موافقة وفق السياسة.
-- **الإصدار:** OPS*. **المصدر:** OWN. **الحالة:** مقترح للمراجعة.
-- **معيار القبول AC-FUL-09:** تسليم 4 من 10 يبقي 6 مفتوحة ولا يغلق الطلب؛ غياب الموافقة يمنع التجزئة التي تتطلبها.
+The system shall report physical, reserved, restricted, available, and incoming quantities separately.
 
-### FUL-10 — تسجيل تسليم مؤكد بمستلمه وتاريخه ودليله المطلوب.
-- **الإصدار:** OPS*. **المصدر:** OWN؛ VIS ص7–8. **الحالة:** مقترح للمراجعة.
-- **معيار القبول AC-FUL-10:** dispatch لا يساوي delivered؛ عند استيفاء دليل التسليم يسجل المسلم والمتبقي؛ فقد الدليل يعالج كاستثناء موثق.
+**AC-INV-03:** For 10 physical units containing two restricted units and three reservations against eligible stock, availability is five; seven incoming units do not increase current availability.
 
-## العملاء
+### INV-04
+**Release:** OPS · **Source:** OWN; integrity control
 
-### CUS-01 — عرض لوحة العميل وطلباته ومشروعاته ومدفوعاته ومستنداته المصرح بها.
-- **الإصدار:** P3*. **المصدر:** OWN. **الحالة:** مقترح للمراجعة.
-- **معيار القبول AC-CUS-01:** حساب A لا يقرأ ولا يصدّر ولا يعتمد بيانات B بتغيير المعرف في رابط أو API.
+The system shall prevent conflicting reservations from allocating the same eligible quantity twice.
 
-### CUS-02 — تمكين مراجعة العروض والمستندات وإرسال التعليقات والاعتمادات حسب الصلاحية.
-- **الإصدار:** P3*. **المصدر:** OWN. **الحالة:** مقترح للمراجعة.
-- **معيار القبول AC-CUS-02:** صلاحية القراءة لا تعني القبول؛ كل اعتماد يحدد الإصدار وصاحب القرار ويُسجل في التاريخ.
+**AC-INV-04:** Two concurrent requests for the final available unit cannot both create a successful reservation; shortage handling follows the approved policy.
 
-### CUS-03 — إتاحة روابط ضيف محدودة المدة والنطاق وقابلة للإلغاء.
-- **الإصدار:** P3*. **المصدر:** OWN؛ Q-27. **الحالة:** مقترح للمراجعة.
-- **معيار القبول AC-CUS-03:** الرابط الملغي/المنتهي يفشل؛ تغيير المعرف لا يوسع نطاقه؛ العمليات الحساسة تستوفي التحقق المعتمد ولا تتم بمجرد GET.
+### INV-05
+**Release:** OPS · **Source:** OWN
 
-### CUS-04 — عرض تقدم كل منتج ومواعيده وشحناته ومستنداته المسموح بها.
-- **الإصدار:** P3*. **المصدر:** OWN؛ Q-21. **الحالة:** مقترح للمراجعة.
-- **معيار القبول AC-CUS-04:** الحالة الجزئية تظهر بوضوح؛ المصدر أو الأسعار الداخلية لا تظهر إلا حسب سياسة نشر معلومات العميل.
+The system shall distinguish reservation, release, and physical issue effects.
 
-## الإدارة
+**AC-INV-05:** Reserving three units does not reduce physical quantity; dispatch consumes the applicable reservation and records one physical issue; release affects only the unconsumed reservation.
 
-### ADM-01 — إدارة الموظفين والأدوار والصلاحيات على الخادم.
-- **الإصدار:** V1. **المصدر:** OWN. **الحالة:** مقترح للمراجعة.
-- **معيار القبول AC-ADM-01:** سحب دور يمنع إجراءاته وفق سياسة الجلسات؛ إخفاء زر فقط لا يحقق المتطلب؛ موظف المنتجات لا يعتمد تسوية بلا صلاحية.
+### INV-06
+**Release:** OPS · **Source:** OWN; IMG p.1
 
-### ADM-02 — تسجيل تدقيق للعمليات المهمة بالفاعل والوقت والهدف والتغيير والسبب عند لزومه.
-- **الإصدار:** V1*. **المصدر:** OWN. **الحالة:** مقترح للمراجعة.
-- **معيار القبول AC-ADM-02:** تغيير سعر/حالة/صلاحية يمكن تتبعه؛ لا تسجل كلمات مرور أو بيانات بطاقات؛ تعديل السجل ليس صلاحية مستخدم أعمال عادي.
+The system shall track warehouse transfers through dispatch, transit, and receipt.
 
-### ADM-03 — توفير لوحة ملخص ومهام بحسب الوحدات المفعلة وصلاحيات الدور.
-- **الإصدار:** V1*. **المصدر:** OWN. **الحالة:** مقترح للمراجعة.
-- **معيار القبول AC-ADM-03:** الموظف يرى إحصاءات مسموحة تخص الإصدار؛ لا توحي لوحة V1 بوجود مخزون موثوق قبل تفعيل النظام.
+**AC-INV-06:** Transferred quantity ceases to be available at the source after dispatch and is not available at the destination before acceptance; shortages remain attributable to the transfer.
 
-### ADM-04 — فرض حدود اعتماد للإجراءات الحساسة وفصل الطلب عن الموافقة حسب السياسة.
-- **الإصدار:** OPS*. **المصدر:** OWN. **الحالة:** مقترح للمراجعة.
-- **معيار القبول AC-ADM-04:** مستخدم يتجاوز حد الخصم أو التسوية يُحال للمخول؛ السماح بالاعتماد الذاتي لا يفترض ويحتاج قرارًا.
+### INV-07
+**Release:** OPS · **Source:** OWN
 
-## الإشعارات
+The system shall support approved stock counts, adjustments, and phased opening-balance registration.
 
-### NOT-01 — إنشاء إشعارات أحداث مهمة مع اختيار المستلمين وفق الصلاحيات.
-- **الإصدار:** V1*. **المصدر:** OWN. **الحالة:** مقترح للمراجعة.
-- **معيار القبول AC-NOT-01:** حدث استفسار جديد يصل للمسؤول المحدد؛ محتوى البريد لا يكشف ملفات أو أسعارًا غير مصرح بها.
+**AC-INV-07:** Duplicate opening-balance submissions are detected; a count variance is not posted without the required approval and reason; corrections preserve the original event reference.
 
-### NOT-02 — تسجيل حالة تسليم الإشعار والفشل وإعادة المحاولة دون تكرار أثر تجاري.
-- **الإصدار:** OPS*. **المصدر:** OWN؛ توصية تشغيل. **الحالة:** مقترح للمراجعة.
-- **معيار القبول AC-NOT-02:** تعطل البريد لا يلغي طلبًا محفوظًا ولا يؤكد دفعًا؛ إعادة الإرسال لا تعيد اعتماد/صرف المعاملة.
+### INV-08
+**Release:** OPS · **Source:** OWN
 
-## التقارير
+The system shall segregate returned, damaged, quarantined, sample, and other restricted stock according to approved classifications.
 
-### REP-01 — تقارير الطلبات والمخزون والمشروعات والتأخير والكميات المسلمة والمتبقية بمرشحات.
-- **الإصدار:** OPS*. **المصدر:** OWN. **الحالة:** مقترح للمراجعة.
-- **معيار القبول AC-REP-01:** نتيجة فترة قابلة للمطابقة مع السجلات وتوضح المنطقة الزمنية؛ التصدير يطبق صلاحيات نفس التقرير.
+**AC-INV-08:** A returned item does not become available automatically; a change of classification records its quantity impact and authorization.
 
-## التجربة التفاعلية
+### INV-09
+**Release:** OPS · **Source:** OWN; Q-18
 
-### VAC-01 — توفير استكشاف ثلاثي الأبعاد للمكونات ووظائفها.
-- **الإصدار:** P4*. **المصدر:** OWN؛ VIS ص9. **الحالة:** مقترح للمراجعة.
-- **معيار القبول AC-VAC-01:** اختيار مكوّن يعرض شرحه؛ غياب دعم الرسومات يعرض بديلًا مفهومًا بدل صفحة معطلة.
+The system shall support approved units, conversions, batch or lot identification, and barcode or QR identification where applicable.
 
-### VAC-02 — تكوين غرف ونقاط ومسارات مبدئية وفق قواعد هندسية معتمدة.
-- **الإصدار:** P4*. **المصدر:** OWN. **الحالة:** مقترح للمراجعة.
-- **معيار القبول AC-VAC-02:** تكوين خارج الحدود يُعلّم ولا يقدم كتخطيط صالح؛ لا نعد بأتمتة رسومات تنفيذية معتمدة.
+**AC-INV-09:** A carton-to-unit transaction uses an approved conversion; applicable batch identity is retained; missing conversion factors are not invented.
 
-### VAC-03 — اقتراح إصدارات متوافقة وكميات وBOM تقديري قابل للمشاركة للمراجعة.
-- **الإصدار:** P4*. **المصدر:** OWN. **الحالة:** مقترح للمراجعة.
-- **معيار القبول AC-VAC-03:** كل بند له مصدر وقاعدة حساب؛ منتج بلا توافق موثق لا يوصى به نهائيًا؛ المخرج يوضح أنه تقديري ونسخة القواعد.
+### INV-10
+**Release:** OPS · **Source:** OWN; Q-33
 
-## المستقبل
+The system shall provide stock-level, movement, aging, and low-stock reports or alerts.
 
-### EXT-01 — السماح بتحديد تكاملات CRM/ERP/محاسبة لاحقًا بعقود مستقلة.
-- **الإصدار:** P5*. **المصدر:** OWN. **الحالة:** مقترح للمراجعة.
-- **معيار القبول AC-EXT-01:** قبل التنفيذ يحدد المالك النظام وملكية كل حقل واتجاه المزامنة والفشل؛ لا تتضمن V1 تكاملًا مجهولًا تلقائيًا.
+**AC-INV-10:** Period totals reconcile to posted events; thresholds use the approved availability definition; aging and valuation calculations use explicitly approved methods.
+
+## Commercial Operations
+
+### ORD-01
+**Release:** P2 · **Source:** OWN; VIS p.5
+
+The system shall record website product requests with selected SKUs and quantities for administrative review.
+
+**AC-ORD-01:** Submission creates a reference and a Pending Review record without automatically confirming stock, final price, delivery date, or payment.
+
+### ORD-02
+**Release:** P2 · **Source:** OWN; IMG p.5
+
+The system shall allow authorized staff to create a request for an existing or new customer without requiring a customer login.
+
+**AC-ORD-02:** The record includes contact and delivery details, an optional project, and the creating employee; no customer access account is created implicitly.
+
+### ORD-03
+**Release:** P2 · **Source:** OWN
+
+The system shall require commercial review of availability, source, price, and lead time at line level before offer issue.
+
+**AC-ORD-03:** Missing mandatory commercial inputs prevent issue and identify the affected lines; anticipated supply is not represented as confirmed warehouse stock.
+
+### ORD-04
+**Release:** P2 · **Source:** OWN; Q-13
+
+The system shall calculate prices, discounts, tax, shipping, and other charges on the server using approved monetary rules.
+
+**AC-ORD-04:** Tampering with browser totals does not alter authoritative amounts; approved financial examples verify rounding and discount/tax order.
+
+### ORD-05
+**Release:** P2 · **Source:** OWN
+
+The system shall enforce permissions and approval thresholds for price changes and discounts.
+
+**AC-ORD-05:** An unauthorized API request cannot apply a restricted discount; an above-limit discount remains pending until an authorized decision is recorded.
+
+### ORD-06
+**Release:** P2 · **Source:** OWN; IMG p.8
+
+The system shall issue uniquely identifiable quotation revisions with fixed content and validity terms.
+
+**AC-ORD-06:** Issuing revision two does not alter revision one's data or issued document; a review link identifies the intended revision.
+
+### ORD-07
+**Release:** P2 · **Source:** OWN
+
+The system shall record offer acceptance, rejection, or change requests against a specific revision.
+
+**AC-ORD-07:** Each decision identifies the authorized party, revision, and time; obsolete or expired offers follow the approved acceptance policy.
+
+### ORD-08
+**Release:** P2 · **Source:** OWN; Q-14
+
+The system shall confirm a commercial order only when its approved confirmation conditions are met.
+
+**AC-ORD-08:** An accepted offer lacking a mandatory deposit remains unconfirmed; an approved credit arrangement follows its authorized terms rather than an undocumented bypass.
+
+### ORD-09
+**Release:** P2 · **Source:** OWN; integrity control
+
+The system shall create or hand over execution once for a confirmed order.
+
+**AC-ORD-09:** Repeating a confirmation request does not create duplicate execution plans or allocations; interrupted handover is recoverable without a false success state.
+
+### ORD-10
+**Release:** P2 · **Source:** OWN
+
+The system shall preserve transaction snapshots of product identity, description, specifications, and agreed price.
+
+**AC-ORD-10:** Subsequent catalog changes or LUFLY withdrawal do not rewrite issued quotations or orders; authorized corrections produce a traceable revision.
+
+### ORD-11
+**Release:** P2 · **Source:** OWN
+
+The system shall distinguish quotations, proforma invoices, and final invoices as separate commercial document types.
+
+**AC-ORD-11:** Each issued document retains its type, identity, revision, and lifecycle; changing a title does not convert an archived proforma into a final invoice.
+
+### ORD-12
+**Release:** P2 · **Source:** OWN
+
+The system shall retain attributable amendments and cancellations with reasons and impact review.
+
+**AC-ORD-12:** A confirmed-order amendment evaluates affected payment, stock, and supply obligations before approval and preserves the preceding transaction history.
+
+## Payments
+
+### PAY-01
+**Release:** P2 · **Source:** OWN; Q-15
+
+The system shall initiate payments through an approved provider and record each attempt and outcome.
+
+**AC-PAY-01:** Provider secrets remain server-side; PAN and CVV are not stored; a browser success redirect does not establish payment settlement.
+
+### PAY-02
+**Release:** P2 · **Source:** OWN; integrity control
+
+The system shall authenticate payment events, verify reference, amount, and currency, and apply each financial effect once.
+
+**AC-PAY-02:** Forged events are rejected; repeated valid events do not duplicate settlement or order confirmation; amount discrepancies enter review.
+
+### PAY-03
+**Release:** P2 · **Source:** OWN; Q-14/15
+
+The system shall associate authorized manual or provider payments with the relevant commercial obligation.
+
+**AC-PAY-03:** A payment does not silently change the agreed order value; correction and refund actions follow approved permissions and audit rules.
+
+## Project Operations
+
+### PRJ-01
+**Release:** OPS · **Source:** OWN; VIS p.6
+
+The system shall register project parties, location, ownership, and private source documents.
+
+**AC-PRJ-01:** Each attachment has a project, revision, and uploader; another customer's user cannot retrieve it by changing a record identifier.
+
+### PRJ-02
+**Release:** OPS · **Source:** OWN
+
+The system shall convert approved Excel rows into individual requirements while retaining source provenance.
+
+**AC-PRJ-02:** Invalid quantities and units are reported before confirmation; each requirement references its source file and row; a replacement file does not erase the preceding revision.
+
+### PRJ-03
+**Release:** OPS · **Source:** OWN; IMG p.7
+
+The system shall present candidate matches with exact, similar, alternative, no-match, or insufficient-information classifications for human review.
+
+**AC-PRJ-03:** An authorized reviewer can select a candidate, search manually, or leave the requirement unresolved; no candidate is treated as final technical approval automatically.
+
+### PRJ-04
+**Release:** OPS · **Source:** OWN
+
+The system shall retain technical deviations, original requirements, and attributable selection decisions.
+
+**AC-PRJ-04:** An approved alternative records its SKU, differences, reviewer, and date; unsupported match percentages and hidden specification differences are not presented as facts.
+
+### PRJ-05
+**Release:** OPS · **Source:** OWN
+
+The system shall assemble a Project Product Schedule from reviewed requirements and selections.
+
+**AC-PRJ-05:** Each schedule entry links the original requirement, selected variant, quantity, and notes; unresolved requirements remain visibly unresolved.
+
+### PRJ-06
+**Release:** OPS · **Source:** OWN
+
+The system shall associate multiple quotations, document revisions, drawings, customer POs, orders, and shipments with a project.
+
+**AC-PRJ-06:** An order remains traceable to its applicable schedule and accepted quotation revision rather than a dynamically selected latest record.
+
+### PRJ-07
+**Release:** OPS · **Source:** OWN; IMG p.10
+
+The system shall record approval, rejection, revision requests, and information requests at product or document-revision level.
+
+**AC-PRJ-07:** Approval of one revision does not approve its successor; the decision retains the authorized reviewer, comments, and timestamp.
+
+### PRJ-08
+**Release:** OPS · **Source:** OWN
+
+The system shall compare a customer PO with the accepted quotation before execution acceptance.
+
+**AC-PRJ-08:** Differences in SKU, quantity, price, or terms are identified and resolved by an authorized party before confirmation.
+
+## Technical Documents
+
+### DOC-01
+**Release:** V1 · **Source:** OWN; DEC-10
+
+The system shall administer and publish technical-library files by brand, product or variant, type, and language.
+
+**AC-DOC-01:** Search by product code and document type returns eligible files; private files are absent from public results and cannot be downloaded without authorization.
+
+### DOC-02
+**Release:** V1 · **Source:** OWN; DEC-10
+
+The system shall maintain document revisions and preserve references to historically issued versions.
+
+**AC-DOC-02:** Publishing a successor identifies the current version without replacing a file already included in an issued project package.
+
+### DOC-03
+**Release:** OPS · **Source:** OWN; VIS p.6
+
+The system shall generate Standard Datasheets from approved variant data without a flow-performance section.
+
+**AC-DOC-03:** The output identifies the correct SKU and units; missing information is not filled with authoritative-looking invented values.
+
+### DOC-04
+**Release:** OPS · **Source:** OWN; C-04
+
+The system shall generate Performance Datasheets only from verified performance data.
+
+**AC-DOC-04:** Each plotted observation has units, pressure, test conditions, source, applicable variant, and verification; customer-required flow is not published as measured performance.
+
+### DOC-05
+**Release:** OPS · **Source:** OWN
+
+The system shall assemble reviewed Technical Submittals with a fixed manifest of document revisions.
+
+**AC-DOC-05:** Staff select the included files; the issued package retains the selected versions after subsequent library updates.
+
+### DOC-06
+**Release:** OPS · **Source:** OWN; IMG p.10
+
+The system shall maintain drawing revisions, review comments, and resubmission history.
+
+**AC-DOC-06:** A revised drawing does not erase its predecessor; drawing types use the company's approved terminology.
+
+## Supply and Delivery
+
+### FUL-01
+**Release:** OPS · **Source:** OWN; VIS p.7
+
+The system shall allocate confirmed order-line quantities across warehouse, factory, and supplier sources.
+
+**AC-FUL-01:** Ten required units may be split into four stock units and six factory units; customer allocation cannot exceed the approved demand without an authorized amendment.
+
+### FUL-02
+**Release:** OPS · **Source:** OWN
+
+The system shall distinguish customer-required quantity, additional stock quantity, and total supply quantity.
+
+**AC-FUL-02:** A supply quantity of eight comprising six customer units and two extra units does not change demand to eight; the extra units are unavailable before accepted receipt.
+
+### FUL-03
+**Release:** OPS · **Source:** OWN; VIS p.7
+
+The system shall create source-appropriate production or procurement workflows.
+
+**AC-FUL-03:** A factory request and a supplier purchase follow their applicable milestones; a supplier PO remains distinct from the customer's PO.
+
+### FUL-04
+**Release:** OPS · **Source:** OWN
+
+The system shall preserve the workflow-template version applied to an execution record.
+
+**AC-FUL-04:** Changing a global template does not change existing execution milestones; authorized record-specific changes retain their reason and history.
+
+### FUL-05
+**Release:** OPS · **Source:** OWN
+
+The system shall record milestone owner, status, expected and actual dates, delay reason, notes, and attachments.
+
+**AC-FUL-05:** Overdue milestones are identified using the agreed time convention; rescheduling retains the preceding expectation in audit history.
+
+### FUL-06
+**Release:** OPS · **Source:** OWN; IMG p.12
+
+The system shall track inbound shipment references, linked quantities, documents, and transport/customs milestones.
+
+**AC-FUL-06:** A shipment can reference multiple supply allocations; port arrival does not make its quantities available stock.
+
+### FUL-07
+**Release:** OPS · **Source:** OWN
+
+The system shall record arrival and inspection against supplier/factory documents before accepting stock.
+
+**AC-FUL-07:** Receiving eight of ten expected units with one damaged unit records the shortage and damage; only accepted eligible quantities are posted once.
+
+### FUL-08
+**Release:** OPS · **Source:** OWN
+
+The system shall record picking, packing, dispatch, and their line-level quantity effects.
+
+**AC-FUL-08:** Repeated dispatch confirmation does not issue the same quantity twice; packed quantity is not automatically classified as delivered.
+
+### FUL-09
+**Release:** OPS · **Source:** OWN
+
+The system shall permit partial delivery only under the approved customer or management authorization policy.
+
+**AC-FUL-09:** Delivering four of ten units leaves six outstanding; a split requiring approval cannot proceed without recorded authorization.
+
+### FUL-10
+**Release:** OPS · **Source:** OWN; VIS pp.7–8
+
+The system shall record delivery confirmation with recipient, date, quantities, and required evidence.
+
+**AC-FUL-10:** Dispatch does not establish delivery; insufficient evidence or rejected quantities remain exceptions rather than a full-delivery success.
+
+## Customer Portal
+
+### CUS-01
+**Release:** P3 · **Source:** OWN
+
+The system shall provide customers access to their authorized orders, projects, payments, and documents.
+
+**AC-CUS-01:** Customer A cannot read, export, or approve Customer B's records through either the interface or direct API requests.
+
+### CUS-02
+**Release:** P3 · **Source:** OWN
+
+The system shall allow authorized customer review, comments, and decisions on applicable offers and document revisions.
+
+**AC-CUS-02:** Read permission does not imply acceptance authority; each decision identifies its subject, revision, and actor.
+
+### CUS-03
+**Release:** P3 · **Source:** OWN; Q-27
+
+The system shall provide revocable, time-limited, scope-restricted guest links where approved.
+
+**AC-CUS-03:** Expired or revoked links fail; identifier substitution does not expand access; sensitive changes require the approved verification and are not triggered by GET.
+
+### CUS-04
+**Release:** P3 · **Source:** OWN; Q-21
+
+The system shall present permitted item progress, estimated dates, shipments, and documents.
+
+**AC-CUS-04:** Partial progress is distinguished from completion; internal source and pricing information is displayed only if permitted by the customer-visibility policy.
+
+## Administration
+
+### ADM-01
+**Release:** V1 · **Source:** OWN; DEC-10
+
+The system shall provide unified staff administration with server-enforced users, roles, and permissions.
+
+**AC-ADM-01:** Authorized users manage the public website, LUFLY integration oversight, and DEANTE catalog from the administration platform; unauthorized operations remain blocked through direct API calls.
+
+### ADM-02
+**Release:** V1 · **Source:** OWN; DEC-10
+
+The system shall retain attributable audit records for material administrative actions.
+
+**AC-ADM-02:** Product, publication, configuration, and permission changes identify actor, time, and target without recording passwords or sensitive payment data; ordinary business users cannot rewrite the audit record.
+
+### ADM-03
+**Release:** V1 · **Source:** OWN; DEC-10
+
+The system shall provide role-appropriate dashboards for public content, both brands, catalog quality, documents, and integration status.
+
+**AC-ADM-03:** A permitted administrator can navigate and operate every included V1 management area; LUFLY source freshness and failures are visible without suggesting editable LUFLY master data or unimplemented live warehouse balances.
+
+### ADM-04
+**Release:** OPS · **Source:** OWN
+
+The system shall enforce authorization thresholds and approval separation for sensitive operations.
+
+**AC-ADM-04:** A user exceeding an assigned commercial or inventory threshold must obtain authorized approval; self-approval is permitted only if explicitly allowed by policy.
+
+## Notifications
+
+### NOT-01
+**Release:** V1 · **Source:** OWN
+
+The system shall notify authorized recipients of relevant events within the enabled release scope.
+
+**AC-NOT-01:** A new inquiry reaches the assigned operational recipient; notification content does not reveal unauthorized prices, personal records, or document access.
+
+### NOT-02
+**Release:** OPS · **Source:** OWN; reliability control
+
+The system shall retain notification outcomes and retry failures without repeating business effects.
+
+**AC-NOT-02:** Mail failure does not remove a saved request or confirm payment; retransmission does not repeat approval, allocation, or dispatch.
+
+## Reporting
+
+### REP-01
+**Release:** OPS · **Source:** OWN
+
+The system shall provide authorized operational reporting for requests, inventory, projects, delays, delivered quantities, and outstanding quantities.
+
+**AC-REP-01:** Period results reconcile to source transactions and state their time convention; exports apply the same access scope as on-screen reports.
+
+## Central Vacuum
+
+### VAC-01
+**Release:** P4 · **Source:** OWN; VIS p.9
+
+The system shall provide interactive three-dimensional exploration of approved system components.
+
+**AC-VAC-01:** Selecting a component displays its function; unsupported devices receive an accessible alternative rather than an unusable blank view.
+
+### VAC-02
+**Release:** P4 · **Source:** OWN
+
+The system shall support preliminary room, inlet, and route configuration using approved technical rules.
+
+**AC-VAC-02:** Out-of-bounds configurations are identified; the output is not presented as an automatically certified installation drawing.
+
+### VAC-03
+**Release:** P4 · **Source:** OWN
+
+The system shall produce reviewable estimated recommendations and a BOM from compatible approved products.
+
+**AC-VAC-03:** Each BOM line is traceable to product and rule versions; unverified compatibility does not produce a final recommendation; exports identify their preliminary status.
+
+## Future Integrations
+
+### EXT-01
+**Release:** P5 · **Source:** OWN
+
+The platform shall accommodate separately approved integration contracts for future CRM, ERP, or accounting systems.
+
+**AC-EXT-01:** Before implementation, each contract defines field ownership, direction, reconciliation, and failures; no unspecified external-system integration is included in V1.

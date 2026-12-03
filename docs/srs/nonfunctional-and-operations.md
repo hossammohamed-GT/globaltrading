@@ -1,82 +1,89 @@
-# الأمان والجودة والتكامل والتشغيل
+# Nonfunctional and Operational Requirements
 
-> لا توجد هنا إعدادات سيرفر أو كود تنفيذ. هذه متطلبات ومقترحات قابلة للاختبار. الأرقام المقترحة ليست SLA معتمدًا أو إثبات قدرة الاستضافة.
-
-## 1. الأمان والخصوصية
-| المعرّف | المتطلب المقترح | معيار القبول |
+## 1. Security and Privacy
+| ID | Requirement | Acceptance criterion |
 |---|---|---|
-| NFR-SEC-01 | تحقق مصادقة وتفويض على كل إجراء وملف وسجل وتصدير؛ رفض افتراضي | اختبارات زائر/دور ناقص/عميل آخر/رمز ملغى تفشل دون تسريب محتوى أو تغيير حالة |
-| NFR-SEC-02 | HTTPS وأسرار خارج Git وحزمة الواجهة، وإيقاف تفاصيل أخطاء الإنتاج | فحص الملفات الناتجة والاستجابات لا يظهر كلمات مرور أو مفاتيح أو stack traces؛ HTTPS صالح للدومينين |
-| NFR-SEC-03 | حماية جلسات وCSRF وCORS وتحديد محاولات الدخول وإجراءات الضيف | أصل غير مسموح لا يحصل على وصول credentialed؛ GET لا يوافق على عرض؛ حالات brute force/انتهاء الجلسة تُختبر |
-| NFR-SEC-04 | رفع ملفات بقائمة أنواع وأحجام وفحص محتوى وتخزين غير قابل للتنفيذ وعزل وصول | ملف مزيف/مسار ZIP خارج مجلده/حجم مضغوط مؤذٍ يُرفض أو يُعزل؛ ملف مشروع خاص لا ينفذ ولا ينزل بلا صلاحية |
-| NFR-SEC-05 | تدقيق دون تسجيل أسرار أو بيانات دفع حساسة، مع ضوابط وصول واحتفاظ | يُعرف فاعل التغيير والوقت والمرجع؛ كلمة السر والرمز الكامل وPAN/CVV لا تظهر في logs أو exports |
-| NFR-SEC-06 | سياسة بيانات شخصية وإلغاء وصول واحتفاظ/حذف تراعي السجلات القانونية | سيناريو سحب موظف/طلب حذف عميل ينفذ وفق سياسة موقعة دون محو فواتير واجبة الاحتفاظ خفيةً |
+| NFR-SEC-01 | The system shall enforce authentication, authorization, and record scope for every protected operation, file, and export, with denial by default. | Anonymous, insufficient-role, cross-customer, and revoked-access tests fail without disclosure or state change. |
+| NFR-SEC-02 | The production system shall use HTTPS, protect secrets outside public artifacts, and suppress internal error details. | Production responses and frontend artifacts contain no credentials, provider secrets, or stack traces; both hosts present valid HTTPS. |
+| NFR-SEC-03 | The system shall protect session and guest-link operations against unauthorized origins, CSRF, brute force, and unintended state-changing requests. | Unauthorized credentialed origins are rejected; GET does not accept an offer; agreed login throttling and session-expiry scenarios pass. |
+| NFR-SEC-04 | The system shall validate uploaded content, file types, size, archive paths, and decompression limits, and prevent uploaded content from executing. | Spoofed or unsafe files are rejected or quarantined; private files require authorization; archive traversal cannot write outside the permitted scope. |
+| NFR-SEC-05 | Audit and operational records shall retain required attribution without secrets or sensitive payment data. | Material actions can be traced; passwords, complete access tokens, PAN, and CVV are absent from records and exports; audit modification is restricted. |
+| NFR-SEC-06 | The system shall apply approved personal-data retention, access-removal, and deletion policies while preserving mandatory business records. | Employee access withdrawal and customer-data requests follow the approved procedure without silently deleting legally retained transaction evidence. |
 
-**قرارات مطلوبة:** MFA للموظفين، مدد الجلسات والروابط والسجلات، آلية تحقق الضيف، مناطق التخزين، مراجعة التبعيات والثغرات وخطة الاستجابة. Sanctum بالكوكيز اقتراح مناسب للدومينين وليس مصادقة معتمدة نهائيًا. إعداد localhost يختلف عن HTTPS الإنتاج دون إضعاف الإنتاج.
+Security parameters requiring approval include staff MFA, session lifetime, guest-link lifetime and verification, retention periods, storage jurisdiction, vulnerability management, and incident responsibility. The authentication mechanism shall support the approved public/API host arrangement without weakening production controls for local development.
 
-## 2. الأداء والتوفر — ميزانية مقترحة للمناقشة
-| المعرّف | المتطلب/الهدف المرشح | القياس والاعتماد المطلوب |
+## 2. Performance, Availability, and Recovery
+The following candidate numerical objectives require approval under Q-28. They shall not become contractual service commitments until the workload, environment, measurement conditions, and responsibility are agreed.
+
+| ID | Requirement and candidate objective | Acceptance method |
 |---|---|---|
-| NFR-PERF-01 | تجربة صفحات عامة سريعة؛ هدف مقترح LCP ≤2.5s وCLS ≤0.1 وINP ≤200ms عند الشريحة 75 | تحديد شبكة/جهاز وصفحات ومناطق الزوار؛ قياس lab قبل الإطلاق وRUM بعده، لا ادعاء تحقيق ميداني مسبق |
-| NFR-PERF-02 | بحث/API مرشح p95 ≤1s للطلبات المعتادة في بيانات وحمل متفق عليهما | لا يعتمد الرقم قبل تحديد عدد المنتجات والمستخدمين والتزامن وحجم pagination؛ نفصل زمن المصدر الخارجي ونقيسه |
-| NFR-PERF-03 | المعالجة الكبيرة لا تحجب طلب الويب أو تسبب نفاد ذاكرة | استيراد بحد الحجم والصفوف المعتمد يعرض تقدمًا وحالة فشل/استئناف؛ الحدود والـ workers تتوقف على الاستضافة |
-| NFR-AVL-01 | توفر مستهدف مبدئي 99.5% شهريًا خارج الصيانة المخططة، يحتاج موافقة | تحديد طريقة القياس ونقطة الفحص والاستثناءات ومن يستجيب؛ لا نضمنه قبل تحقق الاستضافة |
-| NFR-DR-01 | مقترح RPO ≤24h وRTO ≤4h للبداية فقط؛ متجر نشط قد يحتاج أقل بكثير | المالك يعتمد أقصى فقد ومدة توقف؛ اختبار استرجاع مقاس لقاعدة وملفات ومفاتيح وخدمة، لا الاكتفاء بوجود backup |
+| NFR-PERF-01 | Public pages shall meet approved user-experience performance budgets; candidate objectives are LCP ≤2.5 seconds, CLS ≤0.1, and INP ≤200 milliseconds at the 75th percentile. | Define representative pages, devices, networks, and visitor regions; use pre-release laboratory measurements and post-release field measurements as applicable. |
+| NFR-PERF-02 | Catalog search and standard API reads shall meet an approved response-time objective; candidate p95 is ≤1 second under the agreed workload. | Define catalog size, concurrency, pagination, and external-service conditions; report local processing and source-service delay separately. |
+| NFR-PERF-03 | Large imports and document processing shall not exhaust request resources or prevent normal site operation. | Process the approved maximum file and row counts with observable progress and recoverable failures; verify resource and execution limits. |
+| NFR-AVL-01 | The production service shall have an approved availability objective; candidate initial objective is 99.5% monthly, excluding agreed planned maintenance. | Define monitoring locations, measurement boundary, exclusions, and incident ownership; validate infrastructure support before commitment. |
+| NFR-DR-01 | The service shall have approved recovery point and recovery time objectives; initial candidates are RPO ≤24 hours and RTO ≤4 hours. | Restore database, persistent files, configuration access, and service in an isolated exercise; measure loss and recovery time. Higher-activity commerce may require materially tighter objectives. |
 
-كل ميزانية رقمية أعلاه **قرار مفتوح Q-28**. يجب اعتماد حجم مجموعة البيانات وحمل الاختبار قبل اعتبار نجاح رقم أداء دليلًا على القابلية للتوسع.
-
-## 3. تجربة الاستخدام والجودة
-| المعرّف | المتطلب | معيار القبول |
+## 3. Usability, Maintainability, and Observability
+| ID | Requirement | Acceptance criterion |
 |---|---|---|
-| NFR-UX-01 | تصميم متجاوب؛ مرشح اختبار 360/768/1440px مع تكبير 200% | لا قص للحقول الأساسية أو الأفعال؛ الجداول الكبيرة لها بديل قابل للاستخدام؛ الأجهزة المدعومة تعتمد |
-| NFR-UX-02 | هدف WCAG 2.2 AA للرحلات الأساسية بعد اعتماده | لوحة مفاتيح وتسميات وتركيز وتباين وأخطاء نماذج؛ بديل غير ثلاثي الأبعاد؛ فحص آلي ويدوي |
-| NFR-LOC-01 | لغة واتجاه ووحدات وعملة وتاريخ متسقة | سيناريوهات اللغات المعتمدة وRTL/LTR، لا ترجمات تقنية مضللة؛ حفظ الوقت ونطاق عرضه محددان |
-| NFR-SEO-01 | استراتيجية فهرسة قابلة للعمل مع static production | عينة منتج/علامة/مشروع لها عناوين وcanonical و404 حقيقي عند الاستحقاق وsitemap؛ لا تحويل كل مجهول إلى soft-404 |
-| NFR-OBS-01 | رصد أخطاء ومهام وفشل تكامل وربط بمعرف تتبع | فشل LUFLY/الدفع/البريد/worker ينتج سجلًا منقحًا وتنبيهًا للمسؤول دون عرض تفاصيل داخلية للعميل |
-| NFR-MNT-01 | فصل مسؤوليات المجالات وتطبيق SOLID عمليًا وتوثيق القرارات | مراجعة التصميم والاختبارات تثبت أن تغيير مزود دفع لا يغير قواعد المخزون؛ لا repository/interface لكل كلاس بلا سبب |
-| NFR-TEST-01 | اختبارات وحدات وتكامل وعقود وأمان وUAT وترقية | جميع معايير الإصدار المختار لها اختبار وأثر؛ اختبارات مسارات فشل وتزامن وليست happy path فقط |
+| NFR-UX-01 | The interface shall support the approved devices, viewport range, and zoom behavior. | Representative 360, 768, and 1440 pixel layouts and 200% zoom retain usable primary controls; wide tables have an operable alternative. |
+| NFR-UX-02 | Core journeys shall meet the approved accessibility standard; the target for approval is WCAG 2.2 AA. | Automated and manual checks cover keyboard operation, labels, focus, contrast, errors, and a non-3D alternative. |
+| NFR-LOC-01 | Supported languages, directions, units, currencies, and displayed dates shall follow consistent approved conventions. | All approved language journeys pass direction and formatting checks; missing translations and time-zone conversion follow policy. |
+| NFR-SEO-01 | Public indexing shall work within the static production-hosting constraint. | Representative public routes expose approved metadata and canonical behavior; sitemap and genuine not-found responses are correct; private routes are excluded. |
+| NFR-OBS-01 | Application, integration, and background-task failures shall be observable and attributable to a trace reference. | Simulated source, payment, mail, and worker failures produce sanitized records and routed alerts without leaking internal details. |
+| NFR-MNT-01 | The design shall maintain clear domain responsibilities and apply SOLID principles at appropriate change boundaries. | Review and tests demonstrate that replacing an integration provider does not require unrelated business-domain changes; abstractions have documented responsibilities. |
+| NFR-TEST-01 | Each allocated requirement shall have appropriate unit, integration, contract, security, end-to-end, or acceptance coverage. | Release evidence links requirements to tests and results, including failure, retry, and concurrency scenarios where relevant. |
 
-## 4. متطلبات عقود التكامل
-تفاصيل paths وpayloads ليست معتمدة ولا ننشئها قبل تثبيت العمليات. كل عقد لاحق يجب أن يحدد: الهوية والنسخة والمصادقة والتفويض والحقول والوحدات والوقت وpagination والأخطاء والمهل والحدود ومعرف التتبع والتكرار وسياسة إعادة المحاولة.
+## 4. Integration Contracts
+Each approved contract shall define identity, version, authentication, authorization, field ownership, units, time conventions, pagination, errors, timeouts, limits, trace references, idempotency, retries, and reconciliation. Contract details shall be established before the affected integration is implemented.
 
-| التكامل | الاتجاه والغرض | سيناريو الفشل الواجب اختباره |
+| Integration | Authorized purpose | Required failure scenarios |
 |---|---|---|
-| LUFLY | قراءة منتجات منشورة وملفات مسموحة فقط | timeout/429/نشر مسحوب/صفحات مكررة/حقل ناقص/حذف/تغيير كود؛ لا fallback لقراءة DB مباشرة |
-| Payment Provider | إنشاء محاولة وتحقق نتيجة/استرجاع حسب النطاق | توقيع مزور/تكرار/وصول خارج الترتيب/اختلاف عملة أو قيمة/تعطل بعد نجاح الخصم |
-| Mail Provider | إرسال إشعارات وروابط مخولة | فشل أو bounce أو إعادة محاولة؛ لا معاملة متوقفة لأن البريد لم يصل |
-| File Storage | تخزين عام وخاص ومراجعات | رابط خاص منتهي/مفقود/نوع غير مسموح؛ تنزيل لا يتجاوز نطاق العميل |
-| CRM/ERP/Accounting | مستقبل مشروط | حل تعارض source of truth وreconciliation قبل أي مزامنة |
+| LUFLY | Read eligible published product and technical information | Timeout, rate limit, withdrawn publication, duplicate page, changed identifier, missing field, and deleted source record; no direct-database fallback |
+| Payment provider | Initiate and verify payment and approved refund flows | Forged, repeated, delayed, and out-of-order events; amount/currency mismatch; interrupted processing after settlement |
+| Mail provider | Deliver approved notifications and limited links | Failure, bounce, and retry without duplicate business effects or lost transactions |
+| File storage | Maintain public and protected file versions | Missing or expired resource, unauthorized retrieval, invalid content, and inaccessible historical version |
+| Future enterprise systems | Separately authorized CRM, ERP, or accounting exchange | Ownership conflict, reconciliation, partial processing, and unavailable counterpart |
 
-إعادة المحاولة ليست بلا حدود: نحدد المحاولات والتأخير والتنبيه وإمكانية المتابعة اليدوية. نقل أحداث بعد تثبيت المعاملة يجب أن يكون موثوقًا وقابلًا للاستئناف؛ اختيار outbox أو بديله قرار تصميم لاحق.
+Retry limits, delay policy, escalation, and authorized manual recovery shall be defined. Events emitted after a committed transaction shall remain recoverable without duplicate downstream effects. The specific reliability mechanism is an architectural decision, not a prescribed requirement.
 
-## 5. التشغيل المحلي وبيئات الاختبار والإنتاج
-- **Local:** بيانات اصطناعية ومنقحة ومزود دفع sandbox وخدمة بريد اختبار. لا اتصال بقاعدة الإنتاج.
-- **Staging:** توافق PHP/MySQL وإعدادات تشبه الإنتاج ضمن موارد ممكنة؛ لا رسائل أو دفعات حقيقية. لا نسخ خام لبيانات عملاء الإنتاج.
-- **Production:** MySQL حقيقي وصلاحيات أقل ما يلزم وأسرار منفصلة وHTTPS ونسخ احتياطي.
-- تثبيت إصدارات الأدوات والاعتماديات وlockfiles، وتوثيق متطلبات PHP والإضافات وMySQL عند اختيار الحزمة.
-- Docker Compose وسيلة تطوير مقترحة لا شرط إنتاج، ولا نولد إعداداته الآن.
-- لا Node runtime بالإنتاج. حزمة Angular تُبنى خارجه، إما CSR أو prerender/hybrid static بعد قرار SEO. صفحات المنتج المتغيرة تحتاج trigger rebuild وسياسة حذف/redirect ومدة حداثة؛ ليس build واحدًا إلى الأبد.
-- الـ API ينشر جذر `public` فقط. لا وصول عام إلى `.env` أو SQL أو logs أو docs أو ملفات خاصة.
-- refresh/deep links يجب أن تعمل مع تمييز الروابط المجهولة عن route صحيحة، وURLs الترجمة حسب القرار.
+## 5. Environment and Hosting Requirements
+- Development shall use synthetic or appropriately sanitized data, payment sandbox credentials, and non-production email delivery.
+- Staging shall provide compatible PHP and MySQL behavior and shall not initiate real customer payments or uncontrolled production messages.
+- Production shall use separate credentials, least-privilege access, HTTPS, persistent storage, backups, and restricted diagnostics.
+- Development and staging shall not connect to the production database.
+- Runtime and dependency versions shall be controlled and reproducible through supported tooling and dependency lockfiles.
+- Angular production output shall be built outside the production host. No production Node.js process shall be required.
+- The indexing strategy shall define CSR and/or prerender behavior, rebuild triggers, product withdrawal, redirects, and maximum publication staleness.
+- The API document root shall expose Laravel's public entry point rather than environment files, source internals, logs, documentation, SQL references, or protected uploads.
+- Direct navigation and refresh shall work for valid frontend routes. Unknown public routes shall not be reported as successful product pages.
 
-## 6. متطلبات إصدار ونشر
-| المعرّف | المتطلب | معيار القبول |
+## 6. Release and Data-Preservation Controls
+| ID | Requirement | Acceptance criterion |
 |---|---|---|
-| NFR-REL-01 | حزمة إصدار ذات رقم وmanifest مبنية خارج الإنتاج تستبعد الوثائق والأسرار والبيانات الدائمة | مقارنة الحزمة بقائمة سماح؛ لا docs/AGENTS/SQL/بيانات اختبار، ولا صور عملاء تُستبدل عند extract |
-| NFR-REL-02 | ترقيات MySQL إضافية ومدروسة مع اختبار snapshot منقح وخطة فشل | اختبار v1→v2 يحافظ على عدد وسلامة المعاملات والملفات؛ لا fresh/refresh/wipe ولا seed يعيد ضبط إعدادات المستخدم |
-| NFR-REL-03 | فصل rollback الكود عن DB وتحديد توافق N/N-1 متى أمكن | تجربة رجوع للكود في نافذة التوافق؛ migration هدامة تحتاج خطة منفصلة؛ فشلها لا يُعالج آليًا بمسح البيانات |
-| NFR-REL-04 | تشغيل مهام مجدولة وخلفية قابل للرصد وملائم للاستضافة | cron/worker معتمد يعمل ولا تتداخل المهمة بشكل مضر؛ انقطاع worker يُكتشف وتُستأنف مهامه دون تكرار الأثر |
-| NFR-REL-05 | تحقّق صحة بعد النشر وخطة صيانة/تبديل موثقة | فتح الموقع وAPI والروابط والملفات واختبار الدخول/الكتالوج وqueue؛ آلية النشر لا تكشف إصدارًا ناقص الملفات |
+| NFR-REL-01 | Each deployment shall use an identifiable release artifact that excludes documentation, source-reference dumps, secrets, test data, and persistent customer uploads. | Artifact inspection matches an approved manifest; deploying the artifact cannot overwrite environment secrets or existing customer/product uploads. |
+| NFR-REL-02 | Database upgrades shall apply reviewed changes to the existing MySQL database without destructive reinitialization. | A staged v1-to-v2 upgrade preserves transaction records, relationships, files, and authorized configuration; fresh, refresh, wipe, and resetting seed procedures are not used. |
+| NFR-REL-03 | Code rollback shall be governed separately from database recovery and shall operate only within an approved compatibility window. | The permitted previous code version is rehearsed against the migrated schema; destructive changes have a separate plan; failure does not automatically erase newer records. |
+| NFR-REL-04 | Scheduled and background processing shall be supportable, observable, and recoverable on the selected hosting environment. | Approved scheduler/worker mechanisms execute without harmful overlap; interruption is detected and recovery does not repeat business effects. |
+| NFR-REL-05 | Deployment shall include controlled activation, health verification, and a defined failure response. | Website, API, direct links, documents, authentication, catalog access, and applicable background work pass release checks; partially uploaded releases are not exposed as ready. |
 
-### أول تنصيب مقابل التحديث
-- **أول تنصيب:** قاعدة فاضية، اتصال بيئة خاص، إنشاء هيكل عبر migrations، إضافة بيانات تأسيس لازمة بأمر صريح قابل للتكرار، بلا بيانات تجريبية.
-- **تحديث:** لا نستورد dump قاعدة جديدة. نرفع الكود وفروق الهيكل/البيانات المعتمدة فقط، بعد backup واختبار؛ نحافظ على database/uploads/secrets.
-- **تغيير عمود مستخدم:** إضافة الجديد ← دعم انتقال ← نقل دفعات ورصد ← اعتماد ← إزالة القديم لاحقًا بعد انتهاء نافذة الرجوع.
-- **خطأ في تحديث MySQL:** بعض DDL لها implicit commit ولا تُعامل كأنها transaction قابلة للعكس بالكامل؛ نخطط للاستئناف والإصلاح ولا نفترض rollback سحريًا.
-- **File Manager:** وسيلة نقل؛ لا ينفذ migrations بمجرد extract. غياب SSH/CLI وCron والـ workers حاجز نشر يحتاج حلًا مع الاستضافة، لا صفحة عامة لتشغيل أوامر.
-- **عمليات مستمرة:** نسخة احتياطية مشفرة ومقيدة، احتفاظ ومكان منفصل واختبارات استعادة؛ purge للكاش وإعادة تحميل workers عند تغيّر الكود حسب الإمكانات؛ لا وعد zero-downtime على استضافة غير متحققة.
+### 6.1 Initial Installation
+The initial installation shall create the schema in an empty authorized database and initialize only required reference data. Initialization shall be repeatable without duplicate reference records or implicit demonstration data.
 
-## 7. قائمة تحقق الاستضافة قبل أي تنفيذ تشغيلي
-PHP المتوافق وإضافاته، MySQL وإصداره وInnoDB/charset/timezone، document root قابل للتوجيه، HTTPS للدومينين، CLI وComposer أو حزمة vendor متوافقة، Cron، worker أو بديل محدود موثق، قيود الذاكرة والوقت والرفع والتخزين، بريد موثوق، نسخ احتياطي واسترجاع، صلاحيات ملفات آمنة، Staging، صلاحية تبديل إصدار أو نافذة صيانة.
+### 6.2 Subsequent Upgrade
+An upgrade shall preserve the database, uploads, configuration, and historical records. Changes shall use reviewed migration and data-transition procedures. Existing databases shall not be replaced by importing a complete new development database.
 
-هذه القائمة غير مؤكدة من مزود الاستضافة حتى الآن. Redis وObject Storage خدمات اختيارية حسب الحمل؛ لا نفترض توفرها ولا نضيفها كشرط غير متفق عليه.
+A change to an actively used field should introduce the replacement, maintain a compatibility period, migrate existing values in controlled batches, validate the transition, and remove the old representation only after the permitted rollback period ends.
+
+MySQL DDL may commit implicitly. Upgrade plans shall account for partial application and shall not assume complete transactional reversal of schema changes.
+
+### 6.3 Recovery
+Backup coverage shall include the database, persistent files, and the configuration and access required to restore service. Backups shall be protected, retained separately as required, and tested. Restoring an earlier backup may remove subsequent legitimate transactions; such recovery requires an authorized decision and reconciliation plan.
+
+### 6.4 Deployment Access
+File upload or archive extraction transfers release files but does not apply database changes. The hosting environment shall provide an approved means of executing required deployment commands. Publicly accessible command-execution endpoints shall not be used as a substitute.
+
+## 7. Hosting Acceptance Checklist
+The hosting review shall confirm compatible PHP and extensions, MySQL version and transactional behavior, secure document-root control, both HTTPS hosts, command execution, dependency delivery, scheduling, background processing, memory and time limits, upload and storage limits, email delivery, backups, restore access, staging, and release activation or maintenance capability.
+
+Redis, external object storage, and process-management services are not assumed to exist. Any selected dependency shall have explicit operational support and an approved failure response.
