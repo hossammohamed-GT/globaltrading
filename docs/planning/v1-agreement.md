@@ -24,7 +24,7 @@ Agree the details needed to deliver the confirmed first release. This worksheet 
 
 ## 3. Not Automatically Included
 - Full customer portal and transaction tracking remain later capabilities. Account registration/login and an in-platform quotation notification area are a preferred addition with V1 allocation still pending; guest quotation review is explicitly V1.
-- Cart/checkout, binding quotation acceptance/decision workflows, orders, payment, refunds, proforma/final invoices, and unrelated commercial workflows. Formal quotation preparation/issue/PDF is now explicitly V1; actual approval roles/thresholds remain pending.
+- Cart/checkout, binding quotation acceptance/decision workflows, orders, payment, refunds, proforma/final invoices, and unrelated commercial workflows. Formal quotation preparation/issue (PDF output pending agreement) is now explicitly V1; actual approval roles/thresholds remain pending.
 - Warehouse inventory, stock reservation/valuation, procurement, production, shipment, and delivery execution.
 - Internal project specification matching, AI/OCR, submittal/approval workflows, or Vacuum configuration.
 - Native mobile app, maintenance service, and integrations beyond the specifically approved launch contracts.
@@ -55,7 +55,7 @@ Stock-display truth must be supportable at launch. Distinguish Global Trading ph
 ## 4.2 Inquiry-First V1 and Inventory in V2
 The owner confirms that no current stock system/source is available and that the inventory system belongs in V2. In V1 the visitor sends a request and staff review/respond, referring to the reference-file process. This supersedes any interpretation that V1 should show unverified live availability. Factory ability to manufacture does not mean stock exists in Global Trading's warehouse.
 
-The subsequent owner answers explicitly include formal quotation generation/PDF and email links to permitted complete platform quotation details, with guest access without login. [Extension agreement](v1-quotation-extension.md) records the scope. Retained history, quotation rules and post-view customer actions remain Q-38; account notifications are preferred but their V1 release scope remains Q-39. AED base and automatic USD conversion are confirmed; provider and policies remain Q-40. Orders/payment are not implied. No guaranteed receipt time or automatic stock promise is approved.
+The subsequent owner answers explicitly include formal quotation generation (PDF output pending agreement) and email links to permitted complete platform quotation details, with guest access without login. [Extension agreement](v1-quotation-extension.md) records the scope. Retained history, quotation rules and post-view customer actions remain Q-38; account notifications are preferred but their V1 release scope remains Q-39. AED base and automatic USD conversion are confirmed; provider and policies remain Q-40. Orders/payment are not implied. No guaranteed receipt time or automatic stock promise is approved.
 
 ## 5. Follow-Up Detail Sessions
 After the first business answers, resolve the affected details in focused groups:

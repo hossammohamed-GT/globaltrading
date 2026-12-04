@@ -7,7 +7,7 @@
 | Status | Capability extension confirmed; business/security details and complete SRS approval pending |
 
 ## 1. Confirmed Extension
-The owner explicitly selected **formal quotation generation within the platform**, not just an ordinary inquiry response or upload of an externally prepared offer. V1 therefore includes staff preparation of a line-based quotation, server-authoritative amounts under approved financial rules, fixed issued revisions, a generated quotation PDF, and a platform page presenting the permitted complete quotation details.
+The owner explicitly selected **formal quotation generation within the platform**, not just an ordinary inquiry response or upload of an externally prepared offer. V1 therefore includes staff preparation of a line-based quotation, server-authoritative amounts under approved financial rules, fixed issued revisions, a platform quotation record (PDF output pending agreement), and a platform page presenting the permitted complete quotation details.
 
 The customer receives an email containing a link to that page and can review it without registering or signing in. Guest access is restricted to the intended record/revision and permitted files. A normal clickable link is not an unauthenticated public catalog URL or permission to enumerate other customers' records. Opening a link is not quotation acceptance, order confirmation, or payment.
 

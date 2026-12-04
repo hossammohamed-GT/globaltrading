@@ -24,7 +24,7 @@ Catalog import requirements IMP-01–03 and local product requirements CAT-01–
 | V2 — inventory | Global Trading warehouse/inventory system; detailed requirements remain to be agreed | Explicit owner allocation under DEC-18; trustworthy opening/source data, permissions, and inventory acceptance rules are prerequisites |
 | OPS | Internal project workflows, procurement, production, inbound logistics, and delivery execution | Release placement remains pending separately; these capabilities are not all allocated to V2 by the inventory decision |
 
-V1 is explicitly extended to formal quotation preparation/issue/PDF, fixed revision snapshots, and email links to authorized platform quotation details without login (DEC-19). The full customer portal remains P3; optional account notifications require Q-39 scope approval. Customer acceptance/decision controls, orders, payments, invoices, and fulfillment are not included automatically. [Quotation extension agreement](../planning/v1-quotation-extension.md).
+V1 is explicitly extended to formal quotation preparation/issue (PDF output pending agreement), fixed revision snapshots, and email links to authorized platform quotation details without login (DEC-19). The full customer portal remains P3; optional account notifications require Q-39 scope approval. Customer acceptance/decision controls, orders, payments, invoices, and fulfillment are not included automatically. [Quotation extension agreement](../planning/v1-quotation-extension.md).
 
 ## 4. Explicit Exclusions
 Unless approved through change control, the scope does not include:

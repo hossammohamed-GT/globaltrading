@@ -101,7 +101,7 @@ Every applicable screen shall define loading, empty, error, partial-data, and ac
 
 
 ## V1 Quotation Extension Screens and Evidence
-- Staff quotation draft/line review, authorized commercial changes, mandatory-input validation, issue/revision history, generated PDF, and mail delivery outcomes within the approved quotation boundary.
+- Staff quotation draft/line review, authorized commercial changes, mandatory-input validation, issue/revision history, proposed PDF output, and mail delivery outcomes within the approved quotation boundary.
 - Guest platform page showing only the quotation revision and files permitted by its scoped link; no login required. Invalid, expired, or revoked links do not expose protected details. Internal notes/costs and other customers' records are excluded.
 - Issued product/amount/FX context remains fixed despite later catalog or rate changes. Quotation PDF is not a proforma/final invoice.
 - Customer registration/login, request linking and authenticated notifications are preferred but remain pending V1 allocation under Q-39. No fixed page layout or account design is approved by listing these capabilities.

@@ -283,7 +283,7 @@ The system shall enforce permissions and approval thresholds for price changes a
 ### ORD-06
 **Release:** V1 · **Source:** OWN; IMG p.8
 
-The system shall generate a quotation PDF and a platform detail page for each uniquely identifiable issued quotation revision with fixed content and validity terms.
+The system shall generate a platform detail page for each uniquely identifiable issued quotation revision with fixed content and validity terms. Downloadable PDF output and its template require Q-38 agreement.
 
 **AC-ORD-06:** Issuing revision two does not alter revision one's data or issued document; an emailed guest review link identifies the intended revision and permits only its authorized details/files without requiring a customer login. Internal costs/notes and other customer records are excluded.
 
