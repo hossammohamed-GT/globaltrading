@@ -1,24 +1,40 @@
 import { TestBed } from '@angular/core/testing';
 import { App } from './app';
 
-describe('App', () => {
+// The DOM test environment uses the no-animation fallback.
+describe('App introduction shell', () => {
   beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [App],
-    })
-      .compileComponents();
+    localStorage.clear();
+    document.documentElement.removeAttribute('data-theme');
+    await TestBed.configureTestingModule({ imports: [App] }).compileComponents();
   });
 
-  it('should create the app', () => {
-    const fixture = TestBed.createComponent(App);
-    const app = fixture.componentInstance;
-    expect(app).toBeTruthy();
-  });
-
-  it('should render title', async () => {
+  it('renders the brand destination and the replay control', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, frontend');
+    const element: HTMLElement = fixture.nativeElement;
+    expect(element.querySelector('.brand')?.getAttribute('aria-label')).toBe('Global Trading — home');
+    expect(element.querySelector('h1')?.textContent).toContain('Built on trust.');
+    expect(element.querySelector('.replay')?.textContent).toContain('Replay introduction');
+  });
+
+  it('restores the selected theme and switches without a backend', async () => {
+    localStorage.setItem('gt-theme', 'dark');
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const control: HTMLButtonElement = fixture.nativeElement.querySelector('.theme-switch');
+    expect(document.documentElement.dataset['theme']).toBe('dark');
+    expect(control.getAttribute('aria-label')).toBe('Switch to light mode');
+    control.click();
+    await fixture.whenStable();
+    expect(document.documentElement.dataset['theme']).toBe('light');
+    expect(localStorage.getItem('gt-theme')).toBe('light');
+  });
+
+  it('does not expose catalog, transaction or backend controls', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    expect(fixture.nativeElement.querySelector('form')).toBeNull();
+    expect(fixture.nativeElement.querySelector('iframe, canvas, video, audio')).toBeNull();
   });
 });

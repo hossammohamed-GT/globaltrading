@@ -1,0 +1,18 @@
+:host { position: fixed; inset: 0; z-index: 5; pointer-events: none; }
+.intro-backdrop { position: absolute; inset: 0; background: var(--bg); overflow: hidden; }
+.ambient-light { position: absolute; width: min(100vw, 960px); aspect-ratio: 1; top: 44%; left: 50%; transform: translate(-50%, -50%); background: radial-gradient(ellipse, var(--art) 0%, transparent 64%); opacity: .6; }
+.opening-coordinate { position: absolute; left: clamp(24px, 4vw, 72px); top: 39px; display: flex; align-items: center; gap: 11px; font: 10px/1.5 var(--font); letter-spacing: .16em; color: var(--muted); }
+.opening-coordinate span { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+.logo-flight { position: fixed; width: clamp(210px, 26vw, 310px); left: 50%; top: 43%; transform: translate(-50%, -50%); transform-origin: 0 0; opacity: 0; contain: layout style; }
+.logo-flight img { display: block; width: 100%; height: auto; }
+.logo-light { position: absolute; inset: 0; mask-image: url("/brand/global-trading.webp"); mask-size: 100% 100%; mask-repeat: no-repeat; pointer-events: none; }
+.light-pass { position: absolute; inset: -15%; background: linear-gradient(110deg, transparent 25%, var(--glint) 49%, transparent 70%); opacity: 0; pointer-events: none; }
+.intro-caption { position: absolute; top: calc(43% + clamp(110px, 13vw, 154px)); left: 0; right: 0; text-align: center; opacity: 0; }
+.caption-rule { display: block; height: 1px; width: 32px; margin: 0 auto 22px; background: var(--line); }
+.intro-caption p { margin: 0 0 10px; color: var(--text); font-weight: 400; font-size: 20px; letter-spacing: -.03em; }
+.caption-detail { color: var(--muted); font-size: 10px; letter-spacing: .2em; text-transform: uppercase; }
+.edition { position: absolute; left: clamp(24px, 4vw, 72px); bottom: 35px; color: var(--muted); font-size: 9px; letter-spacing: .16em; }
+.skip-intro { position: fixed; right: clamp(24px, 4vw, 72px); bottom: 22px; pointer-events: auto; display: flex; align-items: center; gap: 28px; padding: 14px 0 14px 15px; color: var(--text); background: none; border: 0; font-size: 12px; cursor: pointer; }
+.skip-intro span { color: var(--accent); font-size: 17px; }
+@media (max-width: 600px) { .opening-coordinate { top: 33px; max-width: 130px; font-size: 8px; line-height: 1.8; }.edition { max-width: 130px; font-size: 8px; }.intro-caption p { font-size: 18px; } }
+@media (prefers-reduced-motion: reduce) { :host { display: none; } }

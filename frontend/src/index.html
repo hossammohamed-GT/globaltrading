@@ -1,13 +1,27 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="utf-8">
-  <title>Frontend</title>
+  <title>Global Trading — A New Perspective</title>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#eef2f6">
+  <link rel="preload" as="image" type="image/webp" href="/brand/global-trading.webp" fetchpriority="high">
+  <script>
+    (() => {
+      let mode;
+      try { mode = localStorage.getItem('gt-theme'); } catch {}
+      if (mode !== 'light' && mode !== 'dark') {
+        mode = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.dataset.theme = mode;
+      document.documentElement.style.colorScheme = mode;
+    })();
+  </script>
 </head>
 <body>
   <app-root></app-root>
+  <noscript>Global Trading UAE. Enable JavaScript to view this interactive introduction.</noscript>
 </body>
 </html>

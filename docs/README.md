@@ -45,3 +45,5 @@ Formal specification documents and diagram annotations use English. Application 
 
 - [Homepage Frontend-First Experience Brief](planning/homepage-experience-brief.md) — requested static-data homepage stage, reference fidelity, asset needs and pending storyboard decisions.
 - [Homepage Cinematic Entry and Connected Scroll Proposal](planning/homepage-cinematic-storyboard.md) — Lando-inspired logo-entry brief, proposed homepage scenes, motion/scroll relationships and review gates.
+
+- [Opening Logo Prototype — Implementation and Verification](architecture/logo-introduction-prototype.md) — authorized first step only; static Angular build, light/dark, bounded motion and resilience tests.
