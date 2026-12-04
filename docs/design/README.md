@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Stage | Direction 08 theme-pairing study requested; complete design approval pending |
-| Revision | 1.6 |
+| Revision | 1.7 |
 | Date | 2026-12-02 |
 | Approval | Direction 07 colors only approved; typography, page design, component foundation, and implementation not approved |
 
@@ -64,3 +64,6 @@ Public inspiration does not imply permission to reuse logos, fonts, photographs,
 - [Scope and decisions](../srs/scope-decisions-and-risks.md)
 - [Decision register](../srs/open-questions.md)
 - [Quality and operational requirements](../srs/nonfunctional-and-operations.md)
+
+## Latest Illustration Selection
+Direction 08 now uses the exact original architectural drawing from direction 01 in both themes, as explicitly requested by the owner. The earlier curved illustration is superseded. Source-01 light and exact source-06 dark palettes remain unchanged; this is foreground artwork, not permission for decorative background grids. Both HTML editions and the standalone PDF are updated together.

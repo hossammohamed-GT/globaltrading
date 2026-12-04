@@ -52,3 +52,7 @@ The owner returned to design exploration and requests **01 light + 07 dark**, co
 
 ## 7. Latest Owner Correction — Direction 06 Dark, Not 07
 The owner explicitly identifies **06 Prism Glass** as the required dark source for 08 and requests an exact color match. The prior 01-light/07-dark request is superseded for the current pairing. Direction 08 now uses every source-06 dark color/material value without adjustment, plus its surface/gradient/navigation/optical-sans/corner specimen treatment; light remains source 01. Both HTML editions, current pairing guide/JSON and standalone PDF are corrected together. Original directions and historical 07 approval snapshot remain unchanged. No final production layout or application implementation approval is inferred.
+
+
+## 8. Latest Illustration Request — Direction 01
+The owner requests the same illustration as direction 01 in direction 08. Reuse the exact original architectural SVG in both modes without changing 01 light / 06 dark palette or mode specimens. This supersedes the curved illustration selection, not the background-pattern prohibition or the complete-SRS/application gate. The explorer, independent HTML and PDF must remain aligned.

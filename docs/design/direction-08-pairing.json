@@ -64,5 +64,12 @@
     "No application implementation or complete SRS approval.",
     "Existing direction-07 approval snapshot remains historical and unchanged."
   ],
-  "revision": 2
+  "revision": 3,
+  "illustration_source": {
+    "number": 1,
+    "id": "signature",
+    "name": "Global Signature",
+    "mapping": "Exact original inline SVG in both themes; current palette CSS variables preserved",
+    "authority": "Explicit owner request for the same illustration as direction 01"
+  }
 }

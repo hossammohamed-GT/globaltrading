@@ -98,3 +98,8 @@
 ### Direction 08 — Latest Dark-Source Correction / أحدث تصحيح للدارك
 - The latest owner explicitly requires **01 light + 06 Prism Glass dark**, not 07 dark, in direction 08. This supersedes the earlier 01/07 pairing above. Copy all eleven source-06 dark color/material roles without adjustment and retain its surface/gradient/navigation treatment; do not mix 07's charcoal/serif style into the corrected dark mode. Update explorer, standalone HTML, provenance and PDF together. Original seven directions, source-01 light mapping and historical 07 approval JSON remain unchanged.
 - أحدث تصحيح من صاحب المشروع: 08 لايت من 01 ودارك من **06 بالظبط، مش 07**، خصوصًا الألوان. ممنوع خلط ألوان 07 أو إبقاء معالجته في دارك 08؛ نحدّث HTML المقارنة والملف المستقل والـPDF معًا، مع استمرار منع الخلفيات الزخرفية المربعة وعدم تنفيذ التطبيق قبل اعتماد SRS.
+
+
+### Direction 08 — Current Illustration / الرسمة الحالية
+- The owner explicitly requests the **same foreground illustration as direction 01** for 08. Reuse that exact SVG in both modes, superseding the curved-artwork choice above. Retain 01 light / exact 06 dark colors/specimens. This permits the requested architectural illustration, not decorative square/tile/checker/blueprint-grid backgrounds. Keep explorer, standalone HTML and PDF aligned.
+- أحدث طلب: نفس رسمة الاتجاه 01 في التامن بالضبط، في اللايت والدارك، مع بقاء ألوان لايت 01 ودارك 06. الرسمة الأمامية المطلوبة مسموحة؛ منع المربعات والشبكات الزخرفية في الخلفيات ما زال قائمًا.
