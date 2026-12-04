@@ -8,15 +8,18 @@ This register controls unresolved business parameters and service conditions. A 
 |---|---|---|
 | Q-01 | Reference location | Reference documents are available in `DOCS/` on the repository's `main` branch. |
 | Q-02 | First-release scope | Confirmed: public visitor website, secured LUFLY integration, complete DEANTE catalog administration, and unified administration of these capabilities. Transactional quotation, payment, inventory, project operations, procurement, and delivery are not included automatically. |
-| Q-03 | Public website language | Confirmed by the owner: English-only, left-to-right. No public language switcher or translation journey is required. Missing English source content requires an approved publication disposition, not assumed automatic translation. WEB-05; NFR-LOC-01. Staff language is separate under Q-34. |
+| Q-03 | Public website language | Confirmed by the owner: English-only, left-to-right. No public language switcher or translation journey is required. Missing English source content requires an approved publication disposition, not assumed automatic translation. WEB-05; NFR-LOC-01. Staff administration is also confirmed English-only under Q-34. |
 | DEC-12 | Visual modes and expression | Confirmed by the owner: study and support light and dark modes. Glass and expressive animation are preferred with performance protected. Direction 07 light/dark colors are approved under DEC-13. Theme behavior, detailed visual rules, and technical budgets remain subject to approval. |
 | DEC-13 | Palette-only approval and visual boundaries | Owner-approved: direction 07 Atelier Signature colors in light/dark only. Typography, component form, motion implementation, and page composition are not approved. Decorative square/tiled/blueprint-grid backgrounds are prohibited. No fixed page design is approved; V1 details are the current discussion priority. |
+| Q-04 | Public commercial visibility | Owner confirms public prices and availability labels for V1. Price authority, currency/tax presentation, availability meaning/source, and missing/stale-value behavior remain pending under Q-08/13/36. No warehouse quantities or inventory module are authorized by this choice. |
+| Q-34 | Staff administration language | Confirmed by the owner: English-only and left-to-right, matching the public website language. |
+| DEC-14 | V1 inquiry journey | Owner selected inquiries with attachments, including general and product/variant-linked inquiry entry. File types, size/count limits, privacy, access, retention, and security rules require Q-29/37 resolution. This is not a cart, transactional quotation, or customer-account requirement. |
+| DEC-15 | V1 staff permissions approach | Owner selected detailed role definition. Actual role names, action permissions, publication authority, and assignments remain pending under Q-19/27; no predefined role set or single administrator assumption is approved. |
 | DEC-11 | Formal documentation language | Confirmed: English throughout the SRS, Markdown publication, HTML publication, and diagram annotations. |
 
 ## 3. Pending Decisions
 | ID | Decision required | Affected scope |
 |---|---|---|
-| Q-04 | Determine whether public or authenticated users may see prices, availability labels, or stock quantities. | V1 catalog presentation; later commercial visibility |
 | Q-05 | Allocate inventory, operational projects, production/procurement, and delivery to subsequent releases and identify prerequisites for commercial launch. | OPS roadmap; V1 boundary remains confirmed |
 | Q-06 | Approve the LUFLY API owner, availability, contract, authentication, authorized fields, publication rules, pagination, and service limits. | V1; INT-01/04 |
 | Q-07 | Approve caching permission, freshness interval, withdrawal handling, outage behavior, and historical reference retention for LUFLY. | V1; INT-02/03 |
@@ -46,13 +49,14 @@ This register controls unresolved business parameters and service conditions. A 
 | Q-31 | Determine whether maintenance or a native mobile application has any separately authorized future scope. | Excluded unless approved; no V1 dependency |
 | Q-32 | Approve current contact details, company identity and logo usage, typography, portfolio references, certificates, and publication rights. Direction 07 interface colors are resolved under DEC-13; a complete visual standard is not approved. | V1 content and design |
 | Q-33 | Define inventory aging and valuation methods and whether financial valuation reports are required. | Inventory reporting; no method inferred from references |
-| Q-34 | Confirm whether the unified staff administration is also English-only; the public website language is already resolved. | V1 administration; NFR-LOC-01 |
 | Q-35 | Approve display conventions for units, date formats, and time zones; resolve currency and commercial formatting under Q-13 where applicable. | V1 technical/public/admin displays; NFR-LOC-01 |
+| Q-36 | Define public availability labels and their authoritative source, per-brand price authority, update/freshness rules, missing/stale values, and any approved local overrides; coordinate currency/tax display with Q-13. | V1 public prices/availability; CAT-04; INT-01–04 |
+| Q-37 | Approve inquiry fields and product/variant linkage, permitted file types, per-file/total size and count limits, upload validation/scanning, private access/delivery, retention, and handling of rejected attachments. | V1 inquiries with attachments; WEB-04; Q-29/30 |
 
 ## 4. Approval Dependencies
 | Release or function | Principal decision dependencies |
 |---|---|
-| V1 website, catalogs, and unified administration | Q-04/06/07/08/09/10/11/19/25/26/27/28/29/30/32/34/35; Q-13 if prices are displayed |
+| V1 website, catalogs, and unified administration | Q-06/07/08/09/10/11/13/19/25/26/27/28/29/30/32/35/36/37 |
 | Commercial operations | Q-12/13/14/15/16/17/19/27 |
 | Inventory and fulfillment | Q-05/18/19/20/21/25/28/33 |
 | Project and technical operations | Q-12/19/22/23/24 |

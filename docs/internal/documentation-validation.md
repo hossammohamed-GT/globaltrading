@@ -51,3 +51,11 @@ The reference library records selected documentation sections, overview pages, o
 - Updated the SRS decision/approval register, quality acceptance wording, control revision, and consolidated HTML to 0.5; retained the existing requirement and test-plan counts. No full SRS approval is implied.
 - Updated the bilingual working instructions and documentation entry points; earlier HTML/PDF visual studies remain historical comparisons, not approved templates. No new fixed layout was created or application code modified.
 - Re-ran English/SRS structure and trace checks, local Markdown target/anchor checks, palette snapshot consistency, and whitespace checks. These documentation checks are not application tests or proof of visual accessibility/performance.
+
+
+## Revision 0.6 — First V1 Business Answers
+- Recorded confirmed English-only/LTR staff administration, public prices and availability labels, and general/product-linked inquiries with attachments. Detailed role definition was selected, but no actual role matrix was approved.
+- Resolved Q-04 for public visibility and Q-34 for staff language; retained price/availability authority, currency/tax, freshness, and file/handling policies as pending under Q-08/13/29/36/37. No stock module, transactional quotation, checkout, customer accounts, or assumed staff permissions were added.
+- Updated WEB-04, CAT-04, localization/acceptance wording, information/screen catalog, overview, planning answers, bilingual working instructions, SRS decision/scope/control records, and the consolidated publication to 0.6.
+- Re-ran formal-document checks: 86 functional requirements (26 V1), 23 quality requirements, 16 use cases, 24 planned integrated acceptance scenarios, 13 embedded models, and 286 unique HTML IDs. Whitespace and local Markdown target checks passed. These are documentation checks, not executed application acceptance tests.
+- Existing design studies remain historical; no page design was created, no color approval expanded, and no application/dependency/infrastructure files changed. Full SRS and implementation approval remain outstanding.

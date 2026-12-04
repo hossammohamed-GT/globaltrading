@@ -9,7 +9,7 @@
 - [Reference Register](references/README.md)
 
 ## Baseline
-SRS revision 0.5 incorporates the confirmed first-release scope: the public website, LUFLY integration, complete DEANTE catalog administration, and unified administration of these capabilities. The public website is confirmed English-only and left-to-right; both light and dark interface modes are required. Staff-interface language remains a separate decision. The complete requirements baseline remains subject to owner approval.
+SRS revision 0.6 incorporates the confirmed first-release scope: the public website, LUFLY integration, complete DEANTE catalog administration, and unified administration of these capabilities. The public website is confirmed English-only and left-to-right; both light and dark interface modes are required. Staff-interface language remains a separate decision. The complete requirements baseline remains subject to owner approval.
 
 ## Version 1 Agreement
 - [V1 Detail Agreement Worksheet](planning/v1-agreement.md) — confirmed boundary, first business decisions, and follow-up launch dependencies.

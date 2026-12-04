@@ -109,7 +109,7 @@ Each functional requirement has an acceptance criterion identified as AC followe
 | NFR-DR-01 | T-NFR-DR-01 | Criterion in NFR-DR-01; applicable service parameters require approval | Not executed |
 | NFR-UX-01 | T-NFR-UX-01 | Both visual modes, approved viewport/zoom checks, readable controls, and operable wide-table alternative; theme behavior requires design approval | Not executed |
 | NFR-UX-02 | T-NFR-UX-02 | Criterion in NFR-UX-02; applicable service parameters require approval | Not executed |
-| NFR-LOC-01 | T-NFR-LOC-01 | English/LTR public journeys without language switching; separately approved staff language and unit/date/time/currency conventions | Not executed |
+| NFR-LOC-01 | T-NFR-LOC-01 | English/LTR public and staff journeys without language switching; separately approved unit/date/time/currency conventions | Not executed |
 | NFR-SEO-01 | T-NFR-SEO-01 | Criterion in NFR-SEO-01; applicable service parameters require approval | Not executed |
 | NFR-OBS-01 | T-NFR-OBS-01 | Criterion in NFR-OBS-01; applicable service parameters require approval | Not executed |
 | NFR-MNT-01 | T-NFR-MNT-01 | Criterion in NFR-MNT-01; applicable service parameters require approval | Not executed |
@@ -152,7 +152,7 @@ Each functional requirement has an acceptance criterion identified as AC followe
 - **Unit:** monetary calculations, units and conversions, quantity invariants, state transitions, and approval conditions.
 - **MySQL integration:** relationships, transactions, concurrency, reservation, issue, migration, and partial-failure recovery.
 - **Service contracts:** LUFLY, payment, mail, and storage using approved sanitized fixtures or provider test environments.
-- **End-to-end:** public website, unified administration, subsequent customer workflows, guest access, English/LTR public journeys, both visual modes, approved staff-interface language, and devices.
+- **End-to-end:** public website, unified administration, subsequent customer workflows, guest access, English/LTR public and staff journeys, both visual modes, inquiry upload permissions/validation, public price/availability policies, and devices.
 - **Security:** record-scope isolation, private downloads, CSRF/origin controls, throttling, file and archive abuse, script injection, spreadsheet formula injection, artifact secrets, and access withdrawal.
 - **Performance:** approved representative synthetic volumes and concurrency, including slow external services and large files.
 - **Release:** installation, populated-database upgrade, compatible code rollback, and isolated restoration.

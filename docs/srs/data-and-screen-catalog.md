@@ -11,7 +11,7 @@ This catalog defines required business information and validation responsibiliti
 | Specification or dimension | Name, value, unit, applicability, evidence | Missing is distinct from zero; inheritance and conversion rules are defined |
 | Media and technical file | Type, language, owner, classification, revision, provenance | Content validation and access authorization apply independently of filename extension |
 | Customer or organization | Business identity, contact channels, addresses, delegated people | Minimum necessary personal data; organization and branch authority follow Q-12 |
-| Inquiry or requirement request | Reference, channel, contact, message, selected lines where applicable, status | Contact inquiry does not establish a confirmed commercial order |
+| Inquiry or requirement request | Reference, channel, contact, message, selected product/variant where applicable, attachment references/access classification, status | Contact inquiry does not establish a confirmed commercial order |
 | Project | Reference, name, customer, location, parties, responsibility | Private operational information is separate from approved public portfolio content |
 | Project requirement | Original description, reference code, quantity, unit, specification, file and row | Source content remains separate from the selected replacement product |
 | Match review | Candidate, classification, deviations, decision, reviewer, time | Technical equivalence requires review; illustrative percentages are not verified evidence |
@@ -42,7 +42,8 @@ Field lengths, mandatory-entry stages, retention periods, and deletion behavior 
 - Sectors and solutions with related products and inquiry context.
 - Approved public project portfolios.
 - Technical library with authorized search and retrieval.
-- Contact and inquiry submission with reference confirmation.
+- General and product/variant-linked inquiry submission with attachments under approved file/handling rules and reference confirmation.
+- Public prices and availability labels under approved source authority, currency/tax, freshness, and missing-value rules; no warehouse quantity inference.
 - Approved privacy and terms content.
 - Appropriate not-found, unavailable-service, restricted-access, and invalid-link states.
 
@@ -58,7 +59,7 @@ Comparison, saved lists, quotation-request lists, transactional customer account
 | Product quality | Missing mandatory data, change history, review and publication readiness |
 | Imports | Template access, spreadsheet and image validation, preview, confirmation, and results for locally managed data |
 | Technical library | File types, language, product associations, access classification, revisions, publication, and withdrawal |
-| Inquiries | Submitted inquiry details, ownership, status, and authorized follow-up |
+| Inquiries | Submitted inquiry details, product/variant context, authorized attachment access, ownership, status, and follow-up |
 | Staff and security | Users, roles, permissions, authorized configuration, and audit access |
 | Dashboard | Role-appropriate summary of V1 content, both catalogs, quality issues, inquiries, document tasks, and LUFLY integration state |
 

@@ -78,7 +78,11 @@ A change request shall identify its origin, rationale, affected requirements, af
 | Visual modes and expression | Light and dark modes confirmed; glass and expressive animation preferred, subject to accessibility and performance; final visual specification pending |
 | Interface color palette | Direction 07 light/dark colors only approved by the owner; no typography, component-form, or fixed page-design approval |
 | Decorative background patterns | Square/tile/checker/blueprint-grid decoration prohibited in new designs; historical examples are not approved templates |
-| Staff-interface language, display conventions, visibility rules, source-service parameters, and hosting capability | Pending |
+| Staff administration language | English-only/LTR confirmed by the owner; Q-34 resolved |
+| Public prices and availability | Display confirmed; authority, labels, currency/tax, freshness, and missing-value rules remain pending |
+| Inquiries with attachments | General and product-linked inquiry scope confirmed; upload/access/retention controls remain pending |
+| Staff role approach | Detailed role definition selected; actual permission matrix remains pending |
+| Display conventions, source-service parameters, and hosting capability | Pending |
 | Operational release allocation | Pending |
 | Financial and engineering policies for subsequent capabilities | Pending |
 | Measurable service and recovery objectives | Pending |

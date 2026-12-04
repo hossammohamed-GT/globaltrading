@@ -5,7 +5,7 @@ Each requirement has a stable identifier, release allocation, source reference, 
 
 **V1** is the confirmed first-release scope: the public website, LUFLY integration, complete DEANTE catalog administration, and unified administration of these capabilities. **P2–P5** identify subsequent roadmap stages. **OPS** identifies operational capabilities whose release allocation remains to be approved. A future capability is not included in V1 solely because it appears in this specification.
 
-The public website is English-only with left-to-right layout. Staff-interface language, mandatory field sets, source-service conditions, and other unresolved parameters are controlled by the decision register. Acceptance of an affected requirement requires approval of its applicable parameters.
+The public website is English-only with left-to-right layout. The staff administration is also English-only/LTR. Mandatory field sets, source-service conditions, and other unresolved parameters are controlled by the decision register. Acceptance of an affected requirement requires approval of its applicable parameters.
 
 
 ## Corporate Website
@@ -34,16 +34,16 @@ The system shall publish approved project portfolios with descriptions, images, 
 ### WEB-04
 **Release:** V1 · **Source:** OWN
 
-The system shall record contact inquiries and provide a submission reference.
+The system shall record general and product/variant-linked inquiries, support attachments within the approved upload policy, and provide a submission reference. This journey shall not require a customer account or create a commercial quotation or order.
 
-**AC-WEB-04:** A valid submission creates a retrievable inquiry; notification failure does not remove it; invalid submissions identify field errors.
+**AC-WEB-04:** A valid submission creates a retrievable inquiry and preserves any selected product/variant reference; notification failure does not remove it. Invalid fields and disallowed files receive explicit errors. Accepted attachments are accessible only to authorized inquiry handlers under the approved access and retention policy; rejected uploads follow the approved failure policy without silent loss. File types, size/count limits, and security/processing rules require Q-29/37 approval before implementation acceptance.
 
 ### WEB-05
 **Release:** V1 · **Source:** OWN; Q-03
 
 The public website shall provide English-only navigation, interface text, forms, and published page content using left-to-right layout.
 
-**AC-WEB-05:** Public navigation, forms, validation messages, and published page content are English and left-to-right. No public language selector or translation journey is required. Missing source content follows the approved publication policy without invented content or automatic translation. Staff-interface language is governed separately by Q-34; technical-file language remains metadata.
+**AC-WEB-05:** Public navigation, forms, validation messages, and published page content are English and left-to-right. No public language selector or translation journey is required. Missing source content follows the approved publication policy without invented content or automatic translation. Staff administration is also English-only/LTR under resolved Q-34; technical-file language remains metadata.
 
 ### WEB-06
 **Release:** V1 · **Source:** OWN; Q-26
@@ -78,9 +78,9 @@ The system shall provide complete local administration of DEANTE product definit
 ### CAT-04
 **Release:** V1 · **Source:** OWN; VIS p.2
 
-The system shall distinguish publication, lifecycle, and commercial availability statuses.
+The system shall distinguish publication, lifecycle, and commercial availability statuses and display approved prices and availability labels to public visitors under the agreed authority and formatting policies.
 
-**AC-CAT-04:** An eligible published product may be displayed as unavailable without being represented as warehouse stock; withdrawing publication removes its public listing.
+**AC-CAT-04:** An eligible published product may be displayed as unavailable without being represented as warehouse stock; withdrawing publication removes its public listing. Public prices and availability labels follow approved per-brand authority, currency/tax presentation, freshness, and missing/stale-value policies under Q-08/13/36. Neither stock quantities nor availability are inferred from publication status, and LUFLY master fields remain read-only.
 
 ### CAT-05
 **Release:** V1 · **Source:** OWN

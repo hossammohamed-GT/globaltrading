@@ -14,7 +14,7 @@
 - V1 covers the public website, authorized read-only LUFLY catalog integration, a complete local DEANTE catalog, and unified administration. Research does not expand this scope.
 - Framework constraints remain Angular, Laravel, and MySQL; production must not require a Node.js runtime.
 
-The website-language decision does not independently settle staff-interface language. That narrower administrative question remains in the SRS decision register. Research examples below assume English labels without proposing an Arabic administrative interface.
+The owner subsequently confirmed that staff administration is also English-only/LTR. Earlier research records with pending staff-language wording are historical; resolved Q-34 in the current SRS governs.
 
 ## Current Owner Decision
 **[Direction 07 colors are approved in light and dark, and only the colors](approved-colors.md).** The [structured snapshot](approved-colors.json) preserves the values. Do not use decorative square/tile/blueprint-grid backgrounds in new work or freeze the explorer into an approved page design. The current priority is [Version 1 detail agreement](../planning/v1-agreement.md), not further page-layout design. Earlier research/prototypes remain historical comparisons and do not override this decision.

@@ -5,7 +5,7 @@
 | Document | GT-PLAN-V1 |
 | Status | Existing scope confirmed; detailed agreement in progress |
 | Authority | Project owner |
-| Requirements baseline | [SRS revision 0.5](../srs/README.md), still awaiting complete owner approval |
+| Requirements baseline | [SRS revision 0.6](../srs/README.md), still awaiting complete owner approval |
 | Visual decision | [Direction 07 colors only approved](../design/approved-colors.md); no fixed page design approved |
 
 ## 1. Purpose
@@ -15,8 +15,8 @@ Agree the details needed to deliver the confirmed first release. This worksheet 
 
 | Area | Included capability | Boundary |
 |---|---|---|
-| Public website | English/LTR corporate content, sectors/solutions, LUFLY/DEANTE brand pages, approved public portfolio, technical library, and contact inquiries | Staff can administer approved public content. Portfolio publication is not internal project execution. |
-| Product discovery | Authorized public catalog, categories/families, variant/SKU detail, source-provided or locally managed specifications, media, documents, and search | Publication is not stock availability; price/availability visibility remains pending. Technical comparison and saved product lists remain P2 under CAT-08/09. |
+| Public website | English/LTR corporate content, sectors/solutions, LUFLY/DEANTE brand pages, approved public portfolio, technical library, and general/product-linked inquiries with attachments under approved handling rules | Staff can administer approved public content. Portfolio publication is not internal project execution. |
+| Product discovery | Authorized public catalog, categories/families, variant/SKU detail, source-provided or locally managed specifications, media, documents, and search | Publication is not stock availability; public prices and availability labels are confirmed, while authority, values, currency/tax, label meaning, and freshness rules remain pending. Technical comparison and saved product lists remain P2 under CAT-08/09. |
 | LUFLY integration | Secured authorized API reads; source identity/mapping, publication eligibility, oversight, and agreed outage/freshness behavior | No direct database access, import of the reference dump, or writes to LUFLY master data. Cache permission and exact behavior require a contract. |
 | Local DEANTE catalog | Complete local management of categories, families, variants/SKUs, specifications, dimensions, finishes/materials, media/documents, relationships, publication, quality/history, and validated bulk import | Required fields, duplicate/update policy, image matching, partial failure, and publication authority require detail agreement. |
 | Unified administration | Staff access, website and brand/catalog management within ownership rules, public portfolio/library, inquiries, audit history, and integration oversight | No implied commercial back office, warehouse ledger, procurement execution, or delivery management. |
@@ -35,12 +35,12 @@ An inquiry about a product, if approved, must remain distinct from these transac
 
 | Discussion ID | Question | Options for owner discussion | Existing references | Status |
 |---|---|---|---|---|
-| V1-D01 | What is the staff administration language? | English-only; English/Arabic; another explicitly defined scope. The public website is already English-only. | Q-34; NFR-LOC-01 | Pending owner answer |
-| V1-D02 | What commercial information may public visitors see? | No prices/availability; prices only; prices plus an approved availability label; another explicit policy. Warehouse quantities are not implied. | Q-04/08; Q-13 if prices are displayed | Pending owner answer |
-| V1-D03 | What inquiry journey is needed at launch? | General contact only; general contact plus a product/variant-linked inquiry; an explicitly scoped inquiry with attachments. Do not assume a cart, quote workflow, or account requirement. | WEB-04; Q-29/30; scope review if expanded | Pending owner answer |
-| V1-D04 | Who may edit and publish? | A single authorized administrator initially; administrator plus editor with separate publishing authority; a named-role matrix to define. No staff access is granted by this worksheet. | Q-19/27; ADM requirements | Pending owner answer |
+| V1-D01 | What is the staff administration language? | English-only/LTR, confirmed by the owner. | Q-34; NFR-LOC-01 | Resolved |
+| V1-D02 | What commercial information may public visitors see? | Prices and availability labels, confirmed. No warehouse quantities or inventory module implied. Authority, currency/tax and label rules remain pending. | Q-04 resolved; Q-08/13/36 pending | Visibility resolved; rules pending |
+| V1-D03 | What inquiry journey is needed at launch? | General and product/variant-linked inquiries with attachments selected. File and handling controls still require agreement. No cart, transactional quote, or account requirement implied. | DEC-14; WEB-04; Q-29/30/37 | Capability confirmed; rules pending |
+| V1-D04 | Who may edit and publish? | Owner selected detailed role definition, not a preselected role set or a single-administrator arrangement. Actual responsibilities and action permissions must be agreed. | DEC-15; Q-19/27 | Approach chosen; matrix pending |
 
-These are discussion options, not adopted defaults. Product-specific inquiry fields and attachments may require additional acceptance, security, privacy, and storage decisions before inclusion. The editor/publication question concerns V1 content governance, not later financial approval powers.
+The recorded choices authorize these V1 requirement details, not application implementation. The role question concerns V1 content/inquiry/catalog governance, not later financial approval powers.
 
 ## 5. Follow-Up Detail Sessions
 After the first business answers, resolve the affected details in focused groups:
@@ -58,7 +58,7 @@ The following summarizes the existing V1 acceptance direction, not executed test
 - An authorized editor can maintain the full approved DEANTE record and perform a validated import with attributable results; invalid operations do not silently publish or duplicate records.
 - Neither the interface nor the API can modify LUFLY-owned master data. Source withdrawal/failure follows the approved contract without invented technical values.
 - Public content remains distinct from private operational projects, and draft changes are not automatically exposed.
-- An accepted inquiry is recorded with a reference; notification failure does not remove it. Any product linkage or upload follows the specifically approved inquiry scope.
+- An accepted inquiry is recorded with a reference; notification failure does not remove it. General/product-linked inquiries and attachments are included; their exact fields, validation, access, retention, and failure behavior follow Q-29/37.
 - Staff permissions, audit records, English public journeys, both visual modes, responsive behavior, SEO, security, and operational/recovery controls have appropriate release evidence under approved conditions.
 - Upgrades preserve the production database and persistent uploads; development data or resets are not an upgrade method.
 

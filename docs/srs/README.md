@@ -5,7 +5,7 @@
 | Field | Value |
 |---|---|
 | Document identifier | GT-SRS |
-| Revision | 0.5 |
+| Revision | 0.6 |
 | Status | For owner approval |
 | Business owner | Global Trading UAE |
 | Classification | Internal |
@@ -22,7 +22,7 @@ Version 1 shall include:
 3. Complete locally managed DEANTE catalog administration, including families, variants, technical data, media, documents, relationships, publication, quality checks, and validated import.
 4. A unified administration platform for the public website, both brands within their ownership boundaries, technical documents, inquiries, staff access, audit history, and integration oversight.
 
-The public website shall be English-only and left-to-right. The interface shall support light and dark visual modes; final theme behavior and visual specification require design approval. Staff-interface language remains a separate decision.
+The public website shall be English-only and left-to-right. The interface shall support light and dark visual modes; final theme behavior and visual specification require design approval. Staff administration is also English-only/LTR. V1 includes public prices and availability labels, plus general and product-linked inquiries with attachments; their authority, formatting, upload, and handling rules remain pending. Detailed staff role definition is selected; the permission matrix is not yet approved.
 
 Administration of LUFLY shall not allow changes to LUFLY-owned master data. Commercial checkout, payment, warehouse operations, internal project execution, procurement, and delivery are outside V1 unless separately approved through scope control.
 
@@ -62,3 +62,4 @@ The owner's first-release scope, English-only public website, light/dark interfa
 | 0.3 | English-language formal specification; confirmed V1 website, LUFLY, DEANTE, and unified administration scope |
 | 0.4 | Confirmed English-only public website and light/dark modes; separated staff-language and display-convention decisions |
 | 0.5 | Approved direction 07 colors only; prohibited decorative square/grid backgrounds; retained open page design and full-baseline approval |
+| 0.6 | Confirmed English-only administration, public prices/availability, inquiries with attachments, and detailed staff-role definition approach; retained pending implementation rules |
