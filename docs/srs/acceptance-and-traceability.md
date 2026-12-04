@@ -77,10 +77,10 @@ Each functional requirement has an acceptance criterion identified as AC followe
 | FUL-08 | OWN | OPS | UC-09/10/11 | D-06/07 | AC-FUL-08 / T-FUL-08 | Not executed |
 | FUL-09 | OWN | OPS | UC-09/10/11 | D-06/07 | AC-FUL-09 / T-FUL-09 | Not executed |
 | FUL-10 | OWN; VIS pp.7–8 | OPS | UC-09/10/11 | D-06/07 | AC-FUL-10 / T-FUL-10 | Not executed |
-| CUS-01 | OWN | P3 | UC-04/13 | D-09 | AC-CUS-01 / T-CUS-01 | Not executed |
+| CUS-01 | OWN | V1 | UC-04/13 | D-09 | AC-CUS-01 / T-CUS-01 | Not executed |
 | CUS-02 | OWN | P3 | UC-04/13 | D-09 | AC-CUS-02 / T-CUS-02 | Not executed |
 | CUS-03 | OWN; Q-27 | V1 | UC-04/13 | D-09 | AC-CUS-03 / T-CUS-03 | Not executed |
-| CUS-04 | OWN; Q-21 | P3 | UC-04/13 | D-09 | AC-CUS-04 / T-CUS-04 | Not executed |
+| CUS-04 | OWN; Q-21 | V1 | UC-04/13 | D-09 | AC-CUS-04 / T-CUS-04 | Not executed |
 | ADM-01 | OWN; DEC-10 | V1 | UC-03/12/13/16 | D-09 | AC-ADM-01 / T-ADM-01 | Not executed |
 | ADM-02 | OWN; DEC-10 | V1 | UC-03/12/13/16 | D-09 | AC-ADM-02 / T-ADM-02 | Not executed |
 | ADM-03 | OWN; DEC-10 | V1 | UC-03/12/13/16 | D-09 | AC-ADM-03 / T-ADM-03 | Not executed |
@@ -171,4 +171,7 @@ Later-stage scenarios shall not be required to certify V1 solely because they ap
 Each executed test shall record release, environment, date, sanitized input, operator, steps, expected and actual result, evidence, linked defect, outcome, and reviewer. A requirement or model's existence does not constitute a passed application test.
 
 ## V1 Quotation Extension Verification
-V1 now includes ORD-03/04/05/06/10, CUS-03, and NOT-02 under DEC-19. Planned checks cover authorized draft preparation, server monetary calculations, approved price/discount restrictions, generated PDF and fixed revision, immutable FX/product/amount snapshots, email link delivery/retry, permitted guest viewing without login, denial of cross-record/draft/internal-file access, and expiry/revocation. Viewing does not accept an offer or confirm an order. No test is executed by this allocation; account notifications and binding customer decisions require explicit scope.
+V1 now includes ORD-03/04/05/06/10, CUS-03, and NOT-02 under DEC-19. Planned checks cover authorized draft preparation, server monetary calculations, approved price/discount restrictions, generated PDF and fixed revision, immutable USD/product/amount snapshots, email link delivery/retry, permitted guest viewing without login, denial of cross-record/draft/internal-file access, and expiry/revocation. Viewing does not accept an offer or confirm an order. No test is executed by this allocation; account notifications are now included under DEC-22 while binding customer decisions still require explicit scope.
+
+## V1 Account, USD and Manual Progress Verification
+DEC-21/22/23/24 supersede the earlier AED/FX and pending-account/PDF decisions. Planned verification includes USD-only display and quotation calculations, agreed handling of missing/non-USD source prices without silent conversion, generated PDF/revision consistency, registration/login and verified ownership, guest-to-account linking denial without authorization, cross-customer isolation, manual authorized stage changes and history, approved skips/partial states, private-field filtering, and email/account notifications with idempotent retry. Email opening/GET requests must not mutate state. The six-illustration proposal, stage/email details and readiness/payment boundary require Q-41/42/43 agreement; no implemented payment or inventory tests are implied. CUS-01/04 are V1 only within this minimal-account/manual-communication scope. These checks are planned, not executed.

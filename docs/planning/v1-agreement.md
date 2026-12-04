@@ -5,8 +5,11 @@
 | Document | GT-PLAN-V1 |
 | Status | Existing scope confirmed; detailed agreement in progress |
 | Authority | Project owner |
-| Requirements baseline | [SRS revision 0.9](../srs/README.md), still awaiting complete owner approval |
+| Requirements baseline | [SRS revision 0.10](../srs/README.md), still awaiting complete owner approval |
 | Visual decision | [Direction 07 colors only approved](../design/approved-colors.md); no fixed page design approved |
+
+## Current Owner Decision Precedence
+[Customer accounts, manual progress and USD-only pricing](v1-customer-progress-agreement.md) is the latest agreement: USD-only replaces AED/FX, minimal accounts/notifications and PDF are V1, and staff-maintained visual progress is included with stage/email/pre-payment details pending. Earlier answer rows remain historical where superseded.
 
 ## 1. Purpose
 Agree the details needed to deliver the confirmed first release. This worksheet does not reopen the approved boundary or silently add future commercial/operational capabilities. Proposals remain pending until the owner answers; approving colors is not approval to implement application code.

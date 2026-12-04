@@ -43,7 +43,7 @@ Field lengths, mandatory-entry stages, retention periods, and deletion behavior 
 - Approved public project portfolios.
 - Technical library with authorized search and retrieval.
 - General and product/variant-linked inquiry submission with attachments under approved file/handling rules and reference confirmation.
-- Public tax-exclusive AED/USD prices with AED base and automatic rate-service conversion; no automated in-stock assertions or warehouse quantities in V1. Availability is subject to inquiry and staff confirmation; response details remain pending.
+- Public tax-exclusive USD-only prices (prior AED/FX plan superseded); no automated in-stock assertions or warehouse quantities in V1. Availability is subject to inquiry and staff confirmation; response details remain pending.
 - Approved privacy and terms content.
 - Appropriate not-found, unavailable-service, restricted-access, and invalid-link states.
 
@@ -104,4 +104,4 @@ Every applicable screen shall define loading, empty, error, partial-data, and ac
 - Staff quotation draft/line review, authorized commercial changes, mandatory-input validation, issue/revision history, proposed PDF output, and mail delivery outcomes within the approved quotation boundary.
 - Guest platform page showing only the quotation revision and files permitted by its scoped link; no login required. Invalid, expired, or revoked links do not expose protected details. Internal notes/costs and other customers' records are excluded.
 - Issued product/amount/FX context remains fixed despite later catalog or rate changes. Quotation PDF is not a proforma/final invoice.
-- Customer registration/login, request linking and authenticated notifications are preferred but remain pending V1 allocation under Q-39. No fixed page layout or account design is approved by listing these capabilities.
+- Customer registration/login and authenticated notifications are V1; secure request linking/verification and visibility details remain Q-39. Manual customer progress needs staff stage/history controls and a permitted customer view under Q-41/42/43. USD is the only current monetary currency. No fixed page layout or account design is approved by listing these capabilities.

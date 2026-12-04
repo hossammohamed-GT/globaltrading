@@ -5,7 +5,7 @@
 | Field | Value |
 |---|---|
 | Document identifier | GT-SRS |
-| Revision | 0.9 |
+| Revision | 0.10 |
 | Status | For owner approval |
 | Business owner | Global Trading UAE |
 | Classification | Internal |
@@ -22,9 +22,11 @@ Version 1 shall include:
 3. Complete locally managed DEANTE catalog administration, including families, variants, technical data, media, documents, relationships, publication, quality checks, and validated import.
 4. A unified administration platform for the public website, both brands within their ownership boundaries, technical documents, inquiries, staff access, audit history, and integration oversight.
 
-The public website shall be English-only and left-to-right. The interface shall support light and dark visual modes; final theme behavior and visual specification require design approval. Staff administration is also English-only/LTR. V1 includes tax-exclusive AED/USD public prices using base-price conversion, plus general and product-linked inquiries with attachments and staff review/response. Base currency, rate/formatting, upload, and response rules remain pending. Without a reliable Global stock source, V1 does not assert live/confirmed in-stock status; visitors request staff confirmation. Inventory is allocated to V2, without automatically moving other operational capabilities into V2. V1 now also includes formal quotation generation (PDF output pending agreement), fixed issued revisions and emailed guest access to permitted platform details. AED is the base and USD uses an automatic FX service; provider and policies remain pending. Customer account notifications are preferred but not yet allocated; order/payment/decision workflows are not implied. Detailed staff role definition is selected; the permission matrix is not yet approved.
+The public website and staff administration shall be English-only/LTR. Both light and dark visual modes are required; final visual specification remains pending. V1 uses **USD only** for prices and monetary amounts; this supersedes the previous AED-base/multi-currency/automatic-FX plan. Public prices remain tax-exclusive; brand price authority and quotation financial rules require agreement.
 
-Administration of LUFLY shall not allow changes to LUFLY-owned master data. Commercial checkout, payment, warehouse operations, internal project execution, procurement, and delivery are outside V1 unless separately approved through scope control.
+V1 includes general/product-linked requests with attachments, formal quotation preparation/issue and downloadable PDF, fixed issued revisions, scoped emailed guest review links, minimal customer registration/login, authorized request/quotation access and in-platform notifications. Authorized staff manually maintain permitted customer-visible progress and notify customers. Manufacturing/transport stages may apply; the proposed six illustrations, exact stages/granularity and staff email-update interaction are not yet approved.
+
+No reliable Global stock feed exists. Catalog publication or factory production ability is not warehouse availability. Staff verify requested items' warehouse/sourcing situation before asking for payment, without live-stock claims or guaranteed dates. Inventory remains V2. The exact readiness checkpoint, partial-item handling and whether any payment collection is requested for V1 remain Q-43; cart, order confirmation, payment, procurement, warehouse execution and fulfillment implementation are not included automatically. Stage tracking is manual communication, not execution. Staff permission matrix, complete SRS approval and application implementation authorization remain pending.
 
 ## 3. Specification Structure
 | Section | Controlled document |
@@ -66,3 +68,4 @@ The owner's first-release scope, English-only public website, light/dark interfa
 | 0.7 | Confirmed multiple currencies, tax-exclusive prices, and physical-stock meaning of availability; retained stock authority/delivery/pricing rules and role proposal as pending |
 | 0.8 | Confirmed AED/USD conversion, Global warehouse meaning of stock, V1 inquiry/staff confirmation without live stock claims, and V2 inventory allocation; response workflow detail pending |
 | 0.9 | Explicit V1 formal quotation/PDF and email guest-review extension; AED base and automatic USD rates; account-notification scope pending |
+| 0.10 | USD-only supersedes FX plan; minimal customer accounts/notifications and quotation PDF confirmed; manual visual progress/readiness recorded, stage/email/payment details pending |

@@ -1,7 +1,7 @@
 # Workflows and Use Cases
 
 ## Current V1 Quotation Boundary
-The owner explicitly includes formal quotation preparation, server calculation, approved commercial editing permissions, fixed issued revision (PDF output pending agreement), historical product/FX/amount snapshots, and emailed restricted platform review links usable without login. Existing state models and UC-04 describe broader platform behavior: V1 covers preparation, issue and permitted viewing only until customer decision scope is approved. Opening does not accept an offer. Binding accept/reject/change controls, order confirmation, payment, and fulfillment remain outside this extension. Account registration/notifications are a preferred addition with allocation pending.
+The owner explicitly includes formal quotation preparation, server calculation, approved commercial editing permissions, fixed issued revision and PDF, historical product/USD-amount snapshots, and emailed restricted platform review links usable without login. Existing state models and UC-04 describe broader platform behavior: V1 covers preparation, issue and permitted viewing only until customer decision scope is approved. Opening does not accept an offer. Binding accept/reject/change controls, order confirmation, payment, and fulfillment remain outside this extension. Minimal account registration/login/notifications and quotation PDF are now V1 under DEC-22/23. Staff-maintained customer progress is V1 communication under DEC-24; broader execution remains later. USD-only supersedes the AED/FX plan. Stages/granularity, email update interaction, readiness checkpoint and payment release scope remain Q-41/42/43.
 
 ## 1. State Models
 States represent distinct business conditions. A state in one domain shall not implicitly satisfy a condition in another domain. Project activities may be optional, iterative, or parallel according to the approved process.
@@ -223,3 +223,7 @@ Project-level completion depends on its applicable requirements and obligations,
 **Exceptions:** Missing mandatory DEANTE data prevents publication; insufficient permission prevents direct and interface operations; source failure follows the approved LUFLY policy; a file replacement retains its preceding document revision; unauthorized LUFLY master-data editing is rejected.
 
 **Traceability:** WEB-01–06; CAT-01–07; IMP-01–03; INT-01–04; DOC-01/02; ADM-01–03; NOT-01.
+
+
+## Current V1 Account and Manual Progress Journey
+A customer may register/sign in and access verified authorized requests/quotations, PDFs, permitted manually recorded progress and notifications; guest quotation viewing remains independent of registration. Staff review requested items' warehouse/sourcing situation before requesting payment. Authorized staff save a manual progress change with history, then customer email/account notifications are delivered/retried without repeating the change. The exact stages, item/quantity granularity, partial readiness, customer decisions and payment release boundary require Q-38/41/43; the staff email-update interaction requires Q-42. Opening an email/GET link never performs a change. This is not the later automated execution/warehouse/shipment journey illustrated elsewhere in the platform models.

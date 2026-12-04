@@ -24,7 +24,7 @@ Catalog import requirements IMP-01–03 and local product requirements CAT-01–
 | V2 — inventory | Global Trading warehouse/inventory system; detailed requirements remain to be agreed | Explicit owner allocation under DEC-18; trustworthy opening/source data, permissions, and inventory acceptance rules are prerequisites |
 | OPS | Internal project workflows, procurement, production, inbound logistics, and delivery execution | Release placement remains pending separately; these capabilities are not all allocated to V2 by the inventory decision |
 
-V1 is explicitly extended to formal quotation preparation/issue (PDF output pending agreement), fixed revision snapshots, and email links to authorized platform quotation details without login (DEC-19). The full customer portal remains P3; optional account notifications require Q-39 scope approval. Customer acceptance/decision controls, orders, payments, invoices, and fulfillment are not included automatically. [Quotation extension agreement](../planning/v1-quotation-extension.md).
+V1 includes formal quotation preparation/issue/PDF, fixed revisions and scoped guest review links; minimal customer accounts/notifications; and staff-maintained customer-visible progress. USD-only supersedes AED-base/FX. The full organization/order/payment/project portal remains later. Manual manufacturing/transport progress is communication, not inventory/procurement/dispatch execution. Staff review readiness before requesting payment; the checkpoint, exact stages, email-update interaction and payment release scope remain pending. [Latest agreement](../planning/v1-customer-progress-agreement.md).
 
 ## 4. Explicit Exclusions
 Unless approved through change control, the scope does not include:
@@ -80,7 +80,7 @@ A change request shall identify its origin, rationale, affected requirements, af
 | Interface color palette | Direction 07 light/dark colors only approved by the owner; no typography, component-form, or fixed page-design approval |
 | Decorative background patterns | Square/tile/checker/blueprint-grid decoration prohibited in new designs; historical examples are not approved templates |
 | Staff administration language | English-only/LTR confirmed by the owner; Q-34 resolved |
-| Public prices and availability | AED/USD via base-price conversion and tax-exclusive display confirmed. No reliable Global stock source exists: V1 uses inquiry/staff confirmation; inventory is V2. Base currency/rates and response details remain pending |
+| Public prices and availability | USD-only and tax-exclusive public display confirmed; prior AED/FX plan superseded. No reliable Global stock source exists: V1 uses inquiry/staff confirmation; inventory is V2. USD brand pricing/financial rules and readiness/progress details remain pending |
 | Inquiries with attachments | General and product-linked inquiry scope confirmed; upload/access/retention controls remain pending |
 | Staff role approach | Detailed role definition selected; actual permission matrix remains pending |
 | Display conventions, source-service parameters, and hosting capability | Pending |

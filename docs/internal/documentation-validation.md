@@ -80,3 +80,12 @@ The reference library records selected documentation sections, overview pages, o
 - Moved existing ORD-03/04/05/06/10, CUS-03 and NOT-02 to V1 within the quotation/guest/mail boundary and updated trace rows. Total FRs remain 86; current source allocations now count 33 V1 FRs. Added verification planning for quote snapshots/PDF, scoped viewing, mail retry, and unauthorized access denial; no tests were executed.
 - Validator now counts V1 allocations from current Markdown rather than the older temporary source cache. SRS checks report 23 quality requirements, 16 use cases, 24 planned scenarios, 13 SVGs, and 289 unique HTML IDs.
 - Updated phase interpretation for broad workflow diagrams/use cases, scope/overview/screen catalogs, planning extension, role proposal, bilingual instructions, and consolidated HTML revision 0.9. Link/English/trace and whitespace checks passed; no application/dependency changes or page design introduced.
+
+
+## Revision 0.10 — USD, Accounts, PDF and Manual Customer Progress
+- Recorded USD-only supersession of AED-base/display conversion and automatic FX service. No provider/fallback decision is required for current V1; price authority, non-USD source data and financial calculation rules remain open.
+- Confirmed minimal customer accounts/login/authorized request and quotation access/in-platform notifications, quotation PDF, and staff-maintained customer progress with notifications. Preserved guest quotation review and isolation/security boundaries.
+- Allocated CUS-01 and CUS-04 to V1 only within minimal-account/manual-communication scope; broader portal, inventory and fulfillment execution remain later. Staff readiness review before requesting payment does not implicitly authorize payment implementation.
+- Added Q-41/42/43 for stages/granularity/illustrations, staff email interaction and readiness/payment boundary. Six reusable illustrations are proposed, not approved or generated. Email open/GET never changes state.
+- Updated current English requirements, traceability, workflow boundary/journey, scope, overview, screen catalog, planning and bilingual instructions; marked earlier currency/account/PDF records superseded. No application, dependency or design-asset changes.
+- Consolidated publication revision 0.10 and documentation checks pass: 86 FRs, 35 V1 allocations, 23 quality requirements, 16 use cases, 24 planned UAT scenarios, 13 embedded models and 291 unique HTML IDs; zero external rendering dependencies. Application tests remain not executed. Whitespace/diff checks pass.

@@ -6,6 +6,9 @@
 | Authority | Project owner |
 | Status | Capability extension confirmed; business/security details and complete SRS approval pending |
 
+## Subsequent Owner Decisions
+The [current customer/progress agreement](v1-customer-progress-agreement.md) supersedes the earlier currency/account/PDF allocation below: V1 is USD-only without an FX service; minimal customer accounts/notifications and quotation PDF are included. Manual customer-visible progress is added with stage/email/readiness details pending. The historical boundary below does not override those later decisions.
+
 ## 1. Confirmed Extension
 The owner explicitly selected **formal quotation generation within the platform**, not just an ordinary inquiry response or upload of an externally prepared offer. V1 therefore includes staff preparation of a line-based quotation, server-authoritative amounts under approved financial rules, fixed issued revisions, a platform quotation record (PDF output pending agreement), and a platform page presenting the permitted complete quotation details.
 

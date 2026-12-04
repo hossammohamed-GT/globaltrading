@@ -3,7 +3,7 @@
 ## Requirement Classification
 Each requirement has a stable identifier, release allocation, source reference, and acceptance criterion. Requirements use “shall” to define the expected system behavior within their allocated scope. Source abbreviations are defined in the reference register.
 
-**V1** is the confirmed first-release scope: the public website, LUFLY integration, complete DEANTE catalog administration, and unified administration of these capabilities. **P2–P5** identify subsequent roadmap stages. **OPS** identifies operational capabilities whose release allocation remains to be approved. A future capability is not included in V1 solely because it appears in this specification.
+**V1** is the confirmed first-release scope: the public website, LUFLY integration, complete DEANTE catalog administration, unified administration, formal quotations/PDF and guest review, minimal customer accounts/notifications, and manually maintained customer progress. USD is the sole current monetary currency. Broader order/payment/warehouse execution is not implied. **P2–P5** identify subsequent roadmap stages. **OPS** identifies operational capabilities whose release allocation remains to be approved. A future capability is not included in V1 solely because it appears in this specification.
 
 The public website is English-only with left-to-right layout. The staff administration is also English-only/LTR. Mandatory field sets, source-service conditions, and other unresolved parameters are controlled by the decision register. Acceptance of an affected requirement requires approval of its applicable parameters.
 
@@ -78,9 +78,9 @@ The system shall provide complete local administration of DEANTE product definit
 ### CAT-04
 **Release:** V1 · **Source:** OWN; VIS p.2
 
-The system shall distinguish publication, lifecycle, and commercial availability statuses and display approved tax-exclusive prices in AED and USD through base-price conversion. In V1, stock availability shall be handled through inquiry and staff confirmation rather than an automated in-stock assertion.
+The system shall distinguish publication, lifecycle, and commercial availability statuses and display approved tax-exclusive prices in USD only. In V1, stock availability shall be handled through inquiry and staff confirmation rather than an automated in-stock assertion.
 
-**AC-CAT-04:** An eligible published product may be displayed as unavailable without being represented as warehouse stock; withdrawing publication removes its public listing. Public AED/USD prices use the approved per-brand/base-price authority, conversion rates, rounding, tax disclosures, and missing/stale-rate rules under Q-08/13. Since no reliable Global stock source exists, V1 does not display confirmed/live in-stock assertions or warehouse quantities. Availability is subject to staff review; no fixed delivery deadline is implied. V2 inventory allocation does not authorize V1 warehouse ledgers or adjustment workflows. LUFLY master fields remain read-only.
+**AC-CAT-04:** An eligible published product may be displayed as unavailable without being represented as warehouse stock; withdrawing publication removes its public listing. Public USD prices use the approved per-brand price authority, precision/rounding, tax disclosures, and missing/non-USD source-price policy under Q-08/13. V1 requires no AED display or automatic FX service. Source catalog data is not silently relabeled or converted. Since no reliable Global stock source exists, V1 does not display confirmed/live in-stock assertions or warehouse quantities. Availability is subject to staff review; no fixed delivery deadline is implied. V2 inventory allocation does not authorize V1 warehouse ledgers or adjustment workflows. LUFLY master fields remain read-only.
 
 ### CAT-05
 **Release:** V1 · **Source:** OWN
@@ -283,7 +283,7 @@ The system shall enforce permissions and approval thresholds for price changes a
 ### ORD-06
 **Release:** V1 · **Source:** OWN; IMG p.8
 
-The system shall generate a platform detail page for each uniquely identifiable issued quotation revision with fixed content and validity terms. Downloadable PDF output and its template require Q-38 agreement.
+The system shall generate a platform detail page for each uniquely identifiable issued quotation revision with fixed content and validity terms. Downloadable PDF output is included; its template and mandatory fields require Q-38 agreement.
 
 **AC-ORD-06:** Issuing revision two does not alter revision one's data or issued document; an emailed guest review link identifies the intended revision and permits only its authorized details/files without requiring a customer login. Internal costs/notes and other customer records are excluded.
 
@@ -529,11 +529,11 @@ The system shall record delivery confirmation with recipient, date, quantities, 
 ## Customer Portal
 
 ### CUS-01
-**Release:** P3 · **Source:** OWN
+**Release:** V1 · **Source:** OWN
 
-The system shall provide customers access to their authorized orders, projects, payments, and documents.
+The system shall provide V1 customer registration/login and authorized access to their requests, issued quotations/PDFs, permitted progress and in-platform notifications. Guest quotation review remains available without registration. Organization workspaces and broader order/project/payment access retain their later P3 scope.
 
-**AC-CUS-01:** Customer A cannot read, export, or approve Customer B's records through either the interface or direct API requests.
+**AC-CUS-01:** Customer A cannot read, export, or act on Customer B's records through either the interface or direct API requests. Verification/recovery and explicit guest-record linking follow Q-39; matching an email alone does not silently authorize historical private records. A guest review link grants no staff or binding customer-decision authority.
 
 ### CUS-02
 **Release:** P3 · **Source:** OWN
@@ -550,11 +550,11 @@ The system shall provide revocable, time-limited, scope-restricted V1 quotation 
 **AC-CUS-03:** Expired or revoked links fail; identifier substitution does not expand access; sensitive changes require the approved verification and are not triggered by GET.
 
 ### CUS-04
-**Release:** P3 · **Source:** OWN; Q-21
+**Release:** V1 · **Source:** OWN; Q-21
 
-The system shall present permitted item progress, estimated dates, shipments, and documents.
+The system shall allow authorized staff to maintain and present permitted customer-visible request/item progress manually, with relevant email and account notifications. Manufacture and transport stages apply only where recorded and appropriate; precise stages/granularity and the proposed illustration set require Q-41 approval. Staff verify warehouse/sourcing readiness before asking the customer to pay under Q-43. Later shipment execution, live inventory, binding order/payment actions, and delivery-evidence workflows are not included by this communication requirement.
 
-**AC-CUS-04:** Partial progress is distinguished from completion; internal source and pricing information is displayed only if permitted by the customer-visibility policy.
+**AC-CUS-04:** Each authorized change retains actor/time and previous/new stage; customer visibility is restricted to permitted records/fields. Stage skips/corrections and partial progress follow Q-41 without inventing stock balances, guaranteed dates, or delivery proof. Notification failures preserve the saved stage and retries do not repeat transitions. No email open or GET link changes state; staff email interaction requires Q-42 agreement. Internal costs/notes and another customer's records remain private.
 
 ## Administration
 
@@ -593,7 +593,7 @@ The system shall enforce authorization thresholds and approval separation for se
 
 The system shall notify authorized recipients of relevant events within the enabled release scope.
 
-**AC-NOT-01:** A new inquiry reaches the assigned operational recipient and an issued quotation triggers customer email with the restricted platform review link; notification content does not reveal unauthorized prices, personal records, or document access.
+**AC-NOT-01:** A new inquiry reaches the assigned operational recipient and an issued quotation triggers customer email with the restricted platform review link. Relevant authorized progress changes trigger email and in-platform notifications under the approved visibility/event policy; notification content does not reveal unauthorized prices, personal records, or document access.
 
 ### NOT-02
 **Release:** V1 · **Source:** OWN; reliability control
