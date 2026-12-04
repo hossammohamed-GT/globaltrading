@@ -42,3 +42,5 @@ Formal specification documents and diagram annotations use English. Application 
 - [Direction 08 Pairing Guide](design/direction-08-signature-balance.md)
 
 - [Direction 08 — Standalone PDF Review](design/Global-Trading-Direction-08-Signature-Balance.pdf)
+
+- [Homepage Frontend-First Experience Brief](planning/homepage-experience-brief.md) — requested static-data homepage stage, reference fidelity, asset needs and pending storyboard decisions.
