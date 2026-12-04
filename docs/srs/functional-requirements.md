@@ -78,9 +78,9 @@ The system shall provide complete local administration of DEANTE product definit
 ### CAT-04
 **Release:** V1 · **Source:** OWN; VIS p.2
 
-The system shall distinguish publication, lifecycle, and commercial availability statuses and display approved prices and availability labels to public visitors under the agreed authority and formatting policies.
+The system shall distinguish publication, lifecycle, and commercial availability statuses and display approved tax-exclusive prices in multiple supported currencies and stock-availability labels to public visitors under the agreed authority and formatting policies.
 
-**AC-CAT-04:** An eligible published product may be displayed as unavailable without being represented as warehouse stock; withdrawing publication removes its public listing. Public prices and availability labels follow approved per-brand authority, currency/tax presentation, freshness, and missing/stale-value policies under Q-08/13/36. Neither stock quantities nor availability are inferred from publication status, and LUFLY master fields remain read-only.
+**AC-CAT-04:** An eligible published product may be displayed as unavailable without being represented as warehouse stock; withdrawing publication removes its public listing. Public prices and availability labels follow approved per-brand authority, currency/tax presentation, freshness, and missing/stale-value policies under Q-08/13/36. Supported currencies, entered-versus-converted pricing, rates, rounding, and tax disclosures require Q-13 approval. An in-stock label refers to verified physical stock under Q-36, not factory sourcing or publication status; it must not imply an unapproved delivery deadline. Displayed stock availability does not authorize a warehouse ledger or adjustment workflow. LUFLY master fields remain read-only.
 
 ### CAT-05
 **Release:** V1 · **Source:** OWN

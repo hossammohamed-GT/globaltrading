@@ -5,7 +5,7 @@
 | Document | GT-PLAN-V1 |
 | Status | Existing scope confirmed; detailed agreement in progress |
 | Authority | Project owner |
-| Requirements baseline | [SRS revision 0.6](../srs/README.md), still awaiting complete owner approval |
+| Requirements baseline | [SRS revision 0.7](../srs/README.md), still awaiting complete owner approval |
 | Visual decision | [Direction 07 colors only approved](../design/approved-colors.md); no fixed page design approved |
 
 ## 1. Purpose
@@ -41,6 +41,16 @@ An inquiry about a product, if approved, must remain distinct from these transac
 | V1-D04 | Who may edit and publish? | Owner selected detailed role definition, not a preselected role set or a single-administrator arrangement. Actual responsibilities and action permissions must be agreed. | DEC-15; Q-19/27 | Approach chosen; matrix pending |
 
 The recorded choices authorize these V1 requirement details, not application implementation. The role question concerns V1 content/inquiry/catalog governance, not later financial approval powers.
+
+## 4.1 Subsequent Commercial Answers
+| Discussion ID | Owner answer | Remaining detail |
+|---|---|---|
+| V1-D05 | Multiple currencies | Exact currencies, primary currency, per-currency prices versus conversion, rate source/freshness, rounding, and missing-value rules: Q-13. |
+| V1-D06 | Public prices exclude tax | Applicable tax disclosures/handling still require approval; no tax rate inferred: Q-13. |
+| V1-D07 | Availability means physically in stock, implying near-term receipt | Whose stock, location, authoritative updates, eligibility/reservations, stale/zero behavior, and any actual dispatch/delivery promise are unresolved: Q-36. |
+| V1-D08 | Owner requested a permission-matrix proposal | [Proposed responsibility bundles](v1-role-matrix-proposal.md) are for review only; no role/permission set is approved: Q-19/27. |
+
+Stock-display truth must be supportable at launch. Distinguish Global Trading physical stock from supplier/factory stock and distinguish dispatch readiness from delivery time. A separately maintained stock feed or authorized local status may be discussed without implicitly adding a full inventory module. Do not claim immediate/guaranteed delivery or mark data as in stock when its authority/freshness is unknown.
 
 ## 5. Follow-Up Detail Sessions
 After the first business answers, resolve the affected details in focused groups:

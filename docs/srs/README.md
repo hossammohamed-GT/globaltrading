@@ -5,7 +5,7 @@
 | Field | Value |
 |---|---|
 | Document identifier | GT-SRS |
-| Revision | 0.6 |
+| Revision | 0.7 |
 | Status | For owner approval |
 | Business owner | Global Trading UAE |
 | Classification | Internal |
@@ -63,3 +63,4 @@ The owner's first-release scope, English-only public website, light/dark interfa
 | 0.4 | Confirmed English-only public website and light/dark modes; separated staff-language and display-convention decisions |
 | 0.5 | Approved direction 07 colors only; prohibited decorative square/grid backgrounds; retained open page design and full-baseline approval |
 | 0.6 | Confirmed English-only administration, public prices/availability, inquiries with attachments, and detailed staff-role definition approach; retained pending implementation rules |
+| 0.7 | Confirmed multiple currencies, tax-exclusive prices, and physical-stock meaning of availability; retained stock authority/delivery/pricing rules and role proposal as pending |

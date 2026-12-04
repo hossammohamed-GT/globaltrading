@@ -79,7 +79,7 @@ A change request shall identify its origin, rationale, affected requirements, af
 | Interface color palette | Direction 07 light/dark colors only approved by the owner; no typography, component-form, or fixed page-design approval |
 | Decorative background patterns | Square/tile/checker/blueprint-grid decoration prohibited in new designs; historical examples are not approved templates |
 | Staff administration language | English-only/LTR confirmed by the owner; Q-34 resolved |
-| Public prices and availability | Display confirmed; authority, labels, currency/tax, freshness, and missing-value rules remain pending |
+| Public prices and availability | Display confirmed: multiple currencies, tax-exclusive prices, and availability meaning physical stock. Exact currencies/pricing method, stock authority, delivery wording, freshness, and missing-value rules remain pending |
 | Inquiries with attachments | General and product-linked inquiry scope confirmed; upload/access/retention controls remain pending |
 | Staff role approach | Detailed role definition selected; actual permission matrix remains pending |
 | Display conventions, source-service parameters, and hosting capability | Pending |

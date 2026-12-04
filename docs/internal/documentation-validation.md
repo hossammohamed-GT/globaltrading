@@ -59,3 +59,9 @@ The reference library records selected documentation sections, overview pages, o
 - Updated WEB-04, CAT-04, localization/acceptance wording, information/screen catalog, overview, planning answers, bilingual working instructions, SRS decision/scope/control records, and the consolidated publication to 0.6.
 - Re-ran formal-document checks: 86 functional requirements (26 V1), 23 quality requirements, 16 use cases, 24 planned integrated acceptance scenarios, 13 embedded models, and 286 unique HTML IDs. Whitespace and local Markdown target checks passed. These are documentation checks, not executed application acceptance tests.
 - Existing design studies remain historical; no page design was created, no color approval expanded, and no application/dependency/infrastructure files changed. Full SRS and implementation approval remain outstanding.
+
+## Revision 0.7 — Currency, Tax, Stock Meaning, and Role Proposal
+- Recorded multiple currencies and tax-exclusive public prices as confirmed, with exact currencies, pricing/conversion method, rate/rounding/tax-disclosure policies still pending.
+- Recorded the owner's meaning of availability as physical stock supporting near-term receipt. Stock ownership/source/freshness/eligibility and any actual delivery commitment remain unresolved; no warehouse-execution module was inferred.
+- Added a requested, explicitly unapproved staff-permission proposal covering five responsibility bundles, source ownership, private inquiry access, publication/import boundaries, and unresolved separation of duties. The proposal creates no accounts or permissions.
+- Updated SRS control/decision/functional/scope records and consolidated HTML to 0.7, V1 planning answers, bilingual instructions, and documentation links. English/SRS trace/count/local-target checks and whitespace checks passed; no application files changed.
