@@ -1,0 +1,16 @@
+flowchart TD
+  A["Pending admin review"]
+  B["Prepare and issue offer"]
+  C["Customer reviews version"]
+  D["Accept valid offer"]
+  E["Check payment / credit terms"]
+  F["Confirm once"]
+  G["Execution plan"]
+  H["Amend / reject / expire"]
+  A --> B
+  B --> C
+  C -->|"accept"| D
+  D --> E
+  E -->|"conditions met"| F
+  F -->|"one handover"| G
+  C -->|"other decision"| H

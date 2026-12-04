@@ -1,0 +1,12 @@
+flowchart TD
+  A["LUFLY published API data"]
+  B["Unified catalog references"]
+  C["Local DEANTE product data"]
+  D["Family: browsing group"]
+  E["Variant: exact SKU"]
+  F["Global prices and stock"]
+  A -->|"read only"| B
+  C -->|"managed locally"| B
+  B --> D
+  D -->|"select finish"| E
+  E -->|"separate domains"| F

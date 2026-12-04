@@ -1,0 +1,75 @@
+{
+  "document": "GT-DES-PAIR-08",
+  "status": "Owner-corrected pairing: exact 01 light / 06 dark; previous 07-dark pairing superseded",
+  "light_source": {
+    "number": 1,
+    "id": "signature",
+    "name": "Global Signature"
+  },
+  "dark_source": {
+    "number": 6,
+    "id": "prism",
+    "name": "Prism Glass"
+  },
+  "light": {
+    "bg": "#eef2f6",
+    "surface": "#ffffff",
+    "soft": "#e3eaf2",
+    "text": "#15283f",
+    "muted": "#526176",
+    "line": "#c5d0de",
+    "accent": "#064b98",
+    "on": "#ffffff",
+    "secondary": "#2b6982",
+    "glass": "rgba(255,255,255,.86)",
+    "art": "#cfdeed"
+  },
+  "dark": {
+    "bg": "#081b27",
+    "surface": "#102d3d",
+    "soft": "#1c4256",
+    "text": "#eaf8ff",
+    "muted": "#aacbdc",
+    "line": "#426d83",
+    "accent": "#92d5ff",
+    "on": "#0f3044",
+    "secondary": "#9ae3dd",
+    "glass": "rgba(16,45,61,.84)",
+    "art": "#20536b"
+  },
+  "mode_specimens": {
+    "light": {
+      "type": "System Grotesk",
+      "typeNote": "Clean system sans \u00b7 strong hierarchy \u00b7 direct language",
+      "display": "Arial, Helvetica, sans-serif",
+      "radius": "12px",
+      "density": "Balanced",
+      "material": "Silver glass / clean solid surfaces",
+      "motion": "Precise rise + short crossfades",
+      "timing": "180 ms feedback / 500 ms introduction"
+    },
+    "dark": {
+      "type": "Optical Sans",
+      "typeNote": "System sans \u00b7 light display weight \u00b7 open spacing",
+      "display": "Arial, Helvetica, sans-serif",
+      "radius": "28px",
+      "density": "Airy",
+      "material": "Optical glass / silver / cool blue",
+      "motion": "Light sweep + shallow plane transitions",
+      "timing": "180 ms feedback / 600 ms introduction"
+    }
+  },
+  "constraints": [
+    "No decorative square/tile/checker/blueprint-grid backgrounds.",
+    "No application implementation or complete SRS approval.",
+    "Existing direction-07 approval snapshot remains historical and unchanged."
+  ],
+  "revision": 3,
+  "illustration_source": {
+    "number": 1,
+    "id": "signature",
+    "name": "Global Signature",
+    "mapping": "Exact original inline SVG in both themes; current palette CSS variables preserved",
+    "authority": "Explicit owner request for the same illustration as direction 01"
+  }
+}

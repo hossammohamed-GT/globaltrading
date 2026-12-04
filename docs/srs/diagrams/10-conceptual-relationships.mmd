@@ -1,0 +1,24 @@
+%% DEC-25: V1 excludes inventory; existing available warehouse stock assumed zero.
+erDiagram
+  BRAND ||--o{ FAMILY : groups
+  FAMILY ||--o{ VARIANT : contains
+  CUSTOMER ||--o{ PROJECT : requests
+  PROJECT ||--o{ REQUIREMENT : includes
+  REQUIREMENT ||--o{ MATCH_REVIEW : reviewed_by
+  VARIANT ||--o{ MATCH_REVIEW : candidate
+  PROJECT o|--o{ QUOTE : may_have
+  QUOTE ||--|{ QUOTE_REVISION : versions
+  QUOTE_REVISION ||--|{ QUOTE_LINE : includes
+  CUSTOMER ||--o{ COMMERCIAL_ORDER : places
+  QUOTE_REVISION ||--o{ COMMERCIAL_ORDER : basis_if_accepted
+  COMMERCIAL_ORDER ||--|{ ORDER_LINE : includes
+  VARIANT ||--o{ ORDER_LINE : historical_reference
+  ORDER_LINE ||--o{ ALLOCATION : splits
+  SUPPLY_LINE o|--o{ ALLOCATION : supplies
+  SUPPLY_LINE ||--o{ RECEIPT_LINE : received_as
+  LOCATION ||--o{ MOVEMENT : records
+  VARIANT ||--o{ MOVEMENT : identifies
+  ORDER_LINE ||--o{ DELIVERY_LINE : fulfilled_as
+  SHIPMENT ||--|{ DELIVERY_LINE : carries
+  DOCUMENT ||--|{ DOCUMENT_VERSION : versions
+  DOCUMENT_VERSION ||--o{ APPROVAL : receives

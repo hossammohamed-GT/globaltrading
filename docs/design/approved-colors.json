@@ -1,0 +1,47 @@
+{
+  "document": "GT-DES-COLOR-01",
+  "status": "Owner-approved interface colors only",
+  "source_direction": {
+    "number": 7,
+    "id": "refined",
+    "name": "Atelier Signature"
+  },
+  "light": {
+    "bg": "#f5f2ec",
+    "surface": "#fffdf8",
+    "soft": "#e9e4dc",
+    "text": "#252d36",
+    "muted": "#626268",
+    "line": "#cfc9c0",
+    "accent": "#164f89",
+    "on": "#ffffff",
+    "secondary": "#45647f",
+    "glass": "rgba(255,253,248,.94)",
+    "art": "#dfd8cb"
+  },
+  "dark": {
+    "bg": "#181b20",
+    "surface": "#24282f",
+    "soft": "#30363f",
+    "text": "#e5e3df",
+    "muted": "#c1bcb5",
+    "line": "#555c66",
+    "accent": "#8db4df",
+    "on": "#142b43",
+    "secondary": "#a5bdd5",
+    "glass": "rgba(36,40,47,.95)",
+    "art": "#47433f"
+  },
+  "approval_excludes": [
+    "Typography",
+    "Page composition and fixed layouts",
+    "Component shapes and density",
+    "Illustrations and background motifs",
+    "Motion and glass implementation",
+    "Full SRS approval and application implementation"
+  ],
+  "constraints": [
+    "No decorative background squares, tiled-square patterns, or blueprint/checker grids in new designs.",
+    "Do not treat the explorer as an approved fixed page design."
+  ]
+}

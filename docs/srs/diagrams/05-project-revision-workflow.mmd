@@ -1,0 +1,18 @@
+flowchart TD
+  A["Original files and Excel rows"]
+  B["Candidate matches"]
+  C["Human review and deviations"]
+  D["Product schedule and quote"]
+  E["Submittal and drawing versions"]
+  F["Client decision on version"]
+  G["Revision with history"]
+  H["Validate customer PO"]
+  I["Commercial confirmation"]
+  A --> B
+  B --> C
+  C --> D
+  D --> E
+  E --> F
+  F -->|"revise"| G
+  F -->|"approve"| H
+  H -->|"differences resolved"| I

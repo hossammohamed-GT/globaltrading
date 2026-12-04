@@ -1,0 +1,17 @@
+%% DEC-25: V1 excludes inventory; existing available warehouse stock assumed zero.
+flowchart TD
+  A["Expected / in transit"]
+  B["Arrived, not yet accepted"]
+  C["Inspection by quantity"]
+  D["Accepted eligible stock"]
+  E["Quarantine / damaged / rejected"]
+  F["Reserved for customer"]
+  G["Issued / physically out"]
+  H["Ledger with actor and reason"]
+  A --> B
+  B --> C
+  C -->|"accepted"| D
+  C -->|"restricted"| E
+  D -->|"reserve"| F
+  F -->|"dispatch"| G
+  H -->|"auditable change"| F
