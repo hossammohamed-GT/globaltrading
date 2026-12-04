@@ -38,3 +38,11 @@ These are proposed responsibility bundles, not five required employees, created 
 - Protection/retention of inquiry attachments; public catalog files and private inquiry files are different access classes.
 
 This matrix does not grant commercial quotation approval, payment/refund, warehouse adjustment, procurement, shipment, or delivery execution permissions. Those later modules remain outside the current automatic V1 boundary.
+
+
+## Subsequent V1 Quotation Extension — Additional Proposed Responsibilities
+The owner has now explicitly included formal quotation preparation/issue/PDF and emailed guest platform review in V1. The earlier exclusion of commercial quotation approval is superseded **only for quotation-scoped responsibility discussion**; no approval threshold or permission assignment has been adopted.
+
+For review: a **Quotation Preparer** bundle may review inquiry lines, enter approved commercial inputs and generate drafts. A separate **Quotation Issuer/Reviewer** bundle may validate and issue/revise offers and authorize link resend/revocation under policy. Whether these are separate people or combined approved permissions remains pending. Inquiry handlers may coordinate correspondence but do not automatically obtain price/discount override or issue authority. Guest viewing confers no acceptance authority. Provider credentials and raw private-link secrets are not exposed through ordinary roles or audit logs.
+
+Orders, payments/refunds, invoices, warehouse operations and fulfillment remain excluded. Account/notification permissions depend on Q-39's release decision. The FX-service/provider/override permissions need Q-13/40 agreement.

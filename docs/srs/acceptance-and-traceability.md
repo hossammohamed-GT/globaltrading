@@ -40,14 +40,14 @@ Each functional requirement has an acceptance criterion identified as AC followe
 | INV-10 | OWN; Q-33 | OPS | UC-09/10/11/12 | D-06/07 | AC-INV-10 / T-INV-10 | Not executed |
 | ORD-01 | OWN; VIS p.5 | P2 | UC-02/03/04/05 | D-04 | AC-ORD-01 / T-ORD-01 | Not executed |
 | ORD-02 | OWN; IMG p.5 | P2 | UC-02/03/04/05 | D-04 | AC-ORD-02 / T-ORD-02 | Not executed |
-| ORD-03 | OWN | P2 | UC-02/03/04/05 | D-04 | AC-ORD-03 / T-ORD-03 | Not executed |
-| ORD-04 | OWN; Q-13 | P2 | UC-02/03/04/05 | D-04 | AC-ORD-04 / T-ORD-04 | Not executed |
-| ORD-05 | OWN | P2 | UC-02/03/04/05 | D-04 | AC-ORD-05 / T-ORD-05 | Not executed |
-| ORD-06 | OWN; IMG p.8 | P2 | UC-02/03/04/05 | D-04 | AC-ORD-06 / T-ORD-06 | Not executed |
+| ORD-03 | OWN | V1 | UC-02/03/04/05 | D-04 | AC-ORD-03 / T-ORD-03 | Not executed |
+| ORD-04 | OWN; Q-13 | V1 | UC-02/03/04/05 | D-04 | AC-ORD-04 / T-ORD-04 | Not executed |
+| ORD-05 | OWN | V1 | UC-02/03/04/05 | D-04 | AC-ORD-05 / T-ORD-05 | Not executed |
+| ORD-06 | OWN; IMG p.8 | V1 | UC-02/03/04/05 | D-04 | AC-ORD-06 / T-ORD-06 | Not executed |
 | ORD-07 | OWN | P2 | UC-02/03/04/05 | D-04 | AC-ORD-07 / T-ORD-07 | Not executed |
 | ORD-08 | OWN; Q-14 | P2 | UC-02/03/04/05 | D-04 | AC-ORD-08 / T-ORD-08 | Not executed |
 | ORD-09 | OWN; integrity control | P2 | UC-02/03/04/05 | D-04 | AC-ORD-09 / T-ORD-09 | Not executed |
-| ORD-10 | OWN | P2 | UC-02/03/04/05 | D-04 | AC-ORD-10 / T-ORD-10 | Not executed |
+| ORD-10 | OWN | V1 | UC-02/03/04/05 | D-04 | AC-ORD-10 / T-ORD-10 | Not executed |
 | ORD-11 | OWN | P2 | UC-02/03/04/05 | D-04 | AC-ORD-11 / T-ORD-11 | Not executed |
 | ORD-12 | OWN | P2 | UC-02/03/04/05 | D-04 | AC-ORD-12 / T-ORD-12 | Not executed |
 | PAY-01 | OWN; Q-15 | P2 | UC-05 | D-08 | AC-PAY-01 / T-PAY-01 | Not executed |
@@ -79,14 +79,14 @@ Each functional requirement has an acceptance criterion identified as AC followe
 | FUL-10 | OWN; VIS pp.7–8 | OPS | UC-09/10/11 | D-06/07 | AC-FUL-10 / T-FUL-10 | Not executed |
 | CUS-01 | OWN | P3 | UC-04/13 | D-09 | AC-CUS-01 / T-CUS-01 | Not executed |
 | CUS-02 | OWN | P3 | UC-04/13 | D-09 | AC-CUS-02 / T-CUS-02 | Not executed |
-| CUS-03 | OWN; Q-27 | P3 | UC-04/13 | D-09 | AC-CUS-03 / T-CUS-03 | Not executed |
+| CUS-03 | OWN; Q-27 | V1 | UC-04/13 | D-09 | AC-CUS-03 / T-CUS-03 | Not executed |
 | CUS-04 | OWN; Q-21 | P3 | UC-04/13 | D-09 | AC-CUS-04 / T-CUS-04 | Not executed |
 | ADM-01 | OWN; DEC-10 | V1 | UC-03/12/13/16 | D-09 | AC-ADM-01 / T-ADM-01 | Not executed |
 | ADM-02 | OWN; DEC-10 | V1 | UC-03/12/13/16 | D-09 | AC-ADM-02 / T-ADM-02 | Not executed |
 | ADM-03 | OWN; DEC-10 | V1 | UC-03/12/13/16 | D-09 | AC-ADM-03 / T-ADM-03 | Not executed |
 | ADM-04 | OWN | OPS | UC-03/12/13/16 | D-09 | AC-ADM-04 / T-ADM-04 | Not executed |
 | NOT-01 | OWN | V1 | UC-02/05/11/16 | D-01 | AC-NOT-01 / T-NOT-01 | Not executed |
-| NOT-02 | OWN; reliability control | OPS | UC-02/05/11/16 | D-01 | AC-NOT-02 / T-NOT-02 | Not executed |
+| NOT-02 | OWN; reliability control | V1 | UC-02/05/11/16 | D-01 | AC-NOT-02 / T-NOT-02 | Not executed |
 | REP-01 | OWN | OPS | UC-12 | D-07 | AC-REP-01 / T-REP-01 | Not executed |
 | VAC-01 | OWN; VIS p.9 | P4 | UC-14 | D-13 | AC-VAC-01 / T-VAC-01 | Not executed |
 | VAC-02 | OWN | P4 | UC-14 | D-13 | AC-VAC-02 / T-VAC-02 | Not executed |
@@ -169,3 +169,6 @@ Later-stage scenarios shall not be required to certify V1 solely because they ap
 **Production release:** successful tests for allocated requirements, approved treatment of outstanding defects, security and recovery evidence, authorized content, operational readiness, monitoring responsibility, and a deployment failure plan.
 
 Each executed test shall record release, environment, date, sanitized input, operator, steps, expected and actual result, evidence, linked defect, outcome, and reviewer. A requirement or model's existence does not constitute a passed application test.
+
+## V1 Quotation Extension Verification
+V1 now includes ORD-03/04/05/06/10, CUS-03, and NOT-02 under DEC-19. Planned checks cover authorized draft preparation, server monetary calculations, approved price/discount restrictions, generated PDF and fixed revision, immutable FX/product/amount snapshots, email link delivery/retry, permitted guest viewing without login, denial of cross-record/draft/internal-file access, and expiry/revocation. Viewing does not accept an offer or confirm an order. No test is executed by this allocation; account notifications and binding customer decisions require explicit scope.

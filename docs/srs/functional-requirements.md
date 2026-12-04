@@ -34,9 +34,9 @@ The system shall publish approved project portfolios with descriptions, images, 
 ### WEB-04
 **Release:** V1 · **Source:** OWN
 
-The system shall record general and product/variant-linked inquiries, support attachments within the approved upload policy, and provide a submission reference. Staff shall review the inquiry and provide a response under the agreed channel/history policy. No customer account is required; a formal quotation or order workflow is not included unless separately agreed under Q-38.
+The system shall record general and product/variant-linked inquiries, support attachments within the approved upload policy, and provide a submission reference. Staff shall review the inquiry and provide a response under the agreed channel/history policy. No customer account is required; staff shall prepare and issue formal quotations under ORD-03/04/05/06/10 and share platform review links by email under CUS-03 and NOT-01/02. Order confirmation and payments are not included by this inquiry-to-quotation journey.
 
-**AC-WEB-04:** A valid submission creates a retrievable inquiry and preserves any selected product/variant reference; notification failure does not remove it. Invalid fields and disallowed files receive explicit errors. Accepted attachments are accessible only to authorized inquiry handlers under the approved access and retention policy; rejected uploads follow the approved failure policy without silent loss. File types, size/count limits, and security/processing rules require Q-29/37 approval before implementation acceptance. Staff review/response remains attributable; its communication channel and retained history require Q-38 approval. Physical availability is confirmed through this review in V1 rather than inferred from an unavailable stock feed.
+**AC-WEB-04:** A valid submission creates a retrievable inquiry and preserves any selected product/variant reference; notification failure does not remove it. Invalid fields and disallowed files receive explicit errors. Accepted attachments are accessible only to authorized inquiry handlers under the approved access and retention policy; rejected uploads follow the approved failure policy without silent loss. File types, size/count limits, and security/processing rules require Q-29/37 approval before implementation acceptance. Staff review/response remains attributable; formal quotation review is reached through an emailed restricted platform link without mandatory login; exact retained history and post-view actions require Q-38 approval. Physical availability is confirmed through this review in V1 rather than inferred from an unavailable stock feed.
 
 ### WEB-05
 **Release:** V1 · **Source:** OWN; Q-03
@@ -243,6 +243,7 @@ The system shall provide stock-level, movement, aging, and low-stock reports or 
 **AC-INV-10:** Period totals reconcile to posted events; thresholds use the approved availability definition; aging and valuation calculations use explicitly approved methods.
 
 ## Commercial Operations
+V1 includes quotation preparation/calculation, configured commercial permissions, issued quotation revisions/PDF, and quotation snapshots under ORD-03/04/05/06/10. Their later order/payment contexts are not included by this allocation. Customer acceptance/decision workflow and order confirmation remain separately allocated. See DEC-19 and Q-38.
 
 ### ORD-01
 **Release:** P2 · **Source:** OWN; VIS p.5
@@ -259,32 +260,32 @@ The system shall allow authorized staff to create a request for an existing or n
 **AC-ORD-02:** The record includes contact and delivery details, an optional project, and the creating employee; no customer access account is created implicitly.
 
 ### ORD-03
-**Release:** P2 · **Source:** OWN
+**Release:** V1 · **Source:** OWN
 
 The system shall require commercial review of availability, source, price, and lead time at line level before offer issue.
 
 **AC-ORD-03:** Missing mandatory commercial inputs prevent issue and identify the affected lines; anticipated supply is not represented as confirmed warehouse stock.
 
 ### ORD-04
-**Release:** P2 · **Source:** OWN; Q-13
+**Release:** V1 · **Source:** OWN; Q-13
 
 The system shall calculate prices, discounts, tax, shipping, and other charges on the server using approved monetary rules.
 
 **AC-ORD-04:** Tampering with browser totals does not alter authoritative amounts; approved financial examples verify rounding and discount/tax order.
 
 ### ORD-05
-**Release:** P2 · **Source:** OWN
+**Release:** V1 · **Source:** OWN
 
 The system shall enforce permissions and approval thresholds for price changes and discounts.
 
 **AC-ORD-05:** An unauthorized API request cannot apply a restricted discount; an above-limit discount remains pending until an authorized decision is recorded.
 
 ### ORD-06
-**Release:** P2 · **Source:** OWN; IMG p.8
+**Release:** V1 · **Source:** OWN; IMG p.8
 
-The system shall issue uniquely identifiable quotation revisions with fixed content and validity terms.
+The system shall generate a quotation PDF and a platform detail page for each uniquely identifiable issued quotation revision with fixed content and validity terms.
 
-**AC-ORD-06:** Issuing revision two does not alter revision one's data or issued document; a review link identifies the intended revision.
+**AC-ORD-06:** Issuing revision two does not alter revision one's data or issued document; an emailed guest review link identifies the intended revision and permits only its authorized details/files without requiring a customer login. Internal costs/notes and other customer records are excluded.
 
 ### ORD-07
 **Release:** P2 · **Source:** OWN
@@ -308,11 +309,11 @@ The system shall create or hand over execution once for a confirmed order.
 **AC-ORD-09:** Repeating a confirmation request does not create duplicate execution plans or allocations; interrupted handover is recoverable without a false success state.
 
 ### ORD-10
-**Release:** P2 · **Source:** OWN
+**Release:** V1 · **Source:** OWN
 
 The system shall preserve transaction snapshots of product identity, description, specifications, and agreed price.
 
-**AC-ORD-10:** Subsequent catalog changes or LUFLY withdrawal do not rewrite issued quotations or orders; authorized corrections produce a traceable revision.
+**AC-ORD-10:** Subsequent catalog changes, LUFLY withdrawal, or FX-rate updates do not rewrite issued quotations; relevant issued amounts and conversion context remain fixed. For later orders, the same historical-preservation principle applies; authorized corrections produce a traceable revision.
 
 ### ORD-11
 **Release:** P2 · **Source:** OWN
@@ -542,9 +543,9 @@ The system shall allow authorized customer review, comments, and decisions on ap
 **AC-CUS-02:** Read permission does not imply acceptance authority; each decision identifies its subject, revision, and actor.
 
 ### CUS-03
-**Release:** P3 · **Source:** OWN; Q-27
+**Release:** V1 · **Source:** OWN; Q-27
 
-The system shall provide revocable, time-limited, scope-restricted guest links where approved.
+The system shall provide revocable, time-limited, scope-restricted V1 quotation review links, delivered by email, usable without an account. Expiry, verification, and revocation policies require approval; a readable route is not public authorization.
 
 **AC-CUS-03:** Expired or revoked links fail; identifier substitution does not expand access; sensitive changes require the approved verification and are not triggered by GET.
 
@@ -592,10 +593,10 @@ The system shall enforce authorization thresholds and approval separation for se
 
 The system shall notify authorized recipients of relevant events within the enabled release scope.
 
-**AC-NOT-01:** A new inquiry reaches the assigned operational recipient; notification content does not reveal unauthorized prices, personal records, or document access.
+**AC-NOT-01:** A new inquiry reaches the assigned operational recipient and an issued quotation triggers customer email with the restricted platform review link; notification content does not reveal unauthorized prices, personal records, or document access.
 
 ### NOT-02
-**Release:** OPS · **Source:** OWN; reliability control
+**Release:** V1 · **Source:** OWN; reliability control
 
 The system shall retain notification outcomes and retry failures without repeating business effects.
 

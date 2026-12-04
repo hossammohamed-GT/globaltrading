@@ -1,5 +1,8 @@
 # Workflows and Use Cases
 
+## Current V1 Quotation Boundary
+The owner explicitly includes formal quotation preparation, server calculation, approved commercial editing permissions, fixed issued revision/PDF, historical product/FX/amount snapshots, and emailed restricted platform review links usable without login. Existing state models and UC-04 describe broader platform behavior: V1 covers preparation, issue and permitted viewing only until customer decision scope is approved. Opening does not accept an offer. Binding accept/reject/change controls, order confirmation, payment, and fulfillment remain outside this extension. Account registration/notifications are a preferred addition with allocation pending.
+
 ## 1. State Models
 States represent distinct business conditions. A state in one domain shall not implicitly satisfy a condition in another domain. Project activities may be optional, iterative, or parallel according to the approved process.
 

@@ -72,3 +72,11 @@ The reference library records selected documentation sections, overview pages, o
 - Updated the earlier availability-label interpretation: no automated/live or confirmed in-stock claim in V1. No fixed delivery promise or factory-availability inference; procurement, delivery, and other OPS placement remain separate.
 - Retained base currency/rate policy and ordinary response versus formal quotation/channel/history as open decisions. No later quotation/order/payment requirements were automatically moved to V1.
 - Updated the permission proposal, catalog/scope/planning records, bilingual guidance, and formal publication to 0.8. SRS coverage/English/local-target and whitespace checks passed; application code and dependency files unchanged.
+
+
+## Revision 0.9 — Explicit V1 Quotation and Guest Review Extension
+- Recorded the owner's explicit selection of formal quotation generation, emailed links to permitted complete platform quotation details without login, AED base currency, and automatic USD rate-service conversion.
+- Kept account registration/login/in-platform notifications as a preferred addition awaiting V1 scope; provider/rate/failure policy, link security, quotation business rules, and binding customer actions remain pending. No automatic acceptance/order/payment/full-portal allocation.
+- Moved existing ORD-03/04/05/06/10, CUS-03 and NOT-02 to V1 within the quotation/guest/mail boundary and updated trace rows. Total FRs remain 86; current source allocations now count 33 V1 FRs. Added verification planning for quote snapshots/PDF, scoped viewing, mail retry, and unauthorized access denial; no tests were executed.
+- Validator now counts V1 allocations from current Markdown rather than the older temporary source cache. SRS checks report 23 quality requirements, 16 use cases, 24 planned scenarios, 13 SVGs, and 287 unique HTML IDs.
+- Updated phase interpretation for broad workflow diagrams/use cases, scope/overview/screen catalogs, planning extension, role proposal, bilingual instructions, and consolidated HTML revision 0.9. Link/English/trace and whitespace checks passed; no application/dependency changes or page design introduced.

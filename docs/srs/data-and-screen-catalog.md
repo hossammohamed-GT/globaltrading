@@ -43,7 +43,7 @@ Field lengths, mandatory-entry stages, retention periods, and deletion behavior 
 - Approved public project portfolios.
 - Technical library with authorized search and retrieval.
 - General and product/variant-linked inquiry submission with attachments under approved file/handling rules and reference confirmation.
-- Public tax-exclusive AED/USD prices via approved base-price conversion; no automated in-stock assertions or warehouse quantities in V1. Availability is subject to inquiry and staff confirmation; response details remain pending.
+- Public tax-exclusive AED/USD prices with AED base and automatic rate-service conversion; no automated in-stock assertions or warehouse quantities in V1. Availability is subject to inquiry and staff confirmation; response details remain pending.
 - Approved privacy and terms content.
 - Appropriate not-found, unavailable-service, restricted-access, and invalid-link states.
 
@@ -98,3 +98,10 @@ Guest access shall expose only the minimum authorized transaction scope. It shal
 The uploaded Global Trading logo is the brand reference. Final typography, color values, spacing, document templates, and component standards require brand approval. Operational reference diagrams do not define the website's visual identity.
 
 Every applicable screen shall define loading, empty, error, partial-data, and access-denied behavior. Navigation, direct retrieval, export, and bulk actions shall apply consistent authorization. Detailed visual specifications shall conform to the approved requirements and brand standards.
+
+
+## V1 Quotation Extension Screens and Evidence
+- Staff quotation draft/line review, authorized commercial changes, mandatory-input validation, issue/revision history, generated PDF, and mail delivery outcomes within the approved quotation boundary.
+- Guest platform page showing only the quotation revision and files permitted by its scoped link; no login required. Invalid, expired, or revoked links do not expose protected details. Internal notes/costs and other customers' records are excluded.
+- Issued product/amount/FX context remains fixed despite later catalog or rate changes. Quotation PDF is not a proforma/final invoice.
+- Customer registration/login, request linking and authenticated notifications are preferred but remain pending V1 allocation under Q-39. No fixed page layout or account design is approved by listing these capabilities.

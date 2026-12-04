@@ -5,7 +5,7 @@
 | Document | GT-PLAN-V1 |
 | Status | Existing scope confirmed; detailed agreement in progress |
 | Authority | Project owner |
-| Requirements baseline | [SRS revision 0.8](../srs/README.md), still awaiting complete owner approval |
+| Requirements baseline | [SRS revision 0.9](../srs/README.md), still awaiting complete owner approval |
 | Visual decision | [Direction 07 colors only approved](../design/approved-colors.md); no fixed page design approved |
 
 ## 1. Purpose
@@ -23,8 +23,8 @@ Agree the details needed to deliver the confirmed first release. This worksheet 
 | Release quality | Responsive use, light/dark modes, applicable accessibility/security, SEO within static Angular hosting, operational visibility, and data-preserving deployment | Measurable objectives, hosting support, indexing/rendering strategy, recovery, and implementation acceptance evidence still require approval. |
 
 ## 3. Not Automatically Included
-- Customer accounts/portal and customer transaction tracking: later customer capabilities, not a prerequisite for V1 public browsing or contact inquiries.
-- Cart/checkout, transactional quote preparation/acceptance, orders, payment, refunds, invoices, and commercial approval workflows.
+- Full customer portal and transaction tracking remain later capabilities. Account registration/login and an in-platform quotation notification area are a preferred addition with V1 allocation still pending; guest quotation review is explicitly V1.
+- Cart/checkout, binding quotation acceptance/decision workflows, orders, payment, refunds, proforma/final invoices, and unrelated commercial workflows. Formal quotation preparation/issue/PDF is now explicitly V1; actual approval roles/thresholds remain pending.
 - Warehouse inventory, stock reservation/valuation, procurement, production, shipment, and delivery execution.
 - Internal project specification matching, AI/OCR, submittal/approval workflows, or Vacuum configuration.
 - Native mobile app, maintenance service, and integrations beyond the specifically approved launch contracts.
@@ -55,7 +55,7 @@ Stock-display truth must be supportable at launch. Distinguish Global Trading ph
 ## 4.2 Inquiry-First V1 and Inventory in V2
 The owner confirms that no current stock system/source is available and that the inventory system belongs in V2. In V1 the visitor sends a request and staff review/respond, referring to the reference-file process. This supersedes any interpretation that V1 should show unverified live availability. Factory ability to manufacture does not mean stock exists in Global Trading's warehouse.
 
-The exact response channel, retained correspondence, and whether the owner intends a formal quotation document rather than ordinary inquiry response must be clarified under Q-38. Reference to files alone does not move every quotation/order/payment requirement into V1. No guaranteed receipt time or automatic stock promise is approved.
+The subsequent owner answers explicitly include formal quotation generation/PDF and email links to permitted complete platform quotation details, with guest access without login. [Extension agreement](v1-quotation-extension.md) records the scope. Retained history, quotation rules and post-view customer actions remain Q-38; account notifications are preferred but their V1 release scope remains Q-39. AED base and automatic USD conversion are confirmed; provider and policies remain Q-40. Orders/payment are not implied. No guaranteed receipt time or automatic stock promise is approved.
 
 ## 5. Follow-Up Detail Sessions
 After the first business answers, resolve the affected details in focused groups:
