@@ -21,7 +21,7 @@ These are proposed responsibility bundles, not five required employees, created 
 | Refresh/retry permitted LUFLY reads | No by default | Proposed allow within limits | No | No | No |
 | Edit LUFLY-owned master data | Never | Never | Never | Never | Never |
 | Prepare and activate approved local prices/currency display rules | No by default | No | No | Proposed allow; pricing approval separation unresolved | Read approved prices only |
-| Publish verified stock-availability information | No by default | No | No | Proposed allow only after stock authority/update policy is agreed | Read only |
+| Respond to stock-availability inquiries | No by default | No | No | Provide reviewed stock information to inquiry handler if authorized | Proposed staff response under Q-38; no automated stock publication |
 | Read and follow up assigned/authorized inquiries and protected attachments | No by default | No | No | No | Proposed allow |
 | Assign inquiry responsibility | No by default | No | No | No | Team scope/assignment authority unresolved |
 | View attributable audit history | Access/role changes only | Own catalog/import activity | Publication/review activity | Commercial-display changes | Authorized inquiry activity |
@@ -33,7 +33,7 @@ These are proposed responsibility bundles, not five required employees, created 
 - Actual team responsibilities, permission combinations, per-brand scope, inquiry assignment scope, and who may see which records.
 - Whether self-publication is allowed or an independent reviewer is required; whether local price changes require a second approval.
 - Import creation/update/delete/publication rules. Import application must not silently publish merely because import permission exists.
-- Source of trustworthy stock information and any local overrides; no stock ledger or adjustment authority is introduced by the availability-display role.
+- There is no reliable stock system/source for V1. Public stock publication is not a current permission proposal; staff confirmation is inquiry-based. Inventory is V2 and requires a separate operational permission review.
 - Audit visibility, retention, export rights, deactivation, MFA/session controls, and emergency access.
 - Protection/retention of inquiry attachments; public catalog files and private inquiry files are different access classes.
 

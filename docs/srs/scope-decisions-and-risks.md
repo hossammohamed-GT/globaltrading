@@ -17,11 +17,12 @@ Catalog import requirements IMP-01–03 and local product requirements CAT-01–
 ## 3. Subsequent Capabilities
 | Allocation | Capability | Principal dependencies |
 |---|---|---|
-| P2 | Commercial requests, prices, quotation revisions, customer decisions, order confirmation, payments, and commercial documents; advanced comparison and saved lists | Stable catalog identities, approved financial rules, permissions, reliable availability review |
+| P2 | Commercial requests, transaction pricing, quotation revisions, customer decisions, order confirmation, payments, and commercial documents; advanced comparison and saved lists | Stable catalog identities, approved financial rules, permissions, reliable availability review |
 | P3 | Customer accounts and workspaces, private transaction visibility, document review, and notifications | Customer/organization ownership model and established transaction records |
 | P4 | Central Vacuum exploration, preliminary configuration, recommendations, and estimated BOM | Approved technical rules, compatible products, and suitable model assets |
 | P5 | External integrations and expanded automation | Named target systems, ownership rules, reconciliation, and approved contracts |
-| OPS | Warehouses, inventory, internal project workflows, procurement, production, inbound logistics, and delivery execution | Release placement requires an explicit business decision; some capabilities may be prerequisites for later commercial operation |
+| V2 — inventory | Global Trading warehouse/inventory system; detailed requirements remain to be agreed | Explicit owner allocation under DEC-18; trustworthy opening/source data, permissions, and inventory acceptance rules are prerequisites |
+| OPS | Internal project workflows, procurement, production, inbound logistics, and delivery execution | Release placement remains pending separately; these capabilities are not all allocated to V2 by the inventory decision |
 
 Limited customer decision access may be needed before the full portal. Its allocation and security requirements shall be approved with the corresponding commercial function.
 
@@ -79,11 +80,11 @@ A change request shall identify its origin, rationale, affected requirements, af
 | Interface color palette | Direction 07 light/dark colors only approved by the owner; no typography, component-form, or fixed page-design approval |
 | Decorative background patterns | Square/tile/checker/blueprint-grid decoration prohibited in new designs; historical examples are not approved templates |
 | Staff administration language | English-only/LTR confirmed by the owner; Q-34 resolved |
-| Public prices and availability | Display confirmed: multiple currencies, tax-exclusive prices, and availability meaning physical stock. Exact currencies/pricing method, stock authority, delivery wording, freshness, and missing-value rules remain pending |
+| Public prices and availability | AED/USD via base-price conversion and tax-exclusive display confirmed. No reliable Global stock source exists: V1 uses inquiry/staff confirmation; inventory is V2. Base currency/rates and response details remain pending |
 | Inquiries with attachments | General and product-linked inquiry scope confirmed; upload/access/retention controls remain pending |
 | Staff role approach | Detailed role definition selected; actual permission matrix remains pending |
 | Display conventions, source-service parameters, and hosting capability | Pending |
-| Operational release allocation | Pending |
+| Inventory release allocation | V2 confirmed; detailed scope pending. Other operational capabilities retain separate pending allocation |
 | Financial and engineering policies for subsequent capabilities | Pending |
 | Measurable service and recovery objectives | Pending |
 | Complete SRS baseline and implementation authorization | Pending owner approval |

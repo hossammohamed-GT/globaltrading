@@ -65,3 +65,10 @@ The reference library records selected documentation sections, overview pages, o
 - Recorded the owner's meaning of availability as physical stock supporting near-term receipt. Stock ownership/source/freshness/eligibility and any actual delivery commitment remain unresolved; no warehouse-execution module was inferred.
 - Added a requested, explicitly unapproved staff-permission proposal covering five responsibility bundles, source ownership, private inquiry access, publication/import boundaries, and unresolved separation of duties. The proposal creates no accounts or permissions.
 - Updated SRS control/decision/functional/scope records and consolidated HTML to 0.7, V1 planning answers, bilingual instructions, and documentation links. English/SRS trace/count/local-target checks and whitespace checks passed; no application files changed.
+
+
+## Revision 0.8 — Inquiry-First Stock Confirmation and V2 Inventory
+- Recorded AED/USD with base-price conversion, Global Trading warehouse stock as the meaning of availability, absence of a reliable current stock source, V1 visitor inquiry/staff review-response, and explicit V2 inventory placement.
+- Updated the earlier availability-label interpretation: no automated/live or confirmed in-stock claim in V1. No fixed delivery promise or factory-availability inference; procurement, delivery, and other OPS placement remain separate.
+- Retained base currency/rate policy and ordinary response versus formal quotation/channel/history as open decisions. No later quotation/order/payment requirements were automatically moved to V1.
+- Updated the permission proposal, catalog/scope/planning records, bilingual guidance, and formal publication to 0.8. SRS coverage/English/local-target and whitespace checks passed; application code and dependency files unchanged.

@@ -34,9 +34,9 @@ The system shall publish approved project portfolios with descriptions, images, 
 ### WEB-04
 **Release:** V1 · **Source:** OWN
 
-The system shall record general and product/variant-linked inquiries, support attachments within the approved upload policy, and provide a submission reference. This journey shall not require a customer account or create a commercial quotation or order.
+The system shall record general and product/variant-linked inquiries, support attachments within the approved upload policy, and provide a submission reference. Staff shall review the inquiry and provide a response under the agreed channel/history policy. No customer account is required; a formal quotation or order workflow is not included unless separately agreed under Q-38.
 
-**AC-WEB-04:** A valid submission creates a retrievable inquiry and preserves any selected product/variant reference; notification failure does not remove it. Invalid fields and disallowed files receive explicit errors. Accepted attachments are accessible only to authorized inquiry handlers under the approved access and retention policy; rejected uploads follow the approved failure policy without silent loss. File types, size/count limits, and security/processing rules require Q-29/37 approval before implementation acceptance.
+**AC-WEB-04:** A valid submission creates a retrievable inquiry and preserves any selected product/variant reference; notification failure does not remove it. Invalid fields and disallowed files receive explicit errors. Accepted attachments are accessible only to authorized inquiry handlers under the approved access and retention policy; rejected uploads follow the approved failure policy without silent loss. File types, size/count limits, and security/processing rules require Q-29/37 approval before implementation acceptance. Staff review/response remains attributable; its communication channel and retained history require Q-38 approval. Physical availability is confirmed through this review in V1 rather than inferred from an unavailable stock feed.
 
 ### WEB-05
 **Release:** V1 · **Source:** OWN; Q-03
@@ -78,9 +78,9 @@ The system shall provide complete local administration of DEANTE product definit
 ### CAT-04
 **Release:** V1 · **Source:** OWN; VIS p.2
 
-The system shall distinguish publication, lifecycle, and commercial availability statuses and display approved tax-exclusive prices in multiple supported currencies and stock-availability labels to public visitors under the agreed authority and formatting policies.
+The system shall distinguish publication, lifecycle, and commercial availability statuses and display approved tax-exclusive prices in AED and USD through base-price conversion. In V1, stock availability shall be handled through inquiry and staff confirmation rather than an automated in-stock assertion.
 
-**AC-CAT-04:** An eligible published product may be displayed as unavailable without being represented as warehouse stock; withdrawing publication removes its public listing. Public prices and availability labels follow approved per-brand authority, currency/tax presentation, freshness, and missing/stale-value policies under Q-08/13/36. Supported currencies, entered-versus-converted pricing, rates, rounding, and tax disclosures require Q-13 approval. An in-stock label refers to verified physical stock under Q-36, not factory sourcing or publication status; it must not imply an unapproved delivery deadline. Displayed stock availability does not authorize a warehouse ledger or adjustment workflow. LUFLY master fields remain read-only.
+**AC-CAT-04:** An eligible published product may be displayed as unavailable without being represented as warehouse stock; withdrawing publication removes its public listing. Public AED/USD prices use the approved per-brand/base-price authority, conversion rates, rounding, tax disclosures, and missing/stale-rate rules under Q-08/13. Since no reliable Global stock source exists, V1 does not display confirmed/live in-stock assertions or warehouse quantities. Availability is subject to staff review; no fixed delivery deadline is implied. V2 inventory allocation does not authorize V1 warehouse ledgers or adjustment workflows. LUFLY master fields remain read-only.
 
 ### CAT-05
 **Release:** V1 · **Source:** OWN

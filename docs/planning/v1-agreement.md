@@ -5,7 +5,7 @@
 | Document | GT-PLAN-V1 |
 | Status | Existing scope confirmed; detailed agreement in progress |
 | Authority | Project owner |
-| Requirements baseline | [SRS revision 0.7](../srs/README.md), still awaiting complete owner approval |
+| Requirements baseline | [SRS revision 0.8](../srs/README.md), still awaiting complete owner approval |
 | Visual decision | [Direction 07 colors only approved](../design/approved-colors.md); no fixed page design approved |
 
 ## 1. Purpose
@@ -16,7 +16,7 @@ Agree the details needed to deliver the confirmed first release. This worksheet 
 | Area | Included capability | Boundary |
 |---|---|---|
 | Public website | English/LTR corporate content, sectors/solutions, LUFLY/DEANTE brand pages, approved public portfolio, technical library, and general/product-linked inquiries with attachments under approved handling rules | Staff can administer approved public content. Portfolio publication is not internal project execution. |
-| Product discovery | Authorized public catalog, categories/families, variant/SKU detail, source-provided or locally managed specifications, media, documents, and search | Publication is not stock availability; public prices and availability labels are confirmed, while authority, values, currency/tax, label meaning, and freshness rules remain pending. Technical comparison and saved product lists remain P2 under CAT-08/09. |
+| Product discovery | Authorized public catalog, categories/families, variant/SKU detail, source-provided or locally managed specifications, media, documents, and search | Publication is not stock availability; tax-exclusive AED/USD prices via base-price conversion are confirmed; base currency/rates remain pending. V1 uses inquiry and staff stock confirmation, not automated in-stock assertions, because no reliable Global stock source exists. Technical comparison and saved product lists remain P2 under CAT-08/09. |
 | LUFLY integration | Secured authorized API reads; source identity/mapping, publication eligibility, oversight, and agreed outage/freshness behavior | No direct database access, import of the reference dump, or writes to LUFLY master data. Cache permission and exact behavior require a contract. |
 | Local DEANTE catalog | Complete local management of categories, families, variants/SKUs, specifications, dimensions, finishes/materials, media/documents, relationships, publication, quality/history, and validated bulk import | Required fields, duplicate/update policy, image matching, partial failure, and publication authority require detail agreement. |
 | Unified administration | Staff access, website and brand/catalog management within ownership rules, public portfolio/library, inquiries, audit history, and integration oversight | No implied commercial back office, warehouse ledger, procurement execution, or delivery management. |
@@ -36,7 +36,7 @@ An inquiry about a product, if approved, must remain distinct from these transac
 | Discussion ID | Question | Options for owner discussion | Existing references | Status |
 |---|---|---|---|---|
 | V1-D01 | What is the staff administration language? | English-only/LTR, confirmed by the owner. | Q-34; NFR-LOC-01 | Resolved |
-| V1-D02 | What commercial information may public visitors see? | Prices and availability labels, confirmed. No warehouse quantities or inventory module implied. Authority, currency/tax and label rules remain pending. | Q-04 resolved; Q-08/13/36 pending | Visibility resolved; rules pending |
+| V1-D02 | What commercial information may public visitors see? | Prices confirmed; earlier availability-label choice is qualified by the later inquiry-first decision: no confirmed/live stock assertions in V1. No warehouse quantities or inventory module in V1. Pricing/rate rules remain pending. | Q-04 resolved; Q-08/13/36 pending | Visibility resolved; rules pending |
 | V1-D03 | What inquiry journey is needed at launch? | General and product/variant-linked inquiries with attachments selected. File and handling controls still require agreement. No cart, transactional quote, or account requirement implied. | DEC-14; WEB-04; Q-29/30/37 | Capability confirmed; rules pending |
 | V1-D04 | Who may edit and publish? | Owner selected detailed role definition, not a preselected role set or a single-administrator arrangement. Actual responsibilities and action permissions must be agreed. | DEC-15; Q-19/27 | Approach chosen; matrix pending |
 
@@ -45,12 +45,17 @@ The recorded choices authorize these V1 requirement details, not application imp
 ## 4.1 Subsequent Commercial Answers
 | Discussion ID | Owner answer | Remaining detail |
 |---|---|---|
-| V1-D05 | Multiple currencies | Exact currencies, primary currency, per-currency prices versus conversion, rate source/freshness, rounding, and missing-value rules: Q-13. |
+| V1-D05 | AED and USD, with base-price conversion | Base currency, rate source/freshness, rounding, and stale/missing-rate rules: Q-13. |
 | V1-D06 | Public prices exclude tax | Applicable tax disclosures/handling still require approval; no tax rate inferred: Q-13. |
-| V1-D07 | Availability means physically in stock, implying near-term receipt | Whose stock, location, authoritative updates, eligibility/reservations, stale/zero behavior, and any actual dispatch/delivery promise are unresolved: Q-36. |
+| V1-D07 | Availability means physically in stock, implying near-term receipt | Global Trading warehouse stock, not factory manufacturing capability. No reliable current source: V1 uses inquiry/staff review. Inventory is V2; its detailed source/eligibility rules remain Q-36. |
 | V1-D08 | Owner requested a permission-matrix proposal | [Proposed responsibility bundles](v1-role-matrix-proposal.md) are for review only; no role/permission set is approved: Q-19/27. |
 
 Stock-display truth must be supportable at launch. Distinguish Global Trading physical stock from supplier/factory stock and distinguish dispatch readiness from delivery time. A separately maintained stock feed or authorized local status may be discussed without implicitly adding a full inventory module. Do not claim immediate/guaranteed delivery or mark data as in stock when its authority/freshness is unknown.
+
+## 4.2 Inquiry-First V1 and Inventory in V2
+The owner confirms that no current stock system/source is available and that the inventory system belongs in V2. In V1 the visitor sends a request and staff review/respond, referring to the reference-file process. This supersedes any interpretation that V1 should show unverified live availability. Factory ability to manufacture does not mean stock exists in Global Trading's warehouse.
+
+The exact response channel, retained correspondence, and whether the owner intends a formal quotation document rather than ordinary inquiry response must be clarified under Q-38. Reference to files alone does not move every quotation/order/payment requirement into V1. No guaranteed receipt time or automatic stock promise is approved.
 
 ## 5. Follow-Up Detail Sessions
 After the first business answers, resolve the affected details in focused groups:

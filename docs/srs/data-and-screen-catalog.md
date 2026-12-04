@@ -43,7 +43,7 @@ Field lengths, mandatory-entry stages, retention periods, and deletion behavior 
 - Approved public project portfolios.
 - Technical library with authorized search and retrieval.
 - General and product/variant-linked inquiry submission with attachments under approved file/handling rules and reference confirmation.
-- Public prices and availability labels under approved source authority, currency/tax, freshness, and missing-value rules; no warehouse quantity inference.
+- Public tax-exclusive AED/USD prices via approved base-price conversion; no automated in-stock assertions or warehouse quantities in V1. Availability is subject to inquiry and staff confirmation; response details remain pending.
 - Approved privacy and terms content.
 - Appropriate not-found, unavailable-service, restricted-access, and invalid-link states.
 
