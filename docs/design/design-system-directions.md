@@ -227,3 +227,5 @@ Keeping typography and composition steady isolates the color comparison; it does
 
 ## Direction 08 — Current Owner-Requested Pairing
 **[Signature Balance — standalone HTML](direction-08-signature-balance.html)** combines exact 01 light colors with exact 07 dark colors. The [pairing guide](direction-08-signature-balance.md) lists all 22 values, source-informed per-mode specimens and exclusions. The shared explorer now has eight options and opens on 08; earlier seven/six-direction counts above are historical. The existing PDF remains six-direction only. No decorative grid/square backgrounds, final page design or application implementation is approved.
+
+[Direction 08 standalone PDF](Global-Trading-Direction-08-Signature-Balance.pdf) is now available separately: 10 A4 landscape pages covering the paired modes, exact palettes, components and static states. The historical six-direction PDF is unchanged.

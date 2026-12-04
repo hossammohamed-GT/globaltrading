@@ -40,3 +40,5 @@ Formal specification documents and diagram annotations use English. Application 
 
 - [Direction 08 — Standalone Light 01 / Dark 07 Design Study](design/direction-08-signature-balance.html)
 - [Direction 08 Pairing Guide](design/direction-08-signature-balance.md)
+
+- [Direction 08 — Standalone PDF Review](design/Global-Trading-Direction-08-Signature-Balance.pdf)

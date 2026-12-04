@@ -6,6 +6,7 @@
 | Status | Owner-requested theme pairing; visual specimen for review |
 | Light source | 01 Global Signature |
 | Dark source | 07 Atelier Signature |
+| PDF companion | [Download the standalone direction-08 PDF](Global-Trading-Direction-08-Signature-Balance.pdf) — 10 A4 landscape pages, searchable text and navigation bookmarks |
 | Deliverables | [Standalone direction 08](direction-08-signature-balance.html) · [Eight-direction explorer](design-system-explorer.html#direction=hybrid&theme=light) · [Exact pairing values](direction-08-pairing.json) |
 
 ## Theme Pairing
@@ -39,3 +40,7 @@ For comparison, light uses 01's system-sans specimen and 12px corner token; dark
 The owner expressly requested the 01-light/07-dark combination and a separate file. This authorizes the documentation prototype and source pairing, not application implementation, a fixed website layout, a full design system, typography, geometry, illustration or motion approval. The earlier [direction-07 color approval](approved-colors.md) and JSON remain unchanged as the historical approval record. Direction 08 is the current requested review pairing; no claim of full SRS approval is made.
 
 The existing 41-page PDF remains the original six-direction review and has not been regenerated. Original directions remain historical comparisons; their excluded decorative motifs are not adopted by the new direction.
+
+
+## Standalone PDF Companion
+The owner also requested the direction-08 PDF. The independent 10-page review contains: cover/index; three light pages (identity, foundations/components, interactions/full eleven-role mapping); three dark pages in the same structure; product finish/detail states; filter/validation/feedback states; and pairing/review notes. All 22 exact color/material values and source-specific typography/corner specimens are preserved. Static PDF scenes cannot reproduce running animation, dialogs, theme toggling or live glass; use the HTML for interaction. This is not PDF/UA certification or final design approval. The older 41-page six-direction PDF remains unchanged.

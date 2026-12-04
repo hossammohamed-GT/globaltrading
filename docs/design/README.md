@@ -19,6 +19,7 @@ The owner subsequently confirmed that staff administration is also English-only/
 ## Current Owner Request — Direction 08
 The owner requests light mode from **01 Global Signature** and dark mode from **07 Atelier Signature**, combined as **08 Signature Balance**, with a separate HTML file. This reopens documentation-level design exploration without authorizing application implementation or a fixed production page layout. Exact source colors/materials are unchanged; source typography and corner treatments remain specimens for review. Decorative background squares, tiles, checker patterns and blueprint grids remain prohibited in the new direction.
 
+- **[Download direction 08 PDF](Global-Trading-Direction-08-Signature-Balance.pdf)** — 10 A4 landscape pages: review guide, both modes, complete mappings, working components and static interaction states.
 - **[Open direction 08 alone](direction-08-signature-balance.html)** — self-contained, both modes, no runtime dependency on the explorer.
 - **[Open the eight-direction explorer](design-system-explorer.html#direction=hybrid&theme=light)** — original seven data definitions preserved; 08 is the default.
 - [Pairing guide and all 22 source values](direction-08-signature-balance.md).
