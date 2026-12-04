@@ -41,3 +41,6 @@ Agree the details of [Version 1](../planning/v1-agreement.md) before further pag
 
 ## Subsequent Review Pairing
 The owner subsequently requested [direction 08](direction-08-signature-balance.md), combining direction 01 light with direction 07 dark, plus a standalone HTML. This document and its JSON retain the earlier exact direction-07 approval as historical evidence. The requested pairing is recorded separately; it does not approve a full component system or fixed layout.
+
+
+The latest direction-08 correction replaces its dark source with **06 Prism Glass**, retaining 01 light. This current review pairing supersedes the earlier 01/07 pairing note above; this historical direction-07 approval record and JSON are not rewritten. See the [current 08 guide](direction-08-signature-balance.md).

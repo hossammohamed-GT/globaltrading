@@ -48,3 +48,7 @@ Decorative square/tile/checker/blueprint-grid backgrounds are prohibited in new 
 
 ## 6. Subsequent Direction-08 Request
 The owner returned to design exploration and requests **01 light + 07 dark**, combined as direction 08 and also delivered as a separate file. [Signature Balance](direction-08-signature-balance.md) records exact source values and approval boundaries. The shared explorer now has eight options and defaults to 08; the single-direction HTML contains only 08. Original seven data definitions and the earlier 07 approval snapshot remain unchanged. Source typography/corner treatments are comparison specimens; no fixed layout, decorative-grid revival or application implementation is authorized.
+
+
+## 7. Latest Owner Correction — Direction 06 Dark, Not 07
+The owner explicitly identifies **06 Prism Glass** as the required dark source for 08 and requests an exact color match. The prior 01-light/07-dark request is superseded for the current pairing. Direction 08 now uses every source-06 dark color/material value without adjustment, plus its surface/gradient/navigation/optical-sans/corner specimen treatment; light remains source 01. Both HTML editions, current pairing guide/JSON and standalone PDF are corrected together. Original directions and historical 07 approval snapshot remain unchanged. No final production layout or application implementation approval is inferred.

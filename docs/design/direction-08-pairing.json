@@ -1,15 +1,15 @@
 {
   "document": "GT-DES-PAIR-08",
-  "status": "Owner-requested source pairing; standalone visual study, not full system/layout approval",
+  "status": "Owner-corrected pairing: exact 01 light / 06 dark; previous 07-dark pairing superseded",
   "light_source": {
     "number": 1,
     "id": "signature",
     "name": "Global Signature"
   },
   "dark_source": {
-    "number": 7,
-    "id": "refined",
-    "name": "Atelier Signature"
+    "number": 6,
+    "id": "prism",
+    "name": "Prism Glass"
   },
   "light": {
     "bg": "#eef2f6",
@@ -25,17 +25,17 @@
     "art": "#cfdeed"
   },
   "dark": {
-    "bg": "#181b20",
-    "surface": "#24282f",
-    "soft": "#30363f",
-    "text": "#e5e3df",
-    "muted": "#c1bcb5",
-    "line": "#555c66",
-    "accent": "#8db4df",
-    "on": "#142b43",
-    "secondary": "#a5bdd5",
-    "glass": "rgba(36,40,47,.95)",
-    "art": "#47433f"
+    "bg": "#081b27",
+    "surface": "#102d3d",
+    "soft": "#1c4256",
+    "text": "#eaf8ff",
+    "muted": "#aacbdc",
+    "line": "#426d83",
+    "accent": "#92d5ff",
+    "on": "#0f3044",
+    "secondary": "#9ae3dd",
+    "glass": "rgba(16,45,61,.84)",
+    "art": "#20536b"
   },
   "mode_specimens": {
     "light": {
@@ -49,19 +49,20 @@
       "timing": "180 ms feedback / 500 ms introduction"
     },
     "dark": {
-      "type": "Editorial Serif + Sans",
-      "typeNote": "Georgia display \u00b7 system sans body \u00b7 generous leading",
-      "display": "Georgia, 'Times New Roman', serif",
-      "radius": "3px",
-      "density": "Generous",
-      "material": "Neutral charcoal / localized brand-blue accents",
-      "motion": "Restrained reveal / no atmospheric blue glow",
-      "timing": "180 ms feedback / 550 ms introduction"
+      "type": "Optical Sans",
+      "typeNote": "System sans \u00b7 light display weight \u00b7 open spacing",
+      "display": "Arial, Helvetica, sans-serif",
+      "radius": "28px",
+      "density": "Airy",
+      "material": "Optical glass / silver / cool blue",
+      "motion": "Light sweep + shallow plane transitions",
+      "timing": "180 ms feedback / 600 ms introduction"
     }
   },
   "constraints": [
     "No decorative square/tile/checker/blueprint-grid backgrounds.",
     "No application implementation or complete SRS approval.",
     "Existing direction-07 approval snapshot remains historical and unchanged."
-  ]
+  ],
+  "revision": 2
 }

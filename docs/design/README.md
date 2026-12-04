@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Stage | Direction 08 theme-pairing study requested; complete design approval pending |
-| Revision | 1.5 |
+| Revision | 1.6 |
 | Date | 2026-12-02 |
 | Approval | Direction 07 colors only approved; typography, page design, component foundation, and implementation not approved |
 
@@ -17,7 +17,7 @@
 The owner subsequently confirmed that staff administration is also English-only/LTR. Earlier research records with pending staff-language wording are historical; resolved Q-34 in the current SRS governs.
 
 ## Current Owner Request — Direction 08
-The owner requests light mode from **01 Global Signature** and dark mode from **07 Atelier Signature**, combined as **08 Signature Balance**, with a separate HTML file. This reopens documentation-level design exploration without authorizing application implementation or a fixed production page layout. Exact source colors/materials are unchanged; source typography and corner treatments remain specimens for review. Decorative background squares, tiles, checker patterns and blueprint grids remain prohibited in the new direction.
+The owner requests light mode from **01 Global Signature** and dark mode from **06 Prism Glass**, combined as **08 Signature Balance**, with a separate HTML file. This reopens documentation-level design exploration without authorizing application implementation or a fixed production page layout. The latest owner correction selects **06, not 07**, for dark mode. All eleven dark color/material values are copied exactly from 06, with its surface/gradient/navigation treatment; no charcoal/serif treatment from 07 remains in 08. Exact source colors/materials are unchanged; source typography and corner treatments remain specimens for review. Decorative background squares, tiles, checker patterns and blueprint grids remain prohibited in the new direction.
 
 - **[Download direction 08 PDF](Global-Trading-Direction-08-Signature-Balance.pdf)** — 10 A4 landscape pages: review guide, both modes, complete mappings, working components and static interaction states.
 - **[Open direction 08 alone](direction-08-signature-balance.html)** — self-contained, both modes, no runtime dependency on the explorer.
@@ -52,7 +52,7 @@ The eight-direction explorer now includes the requested direction-08 pairing. Di
 
 ## Proposed Sequence
 1. Review direction 08 in its standalone file or alongside the original options; continue resolving the remaining V1 financial, technical and launch parameters separately.
-2. Preserve the historical direction-07 color snapshot and record the current 01-light/07-dark pairing separately. Confirm typography, geometry, theme behavior and page structure independently; do not freeze the specimen as a page design.
+2. Preserve the historical direction-07 color snapshot and record the current 01-light/06-dark pairing separately. Confirm typography, geometry, theme behavior and page structure independently; do not freeze the specimen as a page design.
 3. Validate contrast, keyboard behavior, reduced motion, variable imagery, and low-end-device behavior.
 4. Approve a direction and document tokens, components, states, responsive rules, and interaction specifications.
 5. After explicit SRS approval and implementation authorization, evaluate the chosen Angular foundation and measure representative interactions and bundles before broader adoption.
