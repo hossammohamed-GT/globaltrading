@@ -44,3 +44,7 @@ The subsequent owner request authorizes the added HTML refinement and its propos
 The owner now approves **direction 07 colors only**, in both themes. See the [controlled approval record](approved-colors.md) and [value snapshot](approved-colors.json). This supersedes the earlier pending-color wording in this chronological feedback record, without extending approval to typography, component shape, composition, illustration, or motion.
 
 Decorative square/tile/checker/blueprint-grid backgrounds are prohibited in new work. Do not set or implement a fixed page design from the explorer. The owner has moved the discussion to [Version 1 details](../planning/v1-agreement.md); full SRS and application implementation approval remain outstanding.
+
+
+## 6. Subsequent Direction-08 Request
+The owner returned to design exploration and requests **01 light + 07 dark**, combined as direction 08 and also delivered as a separate file. [Signature Balance](direction-08-signature-balance.md) records exact source values and approval boundaries. The shared explorer now has eight options and defaults to 08; the single-direction HTML contains only 08. Original seven data definitions and the earlier 07 approval snapshot remain unchanged. Source typography/corner treatments are comparison specimens; no fixed layout, decorative-grid revival or application implementation is authorized.

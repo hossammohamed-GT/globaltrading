@@ -37,3 +37,7 @@ The seven-option HTML and original six-option PDF remain comparison/history arti
 
 ## 4. Next Discussion
 Agree the details of [Version 1](../planning/v1-agreement.md) before further page design or application implementation. The existing first-release boundary remains confirmed; open details do not reopen that boundary automatically.
+
+
+## Subsequent Review Pairing
+The owner subsequently requested [direction 08](direction-08-signature-balance.md), combining direction 01 light with direction 07 dark, plus a standalone HTML. This document and its JSON retain the earlier exact direction-07 approval as historical evidence. The requested pairing is recorded separately; it does not approve a full component system or fixed layout.

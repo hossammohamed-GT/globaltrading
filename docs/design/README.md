@@ -2,8 +2,8 @@
 
 | Field | Value |
 |---|---|
-| Stage | Color approval recorded; Version 1 detail agreement |
-| Revision | 1.4 |
+| Stage | Direction 08 theme-pairing study requested; complete design approval pending |
+| Revision | 1.5 |
 | Date | 2026-12-02 |
 | Approval | Direction 07 colors only approved; typography, page design, component foundation, and implementation not approved |
 
@@ -16,15 +16,18 @@
 
 The owner subsequently confirmed that staff administration is also English-only/LTR. Earlier research records with pending staff-language wording are historical; resolved Q-34 in the current SRS governs.
 
-## Current Owner Decision
-**[Direction 07 colors are approved in light and dark, and only the colors](approved-colors.md).** The [structured snapshot](approved-colors.json) preserves the values. Do not use decorative square/tile/blueprint-grid backgrounds in new work or freeze the explorer into an approved page design. The current priority is [Version 1 detail agreement](../planning/v1-agreement.md), not further page-layout design. Earlier research/prototypes remain historical comparisons and do not override this decision.
+## Current Owner Request — Direction 08
+The owner requests light mode from **01 Global Signature** and dark mode from **07 Atelier Signature**, combined as **08 Signature Balance**, with a separate HTML file. This reopens documentation-level design exploration without authorizing application implementation or a fixed production page layout. Exact source colors/materials are unchanged; source typography and corner treatments remain specimens for review. Decorative background squares, tiles, checker patterns and blueprint grids remain prohibited in the new direction.
 
-## Interactive Design Directions
-- **[Open the seven-direction HTML explorer](design-system-explorer.html)**
-- **[Download the PDF review edition](Global-Trading-Design-System-Review.pdf)** — Retained six-direction baseline: 41 A4 landscape pages covering the original six directions, both modes, comparison, complete color mappings, and representative interaction states; includes navigation bookmarks.
-- [Review guide, brand basis, and color mappings](design-system-directions.md)
+- **[Open direction 08 alone](direction-08-signature-balance.html)** — self-contained, both modes, no runtime dependency on the explorer.
+- **[Open the eight-direction explorer](design-system-explorer.html#direction=hybrid&theme=light)** — original seven data definitions preserved; 08 is the default.
+- [Pairing guide and all 22 source values](direction-08-signature-balance.md).
+- [Structured direction-08 pairing](direction-08-pairing.json).
+- [Historical direction-07 color approval](approved-colors.md) and [unchanged snapshot](approved-colors.json).
+- [Review guide and historical direction mappings](design-system-directions.md).
+- [PDF review edition](Global-Trading-Design-System-Review.pdf) — unchanged 41-page, original six-direction baseline; does not include 07 or 08.
 
-Seven options are now available: the original six systems plus owner-guided **07 Atelier Signature**, combining direction 02’s neutral foundation with localized brand-blue accents. The current HTML opens on 07 by default when no direction fragment is supplied. The PDF remains the six-direction baseline and does not include 07. This documentation prototype does not change the application or constitute approval of a final Design System. The earlier research remains the evidence base.
+The prior direction-07 color approval remains a historical record. The current owner-requested pairing uses 01 light/07 dark; creating it does not approve the entire visual system, specimen typography, component geometry, final illustration/motion or page layout.
 
 ## Research Documents
 1. [Annotated Reference Library](reference-library.md) — 50 records, preserving all 15 owner-supplied URLs. Coverage distinguishes section/text reviews, limited extracts, and access/retrieval failures.
@@ -37,18 +40,18 @@ The library contains more than 20 distinct reference places even after excluding
 ## Latest Owner Feedback
 The owner prefers direction **02 Porcelain Atelier** for light-mode comfort and its simple, visually lighter dark treatment. Direction **03 Orbital Blue** is valued for stronger logo-related blue recognition in dark mode, but its overall dark treatment felt less comfortable. This is color-treatment feedback, not final approval of either complete system.
 
-See the [feedback and proposed refinement record](owner-feedback.md). The proposed next step is direction 02's calm neutral foundation with more intentional, localized brand-blue accents—not direction 03's entire blue atmosphere. The owner authorized adding the refinement, and **07 Atelier Signature** is now present in the HTML in both modes, with shortcuts to original 02 and 03. The original six direction definitions are retained; the PDF remains the earlier baseline. No final direction has been selected.
+See the [feedback and proposed refinement record](owner-feedback.md). The earlier proposed refinement used direction 02's calm neutral foundation with more intentional, localized brand-blue accents—not direction 03's entire blue atmosphere. The owner authorized adding the refinement, and **07 Atelier Signature** is now present in the HTML in both modes, with shortcuts to original 02 and 03. The original six direction definitions are retained; the PDF remains the earlier baseline. The later direction-08 request supersedes the current review pairing, not the historical direction-07 color record.
 
 ## Current Recommendation
 Develop a bespoke Global Trading identity on top of a small semantic-token model, with independently mapped light/dark themes. Explore restrained glass for navigation and transient layers, solid surfaces for technical product content and administration, and an expressive but bounded motion language for public storytelling.
 
 The owner has additionally identified Active Theory as the leading reference for a connected, expressive public experience and perceived smoothness, with Unseen and its delivered work also emphasized. Explore this ambition alongside the earlier restrained direction; the new references are not a final visual selection or measured performance results. See the [focused showcase study](immersive-showcase-references.md).
 
-The seven-direction explorer now makes these alternatives concrete for owner selection. Direction 07 colors are now approved; the complete production Design System, typography, composition, and technical foundation are not. No component package, motion engine, font, or third-party service has been selected or installed.
+The eight-direction explorer now includes the requested direction-08 pairing. Direction 07 colors are now approved; the complete production Design System, typography, composition, and technical foundation are not. No component package, motion engine, font, or third-party service has been selected or installed.
 
 ## Proposed Sequence
-1. Agree the pending V1 business and launch details in the worksheet.
-2. Retain the approved direction-07 color snapshot and background restrictions; discuss typography, theme behavior, and page structure separately after the V1 detail agreement. Do not freeze a page design now.
+1. Review direction 08 in its standalone file or alongside the original options; continue resolving the remaining V1 financial, technical and launch parameters separately.
+2. Preserve the historical direction-07 color snapshot and record the current 01-light/07-dark pairing separately. Confirm typography, geometry, theme behavior and page structure independently; do not freeze the specimen as a page design.
 3. Validate contrast, keyboard behavior, reduced motion, variable imagery, and low-end-device behavior.
 4. Approve a direction and document tokens, components, states, responsive rules, and interaction specifications.
 5. After explicit SRS approval and implementation authorization, evaluate the chosen Angular foundation and measure representative interactions and bundles before broader adoption.
