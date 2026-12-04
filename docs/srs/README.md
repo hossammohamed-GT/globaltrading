@@ -5,7 +5,7 @@
 | Field | Value |
 |---|---|
 | Document identifier | GT-SRS |
-| Revision | 0.10 |
+| Revision | 0.11 |
 | Status | For owner approval |
 | Business owner | Global Trading UAE |
 | Classification | Internal |
@@ -16,17 +16,19 @@
 This specification defines the functional, information, security, operational, and acceptance requirements for the Global Trading UAE platform. It establishes the first-release boundary and describes subsequent platform capabilities without implicitly including them in Version 1.
 
 ## 2. Confirmed First-Release Scope
-Version 1 shall include:
-1. The complete visitor-facing corporate and product website within the public-content scope.
-2. Secure, read-only integration with the published LUFLY catalog.
-3. Complete locally managed DEANTE catalog administration, including families, variants, technical data, media, documents, relationships, publication, quality checks, and validated import.
-4. A unified administration platform for the public website, both brands within their ownership boundaries, technical documents, inquiries, staff access, audit history, and integration oversight.
+Version 1 includes all functional systems described in the supplied workflow package, except inventory/warehouse stock management. The owner's explicit DEC-25 correction supersedes earlier narrower phase allocations:
+1. Complete English/LTR public website and multi-brand catalog, read-only authorized LUFLY integration, complete local DEANTE catalog/import, search/comparison and requirement lists.
+2. Website/staff requests, line review, quotation/PDF/proforma/final invoice distinctions, customer decisions, online payment after staff review, condition-based order confirmation, amendments and execution handoff.
+3. Project specification/Excel input, human-reviewed product matching/deviations, schedules, submittals, standard and verified-performance datasheets, drawings/revisions, approvals and PO validation.
+4. Source/quantity supply planning, production/procurement, configurable milestones, shipping/customs, order-related arrival/inspection, preparation/dispatch, approved partial deliveries and POD.
+5. Authorized account/guest commercial/project/payment/document/progress access, email/in-platform notifications, authenticated staff update links, unified administration, permission/approval controls, audit, operational reporting and reminders.
+6. Central Vacuum interactive 3D/component exploration, room/inlet/routing configuration, technically reviewed product recommendations and preliminary BOM/export/share.
 
-The public website and staff administration shall be English-only/LTR. Both light and dark visual modes are required; final visual specification remains pending. V1 uses **USD only** for prices and monetary amounts; this supersedes the previous AED-base/multi-currency/automatic-FX plan. Public prices remain tax-exclusive; brand price authority and quotation financial rules require agreement.
+**USD only** applies to current prices and amounts; earlier AED/FX plans are superseded. Public prices remain tax-exclusive; financial/provider/technical/source-service/security policies need agreement. Public and staff interfaces are English-only/LTR with light/dark modes; only direction-07 colors are visually approved.
 
-V1 includes general/product-linked requests with attachments, formal quotation preparation/issue and downloadable PDF, fixed issued revisions, scoped emailed guest review links, minimal customer registration/login, authorized request/quotation access and in-platform notifications. Authorized staff manually maintain permitted customer-visible progress and notify customers. Manufacturing/transport stages may apply; the proposed six illustrations, exact stages/granularity and staff email-update interaction are not yet approved.
+**Inventory exception:** INV-01–10 are V2. Assume no existing available warehouse stock in V1; no live balances, reservations, ledger posting, opening balance reset, transfer, stocktake or stock adjustment is included. Factory production ability is not warehouse availability. V1 order-related receipt/inspection/preparation/dispatch quantities remain execution records and do not create reusable warehouse stock. EXT-01 remains a separately approved future integration boundary. Current allocation is 75 V1, 10 V2 and 1 P5 requirements.
 
-No reliable Global stock feed exists. Catalog publication or factory production ability is not warehouse availability. Staff verify requested items' warehouse/sourcing situation before asking for payment, without live-stock claims or guaranteed dates. Inventory remains V2. The exact readiness checkpoint, partial-item handling and whether any payment collection is requested for V1 remain Q-43; cart, order confirmation, payment, procurement, warehouse execution and fulfillment implementation are not included automatically. Stage tracking is manual communication, not execution. Staff permission matrix, complete SRS approval and application implementation authorization remain pending.
+Reference stages and per-line/source/quantity progress are established; company-specific templates/permissions/visibility and financial rules remain pending. The seven reusable main delivery illustrations are a source-derived design recommendation, not approved/generated artwork or a final page design. [Current reference-scope reconciliation](../planning/v1-reference-scope-reconciliation.md) records source evidence, stage details and exceptions. Complete SRS approval and application implementation authorization remain pending.
 
 ## 3. Specification Structure
 | Section | Controlled document |
@@ -69,3 +71,4 @@ The owner's first-release scope, English-only public website, light/dark interfa
 | 0.8 | Confirmed AED/USD conversion, Global warehouse meaning of stock, V1 inquiry/staff confirmation without live stock claims, and V2 inventory allocation; response workflow detail pending |
 | 0.9 | Explicit V1 formal quotation/PDF and email guest-review extension; AED base and automatic USD rates; account-notification scope pending |
 | 0.10 | USD-only supersedes FX plan; minimal customer accounts/notifications and quotation PDF confirmed; manual visual progress/readiness recorded, stage/email/payment details pending |
+| 0.11 | Owner corrects scope to all reference workflows in V1 except inventory (V2), with zero opening availability; online payment and authenticated admin-page email updates confirmed; source stage/quantity reconciliation and 75/10/1 allocations |

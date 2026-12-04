@@ -1,7 +1,7 @@
 # Reference Register
 
 ## 1. Source Baseline
-The supplied reference package is stored under `DOCS/` on the repository's `main` branch, identified during requirements preparation at commit `4167622`. The current specification uses the owner's instructions as the authority for confirmed scope and data-ownership decisions. Supporting references do not independently authorize additional functionality.
+The supplied reference package is stored under `DOCS/` on the repository's `main` branch, identified during requirements preparation at commit `4167622`. The current specification uses the owner's instructions as the authority for confirmed scope and data-ownership decisions. Supporting references do not independently authorize additional functionality. The owner subsequently explicitly includes the original workflow package in V1 except inventory under DEC-25; the current release reconciliation records this authorization without treating example values as policy.
 
 | Source | Reference | Business purpose |
 |---|---|---|

@@ -7,6 +7,9 @@
 | Status | Capability decisions recorded; workflow parameters and complete SRS approval pending |
 | Precedence | Supersedes earlier currency/account/PDF decisions where explicitly stated below |
 
+## Subsequent Full Reference-Scope Correction
+[Current reference-scope reconciliation](v1-reference-scope-reconciliation.md) governs: all original workflow-package functions enter V1 except inventory (V2), with no existing available warehouse stock assumed. Online payment, source-defined line/source/quantity execution tracking and authenticated admin-page links from staff email are confirmed. Earlier narrow commercial/portal/execution limits and stage-granularity/payment-release questions below are historical and superseded. USD-only and PDF/account decisions remain effective.
+
 ## 1. Confirmed Decisions
 - All current platform prices and monetary amounts shall be in **USD only**. This replaces the previous AED-base/AED–USD display and automatic FX-service plan for the current release. No automatic FX provider or conversion workflow is required in V1. Public prices remain tax-exclusive; quotation tax/charge/discount calculation rules require separate agreement.
 - V1 includes a minimal customer account: registration/login, authorized access to the customer's requests and quotations, and in-platform notifications. Guest quotation review through scoped email links remains available without registration. Broader organization workspaces, orders, payments, and projects do not enter V1 merely through this account addition.

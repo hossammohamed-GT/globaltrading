@@ -6,7 +6,7 @@ The following models define system boundaries, information ownership, business t
 
 ![D-01: Platform Context](diagrams/01-platform-context.svg)
 
-The platform provides a common interface for customers and authorized staff. LUFLY is an external read-only source. Business records and persistent files remain under the applicable Global Trading ownership and access controls. Payment services belong to a subsequent commercial release.
+The platform provides a common interface for customers and authorized staff. LUFLY is an external read-only source. Business records and persistent files remain under the applicable Global Trading ownership and access controls. Online payment services are included in V1; provider/financial controls require approval.
 
 [Model](diagrams/01-platform-context.svg) · [Model source](diagrams/01-platform-context.mmd)
 
@@ -14,7 +14,7 @@ The platform provides a common interface for customers and authorized staff. LUF
 
 ![D-02: Customer-to-Delivery Journey](diagrams/02-customer-to-delivery.svg)
 
-The complete business journey connects discovery, requirement review, commercial and technical approval, confirmation, supply, accepted receipt, dispatch, and delivery evidence. This platform-wide model includes subsequent releases; V1 provides the public discovery, catalog, inquiry, and administration capabilities.
+The complete business journey connects discovery, requirement review, commercial and technical approval, confirmation, supply, accepted receipt, dispatch, and delivery evidence. DEC-25 includes the complete reference journey in V1 except inventory ledger/reservation/stock effects. Existing warehouse availability is assumed absent; receipt/inspection and delivery records remain V1 execution evidence.
 
 [Model](diagrams/02-customer-to-delivery.svg) · [Model source](diagrams/02-customer-to-delivery.mmd)
 
@@ -46,7 +46,7 @@ Original requirements remain traceable through candidate review, the product sch
 
 ![D-06: Mixed-Source Allocation](diagrams/06-mixed-supply-allocation.svg)
 
-The example allocates ten customer units between four warehouse units and six factory units. Two additional factory units are for future stock and do not increase customer demand. Additional units become available only after accepted receipt.
+This inventory-inclusive example contains a V2-only branch: the four warehouse units/reservation are disabled in V1 because existing available stock is assumed absent. V1 can split customer demand across factory/supplier/source quantities and track extra supply separately, without posting it into stock. Example quantities are illustrative. Inventory availability requires the future V2 module, not just the V1 arrival event.
 
 [Model](diagrams/06-mixed-supply-allocation.svg) · [Model source](diagrams/06-mixed-supply-allocation.mmd)
 

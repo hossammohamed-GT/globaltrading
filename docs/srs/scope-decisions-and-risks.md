@@ -4,27 +4,27 @@
 The platform connects Global Trading UAE's public presence and multi-brand catalog with commercial and operational capabilities. It shall preserve traceability from customer requirements to approved products, commercial terms, supply quantities, documentation, and delivery outcomes as those capabilities are released.
 
 ## 2. Confirmed Version 1 Boundary
+DEC-25 is the owner's explicit correction: all functional systems in the original workflow package enter V1 except inventory/warehouse stock management. This supersedes earlier narrow commercial, portal and execution exclusions.
+
 | Area | Included capability | Boundary |
 |---|---|---|
-| Public website | Company pages, brands, catalog, product families and variants, sectors and solutions, public project portfolios, technical library, and inquiries | Public project portfolios do not constitute internal operational project management |
-| LUFLY | Authorized published catalog integration, public presentation, source mapping, quality visibility, and integration oversight | Master data remains read-only; no direct source-database access or replication of unrelated source records |
-| DEANTE | Local brand and catalog management; categories, families, variants/SKUs, specifications, dimensions, materials, finishes, media, document associations, related products, publication, quality controls, and validated import | “Complete DEANTE” concerns catalog and content administration, not automatic inclusion of payment, procurement, or warehousing |
-| Unified administration | All included website and brand functions; content publication, technical-library revisions, inquiries, staff permissions, audit history, and role-based dashboards | LUFLY controls are limited to permitted local presentation and integration oversight; source master-data editing is prohibited |
-| Release controls | Static frontend deployment, secure Laravel/MySQL operation, environment separation, persistent-file protection, reviewed upgrades, backups, and health verification | Hosting capabilities and measurable service objectives require confirmation |
+| Website and products | Corporate/public portfolio/technical library, unified SKU catalogs, search/comparison/requirement lists, complete DEANTE management/import and authorized read-only LUFLY integration | LUFLY-owned master data is never edited; catalog presence is not warehouse stock |
+| Commercial and online payments | Website and staff-created requests, line review, offer/PDF/proforma/final invoice, customer decisions, provider payment, financial verification, condition-based confirmation, amendment and execution handoff | USD-only; financial/provider/approval policies remain pending; submission is not paid confirmation |
+| Projects and technical documents | Source files/requirements, human-reviewed matches/deviations, schedules, submittals, verified datasheets, drawings/revisions, approvals and customer PO validation | No invented technical equivalence or performance; professional terminology/rules require approval |
+| Supply and delivery | Factory/supplier/source-quantity allocations, production/procurement, configurable versioned milestones, shipping/customs, order-related receipt/inspection, preparation/dispatch, partial delivery/POD | Assume no existing available warehouse stock; receipt/dispatch records do not post inventory balances or reservations |
+| Customers, administration and reporting | Authorized account/guest access, decisions, commercial/project/payment/document/progress visibility, staff access/approval thresholds, audit, notifications/reminders and operational dashboards/reports | Scoped verified ownership; staff email opens authenticated admin update page; GET never mutates; no inventory reporting in V1 |
+| Central Vacuum | Interactive 3D exploration, component education, room/inlet/routing configuration, reviewable compatible-product recommendations and estimated BOM/export/share | Approved technical rules/assets, accessible alternatives; not automatically certified engineering |
+| Release quality | English/LTR public and staff interfaces, light/dark, approved palette only, accessible/responsive/performance-aware design, static frontend hosting and data-preserving Laravel/MySQL operation | Complete SRS and implementation authorization remain pending; no fixed layout or final artwork approval |
 
-Catalog import requirements IMP-01–03 and local product requirements CAT-01–07 are included in V1. Comparison and saved lists, CAT-08–09, remain in the subsequent commercial stage.
-
-## 3. Subsequent Capabilities
-| Allocation | Capability | Principal dependencies |
+## 3. Deferred Boundaries and Inventory Interface
+| Allocation | Capability | Boundary |
 |---|---|---|
-| P2 | Broader commercial requests and transaction capabilities, customer offer decisions, order confirmation, payments, proforma/final invoices; advanced comparison and saved lists. V1 quotation issue is separately approved under DEC-19. | Stable catalog identities, approved financial rules, permissions, reliable availability review |
-| P3 | Customer accounts and workspaces, private transaction visibility, document review, and notifications | Customer/organization ownership model and established transaction records |
-| P4 | Central Vacuum exploration, preliminary configuration, recommendations, and estimated BOM | Approved technical rules, compatible products, and suitable model assets |
-| P5 | External integrations and expanded automation | Named target systems, ownership rules, reconciliation, and approved contracts |
-| V2 — inventory | Global Trading warehouse/inventory system; detailed requirements remain to be agreed | Explicit owner allocation under DEC-18; trustworthy opening/source data, permissions, and inventory acceptance rules are prerequisites |
-| OPS | Internal project workflows, procurement, production, inbound logistics, and delivery execution | Release placement remains pending separately; these capabilities are not all allocated to V2 by the inventory decision |
+| V2 | INV-01–10: inventory/warehouse stock management | Warehouse/location hierarchy, ledger, reservations/releases/issues/transfers, stocktake/opening balances/adjustments, restricted stock, inventory units/barcodes, balance/aging/valuation/stock alerts are not V1 |
+| P5 | EXT-01: separately contracted future CRM/ERP/accounting integrations | No unspecified provider/integration or broader ERP is commissioned |
 
-V1 includes formal quotation preparation/issue/PDF, fixed revisions and scoped guest review links; minimal customer accounts/notifications; and staff-maintained customer-visible progress. USD-only supersedes AED-base/FX. The full organization/order/payment/project portal remains later. Manual manufacturing/transport progress is communication, not inventory/procurement/dispatch execution. Staff review readiness before requesting payment; the checkpoint, exact stages, email-update interaction and payment release scope remain pending. [Latest agreement](../planning/v1-customer-progress-agreement.md).
+All other existing functional requirements are V1 (75 of 86). P2/P3/P4/OPS labels in historical planning are superseded, not current release limits. Source stages and per-line/source/quantity progress are already described in VIS pp.7–8 and IMG pp.11–13; company-specific parameters remain open, not workflow release inclusion.
+
+Current available warehouse stock is assumed absent. Incoming/accepted-for-this-order/prepared/dispatched/delivered quantities are V1 execution records, not reusable stock balances or inventory reservations. The stock-split and inventory-update examples in the PDFs/diagrams are V2-only. Extra supply remains separately identified and does not become V1 saleable stock. The zero-opening-stock assumption is not an instruction to reset production data. [Current detailed reconciliation](../planning/v1-reference-scope-reconciliation.md).
 
 ## 4. Explicit Exclusions
 Unless approved through change control, the scope does not include:
@@ -58,7 +58,7 @@ Unless approved through change control, the scope does not include:
 | R-02 | Static product pages are not refreshed or indexed correctly | Outdated public information or poor discoverability | Approve indexing, rebuild, removal, and freshness policies |
 | R-03 | LUFLY API contract or identifiers change | Catalog gaps, duplicates, or broken references | Approve the source contract, mapping, error behavior, and compatibility tests |
 | R-04 | Concurrent reservations or duplicate dispatch | Overselling or incorrect stock | Enforce quantity integrity and test concurrency and retries |
-| R-05 | V1 is expanded implicitly into a full operational platform | Delayed delivery and uncontrolled dependencies | Apply the confirmed boundary and explicit change control |
+| R-05 | Explicitly expanded V1 exceeds available delivery/hosting capacity | Delayed delivery and uncontrolled dependencies | Plan the expanded reference scope explicitly, separate the V2 inventory interface and validate delivery/hosting/acceptance dependencies |
 | R-06 | Illustrative reference values are treated as policy | Incorrect commercial or engineering outcomes | Require financial and technical approval of operative values |
 | R-07 | Sensitive reference or project files are publicly accessible | Confidentiality breach | Classify, restrict, and review stored and published materials |
 | R-08 | Destructive migration or untested backup | Data loss or extended outage | Rehearse MySQL upgrades, recovery, and compatible rollback procedures |
@@ -84,7 +84,8 @@ A change request shall identify its origin, rationale, affected requirements, af
 | Inquiries with attachments | General and product-linked inquiry scope confirmed; upload/access/retention controls remain pending |
 | Staff role approach | Detailed role definition selected; actual permission matrix remains pending |
 | Display conventions, source-service parameters, and hosting capability | Pending |
-| Inventory release allocation | V2 confirmed; detailed scope pending. Other operational capabilities retain separate pending allocation |
-| Financial and engineering policies for subsequent capabilities | Pending |
+| Inventory release allocation | V2 confirmed; no existing available stock assumed in V1. Other reference-file operational workflows are V1 under DEC-25 |
+| Financial and engineering policies for included capabilities | Pending |
 | Measurable service and recovery objectives | Pending |
+| Complete reference workflow package except inventory | V1 confirmed under DEC-25; online payment and authenticated admin-page email updates included; detailed policies remain pending |
 | Complete SRS baseline and implementation authorization | Pending owner approval |

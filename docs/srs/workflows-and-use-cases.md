@@ -1,7 +1,7 @@
 # Workflows and Use Cases
 
-## Current V1 Quotation Boundary
-The owner explicitly includes formal quotation preparation, server calculation, approved commercial editing permissions, fixed issued revision and PDF, historical product/USD-amount snapshots, and emailed restricted platform review links usable without login. Existing state models and UC-04 describe broader platform behavior: V1 covers preparation, issue and permitted viewing only until customer decision scope is approved. Opening does not accept an offer. Binding accept/reject/change controls, order confirmation, payment, and fulfillment remain outside this extension. Minimal account registration/login/notifications and quotation PDF are now V1 under DEC-22/23. Staff-maintained customer progress is V1 communication under DEC-24; broader execution remains later. USD-only supersedes the AED/FX plan. Stages/granularity, email update interaction, readiness checkpoint and payment release scope remain Q-41/42/43.
+## Current V1 Reference Workflow Boundary
+DEC-25 supersedes earlier quotation-only/manual-communication-only limits. All source-defined commercial request/offer/customer-decision/online-payment/confirmation, project/technical, production/procurement/shipping/delivery, customer-access/notification and Central Vacuum journeys are V1 except inventory stock-management actions. Current available warehouse stock is assumed absent. INV-01–10 are V2; no V1 stock reservations, ledger postings or warehouse balances. Receiving/inspection, allocation-for-this-order, dispatch and delivery quantities are execution records, not reusable warehouse stock. Reference example numbers/dates/percentages are not policy. Staff update stages manually; email opens an authenticated authorized admin page and never changes state by GET. USD-only and fixed issued records remain required. Company-specific finance, security, technical and workflow parameters remain pending.
 
 ## 1. State Models
 States represent distinct business conditions. A state in one domain shall not implicitly satisfy a condition in another domain. Project activities may be optional, iterative, or parallel according to the approved process.
@@ -67,7 +67,7 @@ Project-level completion depends on its applicable requirements and obligations,
 
 **Exceptions:** Invalid fields prevent submission. An interrupted response after saving shall not require an unrecognized duplicate request. Mail failure does not remove the saved transaction.
 
-**Traceability:** ORD-01; NOT-01/02; Q-12/18. **Allocation:** P2, not V1 contact inquiry.
+**Traceability:** ORD-01; NOT-01/02; Q-12/18. **Allocation:** V1 under DEC-25; a submitted request is not a confirmed paid order.
 
 ### UC-03 — Create a Staff-Entered Request
 **Actor:** Authorized sales officer.
@@ -132,18 +132,18 @@ Project-level completion depends on its applicable requirements and obligations,
 ### UC-09 — Allocate Supply Sources
 **Actors:** Procurement officer, warehouse officer, applicable approver.
 
-**Main flow:** Read confirmed demand → check eligible available stock → reserve the stock portion → request production or procurement for the shortage → identify extra stock separately → apply a workflow-template version → assign owners and dates.
+**Main flow:** Read confirmed demand → split source/quantity allocations across applicable factory/supplier supply (zero existing warehouse availability in V1) → request production/procurement → identify any approved extra supply separately → apply a workflow-template version → assign owners and dates. Eligible stock checks/reservations are V2-only.
 
 **Outcome:** Each quantity has an identified purpose and source within approved demand.
 
-**Exceptions:** Conflicting reservations, supplier refusal, delay, or source changes require traceable replanning rather than silent replacement of prior allocations.
+**Exceptions:** Supplier refusal, delay, or source changes (and conflicting reservations only in V2) require traceable replanning rather than silent replacement of prior allocations.
 
 **Traceability:** INV-04/05; FUL-01–06.
 
 ### UC-10 — Receive and Inspect Goods
 **Actors:** Warehouse officer, inspector, applicable approver.
 
-**Main flow:** Link incoming documents → record arrival and count → classify accepted, rejected, and pending quantities → record discrepancies and evidence → approve eligible receipt → post the appropriate inventory and location effects and allocation where required.
+**Main flow:** Link incoming documents → record arrival and count → classify accepted, rejected, and pending quantities → record discrepancies and evidence → approve eligible order receipt and retain accepted/rejected/pending execution quantities. Inventory/location postings and stock reservations are V2-only; V1 does not create a reusable warehouse balance.
 
 **Outcome:** Rejected and pending quantities do not become available. Receipt does not constitute customer dispatch.
 
@@ -154,7 +154,7 @@ Project-level completion depends on its applicable requirements and obligations,
 ### UC-11 — Deliver Partially and Reconcile Outstanding Quantity
 **Actors:** Warehouse, delivery, sales or approver, customer.
 
-**Main flow:** Verify partial-delivery authority → confirm eligible allocation → pick and pack → prepare documents → issue once → dispatch → record accepted delivery quantities and required evidence → update delivered and outstanding quantities → notify authorized parties.
+**Main flow:** Verify partial-delivery authority → confirm eligible allocation → pick and pack → prepare documents → record order-quantity dispatch once (no V1 stock-ledger issue) → dispatch → record accepted delivery quantities and required evidence → update delivered and outstanding quantities → notify authorized parties.
 
 **Outcome:** Delivering four of ten units leaves six outstanding. Execution closes only when remaining obligations are resolved under policy.
 
@@ -163,6 +163,7 @@ Project-level completion depends on its applicable requirements and obligations,
 **Traceability:** FUL-08–10; CUS-04; NOT-02.
 
 ### UC-12 — Count, Transfer, or Correct Inventory
+**Allocation:** V2 only, not V1.
 **Actors:** Warehouse officer and applicable separate approver.
 
 **Main flow:** Define count scope and cut-off → compare physical and recorded quantities → explain discrepancies → approve → post traceable adjustment. A transfer separately records issue, transit, and receipt.
@@ -225,5 +226,9 @@ Project-level completion depends on its applicable requirements and obligations,
 **Traceability:** WEB-01–06; CAT-01–07; IMP-01–03; INT-01–04; DOC-01/02; ADM-01–03; NOT-01.
 
 
-## Current V1 Account and Manual Progress Journey
-A customer may register/sign in and access verified authorized requests/quotations, PDFs, permitted manually recorded progress and notifications; guest quotation viewing remains independent of registration. Staff review requested items' warehouse/sourcing situation before requesting payment. Authorized staff save a manual progress change with history, then customer email/account notifications are delivered/retried without repeating the change. The exact stages, item/quantity granularity, partial readiness, customer decisions and payment release boundary require Q-38/41/43; the staff email-update interaction requires Q-42. Opening an email/GET link never performs a change. This is not the later automated execution/warehouse/shipment journey illustrated elsewhere in the platform models.
+## Source-Defined Quantity Progress and Update Journey
+V1 tracks the product line and applicable factory/supplier source/quantity allocations, shipments and delivered/remaining quantities. Source templates include factory steps (requested, started, in production, completed, QC, ready), supplier steps (PO, confirmation, packing, ready), and route steps (documents, departure, sea transit, arrival, customs, local transport, receipt). They are not one mandatory fixed linear order status. Global template changes do not rewrite existing execution records. Record-specific approved changes retain history.
+
+Staff verify source/lead time and USD commercial terms before final offer and online payment. Customer decision/payment/confirmation guards are distinct; a browser payment return or opened quotation is not settlement. Authorized staff email links open the relevant admin page, requiring authentication and permission before an explicit save. Persist changes before notifying the permitted customer/team; retry delivery without duplicating the transition. Partial delivery follows authorization, tracks remaining quantities and retains POD evidence.
+
+Inventory effects in UC-09/10/11/12 and diagrams remain V2 only. V1 may record order-related arrival/inspection/preparation/dispatch without ledger posting, stock reservation or fictitious stock issue. The current planning assumption is zero opening available stock, not a reset of any production data.

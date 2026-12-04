@@ -47,7 +47,7 @@ Field lengths, mandatory-entry stages, retention periods, and deletion behavior 
 - Approved privacy and terms content.
 - Appropriate not-found, unavailable-service, restricted-access, and invalid-link states.
 
-Comparison, saved lists, quotation-request lists, transactional customer accounts, and the interactive Central Vacuum configurator follow their allocated subsequent stages.
+V1 also includes comparison, saved/requirement lists, SKU/quantity requests, quotation/customer decision and online payment pages, authorized account/project/order/document/progress views, scoped guest review/tracking and the interactive Central Vacuum experience. Authentication and public indexing depend on classification; private pages are not public catalog content.
 
 ## 3. Unified Administration — V1
 | Workspace | Required management capabilities |
@@ -63,7 +63,7 @@ Comparison, saved lists, quotation-request lists, transactional customer account
 | Staff and security | Users, roles, permissions, authorized configuration, and audit access |
 | Dashboard | Role-appropriate summary of V1 content, both catalogs, quality issues, inquiries, document tasks, and LUFLY integration state |
 
-The V1 dashboard shall not present unimplemented warehouse balances, fulfillment milestones, or payment figures as authoritative operational data.
+V1 dashboards include permitted commercial/payment/project/supply/delivery data, pending actions and notifications. They shall not present warehouse balances, reservations, stock aging/valuation or source example KPI values as implemented inventory data.
 
 ## 4. Subsequent Administration Areas
 | Area | Principal capabilities |
@@ -103,5 +103,8 @@ Every applicable screen shall define loading, empty, error, partial-data, and ac
 ## V1 Quotation Extension Screens and Evidence
 - Staff quotation draft/line review, authorized commercial changes, mandatory-input validation, issue/revision history, proposed PDF output, and mail delivery outcomes within the approved quotation boundary.
 - Guest platform page showing only the quotation revision and files permitted by its scoped link; no login required. Invalid, expired, or revoked links do not expose protected details. Internal notes/costs and other customers' records are excluded.
-- Issued product/amount/FX context remains fixed despite later catalog or rate changes. Quotation PDF is not a proforma/final invoice.
-- Customer registration/login and authenticated notifications are V1; secure request linking/verification and visibility details remain Q-39. Manual customer progress needs staff stage/history controls and a permitted customer view under Q-41/42/43. USD is the only current monetary currency. No fixed page layout or account design is approved by listing these capabilities.
+- Issued product/USD-amount context remains fixed despite later catalog or pricing changes. Quotation PDF is not a proforma/final invoice.
+- Customer registration/login and authenticated notifications are V1; secure request linking/verification and visibility details remain Q-39. Full source-defined supply/delivery execution needs staff allocation/template/milestone/shipment/inspection/preparation/partial-delivery/POD controls and permitted customer views. Progress granularity follows the line/source/quantity allocation, not one forced whole-order status. Staff emails open authenticated admin update pages. USD is the only current monetary currency. No fixed page layout or account design is approved by listing these capabilities.
+
+## V1 Operational Interfaces — DEC-25
+Administration includes staff-entered commercial requests, pricing/approval, quotation/proforma/final invoice issue, payment reconciliation, confirmation/amendments, project requirement import/matching/review/schedules, Technical Submittals, verified-performance datasheets, drawing/PO revisions/approval, source/quantity allocation, versioned templates, production/procurement, shipping/customs, order-related receipt/inspection, packing/dispatch, authorized partial delivery/POD, operational reports and staff notification tasks. No warehouse ledger/reservation/location/stocktake/adjustment screens are V1. Central Vacuum exploration/configuration/recommendation/BOM outputs require approved technical data and accessible alternatives. This catalog grants no fixed layout or final artwork approval.

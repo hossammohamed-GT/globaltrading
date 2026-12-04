@@ -53,6 +53,9 @@ No requirement authorizes transfer of source user accounts, passwords, customer 
 | C-09 | PROF p.31 contains historical contact and domain details | Use the owner-confirmed production hosts; obtain current publication details | Q-32 |
 | C-10 | Logo and process illustrations use different visual treatments | Require a separate approved brand and interface standard | Q-32 |
 | C-11 | Source SKU uniqueness is defined within LUFLY, while Global Trading is multi-brand | Define stable source identity and cross-brand code handling | Q-09 |
-| C-12 | Earlier scope allocation left V1 boundaries open | Resolved by the owner: V1 includes the public site, LUFLY integration, complete DEANTE catalog, and unified administration; OPS release placement remains open | DEC-10; Q-05 |
+| C-12 | Earlier scope allocation left V1 boundaries open | Superseded by explicit DEC-25: all original workflow-package functions enter V1 except inventory (V2); online payment included; assume no existing available warehouse stock | DEC-25; Q-05 |
 
 Unresolved items shall be approved by the appropriate business or technical authority and propagated to affected requirements and acceptance criteria.
+
+## Current Release Reconciliation
+The owner explicitly includes all original workflow-package functions in V1 except inventory. See [source-by-source stage/quantity and release reconciliation](../planning/v1-reference-scope-reconciliation.md). VIS pp.7–8 and IMG pp.11–13 establish configurable source workflows and per-line/source/quantity tracking; the zero-opening-stock exception disables stock allocation/posting, not production/shipping/delivery records. Authenticated admin-page update links are confirmed; online payment follows staff review/offer/customer decision under approved financial terms. The earlier long chat message is not available verbatim in the current retained context and is not newly quoted. No company-policy values are inferred from examples.

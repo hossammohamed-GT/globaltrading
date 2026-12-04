@@ -6,6 +6,9 @@
 | Authority | Project owner |
 | Status | Capability extension confirmed; business/security details and complete SRS approval pending |
 
+## Subsequent Full Reference-Scope Correction
+[Current reference-scope reconciliation](v1-reference-scope-reconciliation.md) governs: all original workflow-package functions enter V1 except inventory (V2), with no existing available warehouse stock assumed. Online payment, source-defined line/source/quantity execution tracking and authenticated admin-page links from staff email are confirmed. Earlier narrow commercial/portal/execution limits and stage-granularity/payment-release questions below are historical and superseded. USD-only and PDF/account decisions remain effective.
+
 ## Subsequent Owner Decisions
 The [current customer/progress agreement](v1-customer-progress-agreement.md) supersedes the earlier currency/account/PDF allocation below: V1 is USD-only without an FX service; minimal customer accounts/notifications and quotation PDF are included. Manual customer-visible progress is added with stage/email/readiness details pending. The historical boundary below does not override those later decisions.
 

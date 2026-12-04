@@ -6,6 +6,9 @@
 | Scope | V1 website, catalogs, public commercial display, inquiries, and integration oversight |
 | Governing decisions | DEC-15; Q-19/27; [V1 agreement](v1-agreement.md) |
 
+## Current Scope Supersession — DEC-25
+This matrix remains unapproved and is not yet complete for the expanded V1. Earlier five-bundle/narrow-quotation exclusions do not limit current scope. The full reference-defined commercial/payment, project/technical, procurement/production/shipping/delivery, customer/notification/reporting and Central Vacuum capabilities require a detailed action/approval matrix. Inventory roles/actions remain V2. Proposed additional responsibility domains include Sales/Commercial, Finance/Payment, Technical/Project Review, Procurement/Production, Logistics/Delivery and Customer Access; names, combinations, thresholds and separation require owner approval. Staff email links open normal authenticated authorized admin actions, not privileged email commands.
+
 ## 1. Permission Bundles, Not Required Headcount
 These are proposed responsibility bundles, not five required employees, created accounts, or approved job titles. An individual may hold more than one approved bundle. Whether editing and publication require different people remains an owner decision. Deny ungranted actions by default; hiding a button is not authorization.
 
