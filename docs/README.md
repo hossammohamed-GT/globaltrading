@@ -44,3 +44,4 @@ Formal specification documents and diagram annotations use English. Application 
 - [Direction 08 — Standalone PDF Review](design/Global-Trading-Direction-08-Signature-Balance.pdf)
 
 - [Homepage Frontend-First Experience Brief](planning/homepage-experience-brief.md) — requested static-data homepage stage, reference fidelity, asset needs and pending storyboard decisions.
+- [Homepage Cinematic Entry and Connected Scroll Proposal](planning/homepage-cinematic-storyboard.md) — Lando-inspired logo-entry brief, proposed homepage scenes, motion/scroll relationships and review gates.

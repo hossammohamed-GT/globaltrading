@@ -42,3 +42,6 @@ AI-generated images may support exploratory art direction but are not manufactur
 - Available authorized product/project imagery and any existing 3D models/video; whether missing production assets will initially be clearly identified placeholders or supplied before final-quality review.
 
 The full homepage composition, motion engine, 3D requirement, asset commissions, performance targets and final implementation acceptance are not approved by this planning record.
+
+## 7. Subsequent Cinematic Entry Brief
+The owner specifically selects Lando Norris as the cinematic logo-entry reference, with a preference for an even more cinematic result if feasible. [Proposed entry and connected homepage storyboard](homepage-cinematic-storyboard.md) separates this confirmed ambition from proposed scene/timing/scroll choices. Active Theory remains the continuity reference. The owner permits component reuse; source licenses/permissions and attribution must still be respected. No application code or animation-engine selection is introduced by recording this proposal.
