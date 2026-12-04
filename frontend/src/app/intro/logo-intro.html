@@ -1,14 +1,40 @@
 <div class="intro-backdrop" #backdrop aria-hidden="true">
-  <div class="ambient-light"></div>
-  <div class="opening-coordinate"><span></span> GLOBAL TRADING / UAE</div>
-  <div class="intro-caption" #caption>
-    <span class="caption-rule"></span>
-    <p>Built on trust.</p>
-    <span class="caption-detail">A world of possibility.</span>
+  <div class="ambient-light" #ambient></div>
+  <svg class="orbital-field" viewBox="0 0 1200 900" fill="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="intro-orbit-light" x1="80" y1="650" x2="1050" y2="150" gradientUnits="userSpaceOnUse">
+        <stop stop-color="var(--accent)" stop-opacity="0"/>
+        <stop offset=".5" stop-color="var(--secondary)" stop-opacity=".65"/>
+        <stop offset="1" stop-color="var(--accent)" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <ellipse #orbit cx="600" cy="420" rx="500" ry="215" transform="rotate(-27 600 420)"
+      stroke="url(#intro-orbit-light)" stroke-width=".7" pathLength="1" />
+  </svg>
+
+  <div class="opening-coordinate"><span class="live-dot"></span><span>GLOBAL TRADING<span class="coordinate-sub">UNITED ARAB EMIRATES</span></span></div>
+
+  <div class="identity-type" #identity>
+    <span class="identity-word">
+      @for (letter of globalLetters; track $index) {<span class="letter">{{ letter }}</span>}
+    </span>
+    <span class="identity-word trading-word">
+      @for (letter of tradingLetters; track $index) {<span class="letter">{{ letter }}</span>}
+    </span>
   </div>
-  <span class="edition">A NEW PERSPECTIVE / 01</span>
+  <div class="identity-caption" #caption><span></span> MATERIALS. CONNECTIONS. POSSIBILITIES.</div>
+
+</div>
+<div class="sequence-console" aria-hidden="true" #console>
+    <div class="console-meta"><span>INTRO SEQUENCE</span><span #phase>01 / FORM</span></div>
+    <div class="console-readout"><span class="sequence-number" #counter>000</span><span class="sequence-percent">%</span></div>
+    <div class="sequence-track"><span #track></span></div>
+    <div class="console-foot"><span>A NEW PERSPECTIVE</span><span>GT / UAE</span></div>
 </div>
 <div class="logo-flight" #flight aria-hidden="true">
+  <span class="logo-facet facet-one" #facetOne></span>
+  <span class="logo-facet facet-two" #facetTwo></span>
+  <span class="logo-facet facet-three" #facetThree></span>
   <img #mark src="/brand/global-trading.webp" alt="" width="840" height="730" fetchpriority="high">
   <span class="logo-light"><span class="light-pass" #flare></span></span>
 </div>

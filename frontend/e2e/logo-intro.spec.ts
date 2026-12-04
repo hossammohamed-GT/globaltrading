@@ -18,7 +18,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
         const flight = el.querySelector('.logo-flight') as HTMLElement;
         const dock = flight.getAnimations()[0];
         dock.pause();
-        dock.currentTime = 2899;
+        dock.currentTime = Number(dock.effect!.getComputedTiming().endTime) - 1;
         const actual = flight.getBoundingClientRect();
         const target = document.querySelector('.brand-mark')!.getBoundingClientRect();
         return { x: Math.abs(actual.left - target.left), y: Math.abs(actual.top - target.top), width: Math.abs(actual.width - target.width) };
@@ -116,4 +116,35 @@ test('320px layout and keyboard skip-to-content', async ({ page }) => {
   await page.keyboard.press('Enter');
   await expect(page.locator('app-logo-intro')).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test('identity letters and percent are driven by the actual sequence, then stop', async ({ page }) => {
+  await page.goto('/');
+  const opening = page.locator('app-logo-intro');
+  await expect(opening.locator('.letter')).toHaveCount(13);
+  await expect(opening.locator('.console-meta')).toContainText('INTRO SEQUENCE');
+  // Pause only the master clock: the readout must follow it, not an independent fake increment.
+  await opening.locator('.logo-flight').evaluate(el => {
+    const clock = el.getAnimations()[0];
+    clock.pause();
+    clock.currentTime = 2000;
+  });
+  await expect(opening.locator('.sequence-number')).toHaveText('050');
+  await expect(opening.locator('.console-meta')).toContainText('02 / IDENTITY');
+  await page.waitForTimeout(200);
+  await expect(opening.locator('.sequence-number')).toHaveText('050');
+  await opening.locator('.logo-flight').evaluate(el => el.getAnimations()[0].finish());
+  await expect(opening.locator('.sequence-number')).toHaveText('100');
+  await expect(opening).toHaveCount(0);
+  await page.waitForTimeout(1000);
+  expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
+});
+
+test('skip cancels the expanded sequence and no animations remain', async ({ page }) => {
+  await page.goto('/');
+  await page.waitForTimeout(700);
+  await page.getByRole('button', { name: 'Skip intro' }).click();
+  await expect(page.locator('.sequence-console')).toHaveCount(0);
+  await page.waitForTimeout(1000);
+  expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
 });

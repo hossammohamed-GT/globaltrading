@@ -1,18 +1,46 @@
 :host { position: fixed; inset: 0; z-index: 5; pointer-events: none; }
 .intro-backdrop { position: absolute; inset: 0; background: var(--bg); overflow: hidden; }
-.ambient-light { position: absolute; width: min(100vw, 960px); aspect-ratio: 1; top: 44%; left: 50%; transform: translate(-50%, -50%); background: radial-gradient(ellipse, var(--art) 0%, transparent 64%); opacity: .6; }
-.opening-coordinate { position: absolute; left: clamp(24px, 4vw, 72px); top: 39px; display: flex; align-items: center; gap: 11px; font: 10px/1.5 var(--font); letter-spacing: .16em; color: var(--muted); }
-.opening-coordinate span { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
-.logo-flight { position: fixed; width: clamp(210px, 26vw, 310px); left: 50%; top: 43%; transform: translate(-50%, -50%); transform-origin: 0 0; opacity: 0; contain: layout style; }
-.logo-flight img { display: block; width: 100%; height: auto; }
-.logo-light { position: absolute; inset: 0; mask-image: url("/brand/global-trading.webp"); mask-size: 100% 100%; mask-repeat: no-repeat; pointer-events: none; }
-.light-pass { position: absolute; inset: -15%; background: linear-gradient(110deg, transparent 25%, var(--glint) 49%, transparent 70%); opacity: 0; pointer-events: none; }
-.intro-caption { position: absolute; top: calc(43% + clamp(110px, 13vw, 154px)); left: 0; right: 0; text-align: center; opacity: 0; }
-.caption-rule { display: block; height: 1px; width: 32px; margin: 0 auto 22px; background: var(--line); }
-.intro-caption p { margin: 0 0 10px; color: var(--text); font-weight: 400; font-size: 20px; letter-spacing: -.03em; }
-.caption-detail { color: var(--muted); font-size: 10px; letter-spacing: .2em; text-transform: uppercase; }
-.edition { position: absolute; left: clamp(24px, 4vw, 72px); bottom: 35px; color: var(--muted); font-size: 9px; letter-spacing: .16em; }
+.ambient-light { position: absolute; width: min(130vw, 1400px); aspect-ratio: 1.4; top: 35%; left: 50%; transform: translate(-50%, -50%); background: radial-gradient(ellipse, var(--art), transparent 64%); opacity: 0; }
+.orbital-field { position: absolute; width: min(110vw, 1500px); height: min(110vw, 1125px); left: 50%; top: 36%; transform: translate(-50%, -50%); opacity: .65; }
+.orbital-field ellipse { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.opening-coordinate { position: absolute; left: clamp(24px, 4vw, 72px); top: 37px; display: flex; align-items: flex-start; gap: 12px; color: var(--text); font-size: 9px; line-height: 1.5; letter-spacing: .17em; }
+.live-dot { margin-top: 4px; width: 4px; height: 4px; border-radius: 50%; background: var(--accent); }
+.coordinate-sub { display: block; margin-top: 6px; color: var(--muted); font-size: 8px; letter-spacing: .13em; }
+.logo-flight { position: fixed; width: clamp(220px, 25vw, 340px); aspect-ratio: 840 / 730; left: 50%; top: 36%; transform: translate(-50%, -50%); transform-origin: 0 0; opacity: 0; contain: layout style; }
+.logo-flight img { display: block; width: 100%; height: auto; opacity: 0; }
+.logo-facet { position: absolute; inset: 0; background: url('/brand/global-trading.webp') center / 100% 100% no-repeat; opacity: 0; }
+.facet-one { clip-path: polygon(0 0, 38% 0, 28% 85%, 0 85%); }
+.facet-two { clip-path: polygon(38% 0, 72% 0, 62% 85%, 28% 85%); }
+.facet-three { clip-path: polygon(72% 0, 100% 0, 100% 85%, 62% 85%); }
+.logo-light { position: absolute; inset: 0; mask: url('/brand/global-trading.webp') center / 100% 100% no-repeat; pointer-events: none; clip-path: inset(0 0 15% 0); }
+.light-pass { position: absolute; inset: -15%; background: linear-gradient(110deg, transparent 35%, var(--glint) 49%, transparent 63%); opacity: 0; }
+.identity-type { position: absolute; top: calc(36% + clamp(105px, 12vw, 163px)); left: 0; right: 0; display: flex; justify-content: center; gap: .22em; color: var(--text); font-size: clamp(48px, 7.5vw, 116px); font-weight: 400; line-height: 1.1; letter-spacing: -.075em; white-space: nowrap; }
+.identity-word { display: inline-flex; overflow: clip; padding: .04em .08em .1em .02em; }
+.trading-word { color: var(--accent); }
+.letter { display: inline-block; transform: translateY(120%); opacity: 0; }
+.identity-caption { position: absolute; top: calc(36% + clamp(105px, 12vw, 163px) + clamp(74px, 10vw, 150px)); left: 0; right: 0; display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 8px; letter-spacing: .2em; color: var(--muted); opacity: 0; }
+.identity-caption > span { display: inline-block; width: 24px; height: 1px; background: var(--line); }
+.sequence-console { position: absolute; left: clamp(24px, 4vw, 72px); bottom: 35px; width: clamp(230px, 28vw, 410px); color: var(--text); }
+.console-meta, .console-foot { display: flex; justify-content: space-between; gap: 15px; font-size: 8px; letter-spacing: .14em; color: var(--muted); }
+.console-readout { display: flex; align-items: baseline; gap: 8px; margin: 7px 0 14px; }
+.sequence-number { font-size: clamp(54px, 6vw, 86px); font-weight: 400; letter-spacing: -.075em; line-height: 1; font-variant-numeric: tabular-nums; }
+.sequence-percent { color: var(--accent); font-size: 16px; font-weight: 400; }
+.sequence-track { height: 1px; background: var(--line); overflow: hidden; }
+.sequence-track > span { display: block; height: 100%; background: var(--accent); transform-origin: left; transform: scaleX(0); }
+.console-foot { margin-top: 12px; font-size: 7px; }
 .skip-intro { position: fixed; right: clamp(24px, 4vw, 72px); bottom: 22px; pointer-events: auto; display: flex; align-items: center; gap: 28px; padding: 14px 0 14px 15px; color: var(--text); background: none; border: 0; font-size: 12px; cursor: pointer; }
 .skip-intro span { color: var(--accent); font-size: 17px; }
-@media (max-width: 600px) { .opening-coordinate { top: 33px; max-width: 130px; font-size: 8px; line-height: 1.8; }.edition { max-width: 130px; font-size: 8px; }.intro-caption p { font-size: 18px; } }
+@media (max-width: 600px) {
+  .opening-coordinate { top: 31px; font-size: 8px; letter-spacing: .1em; }.coordinate-sub { font-size: 7px; }
+  .logo-flight { width: 220px; top: 32%; }.ambient-light, .orbital-field { top: 32%; }.orbital-field { width: 190vw; height: 143vw; }
+  .identity-type { top: calc(32% + 106px); flex-direction: column; align-items: center; gap: 0; font-size: clamp(46px, 14vw, 64px); line-height: .95; }
+  .identity-word { padding-bottom: .12em; }.identity-caption { top: calc(32% + 242px); font-size: 6px; letter-spacing: .12em; gap: 8px; }
+  .identity-caption > span { width: 16px; }.sequence-console { width: calc(100% - 48px); bottom: 91px; }.console-meta { font-size: 7px; }.console-readout { margin: 9px 0 12px; }.sequence-number { font-size: 56px; }.console-foot { font-size: 6px; }
+}
+@media (max-height: 650px) and (min-width: 601px) {
+  .logo-flight { width: 190px; top: 35%; }.identity-type { top: calc(35% + 90px); font-size: 52px; }.identity-caption { top: calc(35% + 170px); }.sequence-number { font-size: 42px; }.sequence-console { bottom: 27px; width: 230px; }
+}
+@media (max-height: 700px) and (max-width: 600px) {
+  .logo-flight { width: 170px; top: 29%; }.identity-type { top: calc(29% + 78px); font-size: 41px; }.identity-caption { top: calc(29% + 184px); }.sequence-console { bottom: 72px; }.sequence-number { font-size: 40px; }.console-foot { display: none; }
+}
 @media (prefers-reduced-motion: reduce) { :host { display: none; } }
