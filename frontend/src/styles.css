@@ -44,3 +44,16 @@ button { font: inherit; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; } }
 
 :root[data-effects="minimal"] .glass { backdrop-filter: none; background: var(--surface); }
+
+/* Shared homepage primitives. */
+a, button, input, select, textarea { touch-action: manipulation; }
+.section-pad { padding: clamp(65px,8vw,132px) clamp(24px,5vw,90px); }
+.eyebrow { font-size: 9px; font-weight: 400; letter-spacing: .17em; line-height: 1.7; color: var(--muted); margin: 0; }
+.body-copy { color: var(--muted); font-size: 14px; line-height: 1.95; font-weight: 400; }
+.text-link { display: inline-flex; align-items: center; justify-content: space-between; gap: 35px; min-height: 44px; padding: 10px 0; text-decoration: none; border-bottom: 1px solid var(--line); color: var(--text); font-size: 12px; }
+.text-link > span { color: var(--accent); font-size: 20px; }
+.solid-button { display: inline-flex; justify-content: space-between; align-items: center; gap: 28px; min-height: 50px; padding: 14px 23px; border: 1px solid var(--accent); border-radius: 30px; background: var(--accent); color: var(--on); text-decoration: none; font-size: 12px; cursor: pointer; }
+.solid-button > span { font-size: 19px; }
+section[id], main[id] { scroll-margin-top: 112px; }
+body:has(dialog[open]) { overflow: hidden; }
+@media (max-width: 760px) { section[id], main[id] { scroll-margin-top: 96px; } }

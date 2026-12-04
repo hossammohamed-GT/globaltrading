@@ -1,0 +1,17 @@
+<section id="project" class="project section-pad" aria-labelledby="project-title">
+  <div class="project-top"><p class="eyebrow">06 / FROM POSSIBILITY TO PROJECT</p><span>LET'S FIND YOUR STARTING POINT.</span></div>
+  <div class="project-layout"><div class="project-copy"><h2 id="project-title">Your next space.<br><em>Our next conversation.</em></h2><p class="body-copy">An idea, a material palette or a project taking shape.<br>Bring the details together in your project brief.</p><button type="button" class="solid-button" (click)="openBrief()">Prepare a project brief <span aria-hidden="true">↗</span></button><p class="local-note">Prototype tool: download a draft to your device. Nothing is sent.</p></div><div class="project-art"><app-architectural-mark /><span>FORMING CONNECTIONS / GLOBAL TRADING</span></div></div>
+</section>
+<dialog #brief class="brief-dialog" aria-labelledby="brief-title" aria-describedby="brief-disclosure">
+  <button type="button" class="dialog-close" (click)="close()" aria-label="Close project brief">×</button>
+  <p class="eyebrow">YOUR STARTING POINT</p><h2 id="brief-title">A space worth<br>thinking about.</h2>
+  <p id="brief-disclosure" class="brief-disclosure">This prototype creates a text draft on your device. It does not send an inquiry, store your information or contact Global Trading.</p>
+  @if (inspiration()) {<p class="chosen-concept">Concept inspiration: <strong>{{ inspiration() }}</strong></p>}
+  <form (submit)="download($event)">
+    <label for="project-name">Project name <span>(required)</span></label><input id="project-name" name="project" required maxlength="120" placeholder="A name for your next space" autocomplete="off">
+    <label for="project-type">Project type</label><select id="project-type" name="type"><option>Residential</option><option>Commercial</option><option>Hospitality</option><option>Other / exploring</option></select>
+    <label for="project-requirements">What do you have in mind? <span>(optional)</span></label><textarea id="project-requirements" name="requirements" rows="4" maxlength="2000" placeholder="Spaces, materials, fittings or questions you'd like to explore"></textarea>
+    <button type="submit" class="solid-button">Download brief draft <span aria-hidden="true">↓</span></button>
+    @if (downloaded()) {<p class="download-status" role="status">Your draft download has started. It has not been sent to Global Trading.</p>}
+  </form>
+</dialog>

@@ -1,0 +1,20 @@
+<section id="brands" class="brands section-pad" aria-labelledby="brands-title">
+  <div class="brand-introduction"><p class="eyebrow">04 / DISTINCT PERSPECTIVES</p><h2 id="brands-title">Two names.<br>More possibilities.</h2><p class="body-copy">Discover LUFLY and DEANTE within the Global Trading portfolio. Different collections, connected by a considered approach to your space.</p></div>
+  <div class="brand-stage">
+    <div class="brand-visual">
+      <img class="lufly-setting" [class.is-active]="selected() === 'LUFLY'" src="/images/architectural-scene.webp" width="1376" height="768" alt="Concept architectural setting for brand discovery, not a LUFLY product photograph" loading="lazy" decoding="async" [attr.aria-hidden]="selected() !== 'LUFLY' ? true : null">
+      <img class="deante-setting" [class.is-active]="selected() === 'DEANTE'" src="/images/shower-scene.webp" width="928" height="1152" alt="Concept shower setting for brand discovery, not a DEANTE product photograph" loading="lazy" decoding="async" [attr.aria-hidden]="selected() !== 'DEANTE' ? true : null">
+      <div class="brand-shade"></div><span class="brand-scene-label">A GLOBAL TRADING PERSPECTIVE</span><span class="brand-display" aria-hidden="true">{{ selected() }}</span><span class="brand-image-note">CONCEPT SETTING / NOT MANUFACTURER IMAGERY</span>
+    </div>
+    <div class="brand-editorial">
+      <p class="eyebrow">EXPLORE THE BRANDS</p>
+      <div class="brand-options" role="group" aria-label="Choose a brand to preview">
+        <button type="button" [attr.aria-pressed]="selected() === 'LUFLY'" (click)="selected.set('LUFLY')"><span>01</span>LUFLY<span aria-hidden="true">↗</span></button>
+        <button type="button" [attr.aria-pressed]="selected() === 'DEANTE'" (click)="selected.set('DEANTE')"><span>02</span>DEANTE<span aria-hidden="true">↗</span></button>
+      </div>
+      <div class="brand-description" aria-live="polite"><span class="brand-active-label">{{ selected() }} / BRAND PREVIEW</span><h3>{{ selected() === 'LUFLY' ? 'A fresh point of view.' : 'Make room for the everyday.' }}</h3><p class="body-copy">A dedicated {{ selected() }} collection is part of the planned experience. For now, explore our unbranded concept selection below.</p></div>
+      <a href="#selection" class="text-link">Explore the concept selection <span aria-hidden="true">↗</span></a>
+      <p class="prototype-note">Brand catalog data and approved manufacturer photography will be connected in a later stage.</p>
+    </div>
+  </div>
+</section>

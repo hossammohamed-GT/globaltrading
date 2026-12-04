@@ -1,0 +1,19 @@
+<section id="selection" class="selection section-pad" aria-labelledby="selection-title">
+  <div class="selection-heading"><div><p class="eyebrow">05 / A CONSIDERED SELECTION</p><h2 id="selection-title">Find what<br><em>speaks to you.</em></h2></div><p class="body-copy">Explore a few starting points.<br>Then make the conversation your own.</p></div>
+  <div class="selection-toolbar"><div class="filters" role="group" aria-label="Filter concept selection">@for (filter of categories; track filter) {<button type="button" (click)="category.set(filter)" [attr.aria-pressed]="category() === filter">{{ filter }}</button>}</div><span class="result-count" role="status">{{ filtered().length }} {{ filtered().length === 1 ? 'concept' : 'concepts' }}</span></div>
+  <div class="product-grid">
+    @for (item of filtered(); track item.id) {
+      <button type="button" class="product-card" (click)="preview(item)" [attr.aria-label]="'View concept: ' + item.name">
+        <span class="product-image"><img [src]="'/images/' + item.image + '.webp'" [alt]="item.alt" width="928" height="1152" loading="lazy" decoding="async"><span class="concept-tag">CONCEPT STUDY</span><span class="product-open" aria-hidden="true">↗</span></span>
+        <span class="product-meta"><span>{{ item.category }} / {{ item.id.replace('concept-', '') }}</span><span>EXPLORE</span></span><span class="product-title">{{ item.name }}</span>
+      </button>
+    }
+  </div>
+  <p class="selection-disclaimer">Unbranded visual concepts, not live catalog products. Specifications, pricing and sourcing are subject to staff review.</p>
+</section>
+<dialog #conceptDialog class="concept-dialog" aria-labelledby="concept-dialog-title">
+  <button type="button" class="dialog-close" (click)="close()" aria-label="Close concept preview">×</button>
+  @if (selected(); as item) {
+    <div class="concept-dialog-layout"><img class="dialog-concept-image" [src]="'/images/' + item.image + '.webp'" [alt]="item.alt" width="928" height="1152"><div class="dialog-concept-copy"><p class="eyebrow">{{ item.category }} / CONCEPT STUDY</p><h2 id="concept-dialog-title">{{ item.name }}</h2><p class="body-copy">{{ item.description }}</p><p class="concept-warning">AI-generated, unbranded imagery. No manufacturer affiliation, technical performance, price or warehouse availability is represented.</p><button type="button" class="solid-button" (click)="addToBrief()">Use as project inspiration <span aria-hidden="true">↗</span></button></div></div>
+  }
+</dialog>

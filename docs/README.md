@@ -47,3 +47,6 @@ Formal specification documents and diagram annotations use English. Application 
 - [Homepage Cinematic Entry and Connected Scroll Proposal](planning/homepage-cinematic-storyboard.md) — Lando-inspired logo-entry brief, proposed homepage scenes, motion/scroll relationships and review gates.
 
 - [Opening Logo Prototype — Implementation and Verification](architecture/logo-introduction-prototype.md) — authorized first step only; static Angular build, light/dark, bounded motion and resilience tests.
+
+- [Complete Homepage Prototype — Experience and Verification](architecture/homepage-prototype.md) — owner-authorized architectural-to-product journey, brand discovery, local project draft and static-production boundary.
+- [Homepage Concept Asset Register](design/homepage-asset-register.md) — generated imagery, optimized renditions and truthful representation limits.

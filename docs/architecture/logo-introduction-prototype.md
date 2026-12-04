@@ -1,5 +1,7 @@
 # Logo Introduction — Frontend Prototype
 
+> Scope history: the owner subsequently authorized the complete static homepage. The entry implementation described here is retained and now hands off to the [homepage prototype](homepage-prototype.md), which supersedes the earlier minimal-destination-only boundary below. Earlier entry-only measurements are historical, not the current complete-homepage bundle size.
+
 ## Authorization and boundary
 
 The owner explicitly authorized the opening-logo implementation in the existing Angular frontend, one step at a time, with direction 01 light / direction 06 dark and performance-conscious glass. This is within the bounded frontend-first exception, not full SRS approval.

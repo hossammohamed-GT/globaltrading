@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | Owner requests frontend-first homepage design; experience/storyboard details pending |
+| Status | Complete static homepage narrative now authorized; current implementation and remaining production gates linked in section 8 |
 | Authority | Latest project-owner instruction |
 | Current visual source | Direction 08: exact 01 light / 06 dark, with the explicitly requested source-01 architectural illustration |
 | Scope | Homepage frontend prototype with static product/sample data; backend connection later |
@@ -45,3 +45,9 @@ The full homepage composition, motion engine, 3D requirement, asset commissions,
 
 ## 7. Subsequent Cinematic Entry Brief
 The owner specifically selects Lando Norris as the cinematic logo-entry reference, with a preference for an even more cinematic result if feasible. [Proposed entry and connected homepage storyboard](homepage-cinematic-storyboard.md) separates this confirmed ambition from proposed scene/timing/scroll choices. Active Theory remains the continuity reference. The owner permits component reuse; source licenses/permissions and attribution must still be respected. No application code or animation-engine selection is introduced by recording this proposal.
+
+## 8. Latest Owner Approval — Complete Homepage Prototype
+
+Following review of the cinematic entry, the owner approved the proposed homepage narrative and requested the complete homepage implementation. The authorized prototype now includes the architectural hero, connected first-scroll detail, material/product-world discovery, LUFLY/DEANTE discovery, static selection and project closing. This supersedes earlier pending-narrative and entry-only restrictions for this bounded frontend stage, not the full SRS or backend gate.
+
+See [current homepage implementation and verification](../architecture/homepage-prototype.md) and [asset representation boundaries](../design/homepage-asset-register.md). Final marketing content, manufacturer imagery, live product data, production contact submission, SEO and broader modules remain separate review/integration decisions.

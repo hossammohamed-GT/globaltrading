@@ -2,7 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { App } from './app';
 
 // The DOM test environment uses the no-animation fallback.
-describe('App introduction shell', () => {
+describe('App homepage shell', () => {
   beforeEach(async () => {
     localStorage.clear();
     document.documentElement.removeAttribute('data-theme');
@@ -14,7 +14,7 @@ describe('App introduction shell', () => {
     await fixture.whenStable();
     const element: HTMLElement = fixture.nativeElement;
     expect(element.querySelector('.brand')?.getAttribute('aria-label')).toBe('Global Trading — home');
-    expect(element.querySelector('h1')?.textContent).toContain('Built on trust.');
+    expect(element.querySelector('h1')?.textContent).toContain('Spaces that');
     expect(element.querySelector('.replay')?.textContent).toContain('Replay introduction');
   });
 
@@ -31,10 +31,11 @@ describe('App introduction shell', () => {
     expect(localStorage.getItem('gt-theme')).toBe('light');
   });
 
-  it('does not expose catalog, transaction or backend controls', async () => {
+  it('keeps the prototype local and avoids transaction controls', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
-    expect(fixture.nativeElement.querySelector('form')).toBeNull();
+    expect(fixture.nativeElement.querySelector('form[action]')).toBeNull();
+    expect(fixture.nativeElement.querySelector('input[type=password], input[name=card]')).toBeNull();
     expect(fixture.nativeElement.querySelector('iframe, canvas, video, audio')).toBeNull();
   });
 });

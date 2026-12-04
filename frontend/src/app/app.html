@@ -1,44 +1,21 @@
 <a class="skip-link" href="#main" (click)="finishIntro(false)">Skip to content</a>
 <div class="experience" [class.is-introducing]="introducing()">
-  <header class="site-header">
+  <header class="site-header" (keydown.escape)="closeMenu(menuButton)">
     <a class="brand" href="#main" aria-label="Global Trading — home" [attr.tabindex]="introducing() ? -1 : null" [attr.aria-hidden]="introducing() ? true : null">
-      <span #brandTarget class="brand-mark" [class.waiting]="introducing()" [class.failed]="!logoAvailable()">
-        <img src="/brand/global-trading.webp" alt="" width="840" height="730" fetchpriority="high" (error)="logoAvailable.set(false)">
-      </span>
+      <span #brandTarget class="brand-mark" [class.waiting]="introducing()" [class.failed]="!logoAvailable()"><img src="/brand/global-trading.webp" alt="" width="840" height="730" fetchpriority="high" (error)="logoAvailable.set(false)"></span>
       <span class="brand-name">GLOBAL TRADING<span>UNITED ARAB EMIRATES</span></span>
     </a>
-    <button type="button" class="theme-switch glass" (click)="theme.toggle()"
-      [attr.aria-label]="theme.mode() === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'">
-      @if (theme.mode() === 'dark') {
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
-        <span>Light</span>
-      } @else {
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M20.2 14A8.5 8.5 0 0 1 10 3.8 8.5 8.5 0 1 0 20.2 14Z"/></svg>
-        <span>Dark</span>
-      }
-    </button>
+    <button #menuButton type="button" class="menu-toggle" aria-controls="primary-navigation" [attr.aria-expanded]="menuOpen()" (click)="menuOpen.set(!menuOpen())" [disabled]="introducing()">{{ menuOpen() ? 'Close' : 'Menu' }} <span aria-hidden="true">{{ menuOpen() ? '−' : '+' }}</span></button>
+    <nav id="primary-navigation" class="primary-navigation" [class.mobile-open]="menuOpen()" aria-label="Main navigation" [attr.inert]="introducing() ? '' : null">
+      <a href="#collections" (click)="closeMenu()">Collections</a><a href="#brands" (click)="closeMenu()">Our brands</a><a href="#materials" (click)="closeMenu()">Our perspective</a><a class="mobile-project-link" href="#project" (click)="closeMenu()">Your project ↗</a>
+    </nav>
+    <div class="header-actions"><button type="button" class="theme-switch glass" (click)="theme.toggle()" [attr.aria-label]="theme.mode() === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'">
+      @if (theme.mode() === 'dark') {<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>}
+      @else {<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M20.2 14A8.5 8.5 0 0 1 10 3.8 8.5 8.5 0 1 0 20.2 14Z"/></svg>}
+    </button><a class="header-project" href="#project" [attr.tabindex]="introducing() ? -1 : null">Your project <span aria-hidden="true">↗</span></a></div>
   </header>
-
-  <main id="main" tabindex="-1">
-    <div class="quiet-orbit" aria-hidden="true"></div>
-    <section class="arrival" aria-labelledby="arrival-title">
-      <div class="eyebrow"><span></span> GLOBAL TRADING / A NEW PERSPECTIVE</div>
-      <h1 id="arrival-title">Built on trust.<br><span>Open to possibility.</span></h1>
-      <p>Considered materials. Lasting connections.</p>
-      <button type="button" class="replay glass" (click)="replay()" [disabled]="introducing()">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 10a8 8 0 1 1 .7 6M4 4v6h6"/></svg>
-        Replay introduction <span class="replay-arrow" aria-hidden="true">↗</span>
-      </button>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <span>GLOBAL TRADING UAE</span>
-    <span class="study-label">01 / THE INTRODUCTION</span>
-    <span class="mode-label">{{ theme.mode() === 'dark' ? 'DARK / 06' : 'LIGHT / 01' }}</span>
-  </footer>
+  <main id="main" tabindex="-1"><app-home [ready]="!introducing()" [attr.inert]="introducing() ? '' : null" /></main>
+  <app-site-footer [attr.inert]="introducing() ? '' : null" [introducing]="introducing()" (replayRequested)="replay()" />
 </div>
-@if (introducing()) {
-  <app-logo-intro [target]="brandTarget" (done)="finishIntro($event)" />
-}
+@if (introducing()) {<app-logo-intro [target]="brandTarget" (done)="finishIntro($event)" />}
 <span class="sr-only" role="status">{{ introducing() ? 'Global Trading introduction. You can skip this animation.' : 'Introduction complete.' }}</span>

@@ -137,7 +137,7 @@ test('identity letters and percent are driven by the actual sequence, then stop'
   await expect(opening.locator('.sequence-number')).toHaveText('100');
   await expect(opening).toHaveCount(0);
   await page.waitForTimeout(1000);
-  expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
+  await expect.poll(() => page.evaluate(() => document.getAnimations().length)).toBe(0);
 });
 
 test('skip cancels the expanded sequence and no animations remain', async ({ page }) => {
@@ -146,5 +146,5 @@ test('skip cancels the expanded sequence and no animations remain', async ({ pag
   await page.getByRole('button', { name: 'Skip intro' }).click();
   await expect(page.locator('.sequence-console')).toHaveCount(0);
   await page.waitForTimeout(1000);
-  expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
+  await expect.poll(() => page.evaluate(() => document.getAnimations().length)).toBe(0);
 });
