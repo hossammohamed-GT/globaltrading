@@ -150,6 +150,15 @@ for (const viewport of [{ width: 320, height: 568 }, { width: 1280, height: 800 
       expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(viewport.width);
       expect(bounds!.y + bounds!.height).toBeLessThanOrEqual(viewport.height);
     }
+    const containment = await intro.evaluate(el => {
+      const circle = el.querySelector('.logo-plinth')!.getBoundingClientRect();
+      const logo = el.querySelector('.logo-original')!.getBoundingClientRect();
+      const cx = circle.x + circle.width / 2, cy = circle.y + circle.height / 2;
+      const corners = [[logo.left, logo.top], [logo.right, logo.top], [logo.left, logo.bottom], [logo.right, logo.bottom]];
+      return { radius: circle.width / 2, furthest: Math.max(...corners.map(([x, y]) => Math.hypot(x - cx, y - cy))) };
+    });
+    // Check the circular boundary, not only its enclosing rectangular box.
+    expect(containment.radius - containment.furthest).toBeGreaterThanOrEqual(20);
     const caption = await intro.locator('.intro-signature').boundingBox();
     const skip = await intro.locator('.skip-intro').boundingBox();
     expect(caption!.y + caption!.height).toBeLessThan(skip!.y);
@@ -189,11 +198,11 @@ for (const colorScheme of ['light', 'dark'] as const) {
     const intro = page.locator('app-logo-intro');
     await expect.poll(() => intro.evaluate(el => el.getAnimations({ subtree: true }).length)).toBeGreaterThan(12);
     await intro.evaluate(el => el.getAnimations({ subtree: true }).forEach(animation => { animation.pause(); animation.currentTime = 4200; }));
-    await expect(intro.locator('.intro-lens')).toHaveCSS('backdrop-filter', 'blur(12px) saturate(1.2)');
+    await expect(intro.locator('.intro-lens')).toHaveCSS('backdrop-filter', 'blur(6px) saturate(1.08)');
     await expect(intro.locator('.lens-refraction')).toHaveCSS('display', 'none');
     const alphas = await intro.locator('.lens-tint').evaluate(el => [...getComputedStyle(el).backgroundImage.matchAll(/rgba\([^)]*,\s*([\d.]+)\)/g)].map(match => Number(match[1])));
     expect(alphas).toHaveLength(2);
-    expect(Math.max(...alphas)).toBeLessThanOrEqual(.24);
+    expect(Math.max(...alphas)).toBeLessThanOrEqual(.103);
     await page.getByRole('button', { name: 'Skip intro' }).click();
   });
 }

@@ -92,7 +92,7 @@ Real-time headless software-rendered captures showed substantial first-paint/tim
 - Unit suite: **11 passed across four files**, rechecked after the final focus-handoff adjustment.
 - Browser suite: **36 passed in the latest complete run**. Cases cover both themes at desktop/mobile widths, intermediate versus settled assembly state, exact source handoff, replay/keyboard focus, narrow/short layouts and caption/button separation, theme persistence, motion preference changes, asset failures, decoding timeout, Escape, scroll unlock and existing discovery/brief regressions.
 - Axe WCAG 2 A/AA and 2.1 AA: no violations in the tested post-intro homepage/modal states. This is not an accessibility certification or a complete manual screen-reader audit.
-- Production build succeeds without budget warnings: 335.43 kB raw initial output, approximately 84.39 kB estimated transfer, excluding separately loaded image assets.
+- Production build succeeds without budget warnings: 335.40 kB raw initial output, approximately 84.40 kB estimated transfer, excluding separately loaded image assets.
 - Visual stills reviewed at 1440 × 900 light/dark, 390 × 844 light/dark, 320 × 568 light and 844 × 390 dark. Timeline frames additionally reviewed at 1280 × 800. These checks do not equal owner creative acceptance.
 
 The review gate remains the owner's judgment of this opening only. No other homepage redesign, PR merge or production deployment is authorized by this work.
@@ -107,3 +107,12 @@ The owner specifically rejected the left lens as a flat color fill. Only that ma
 - A thin reflected edge and inset highlight define the material without a solid panel fill. This does not change the pearl circular logo surface.
 - New browser assertions check live filtering, hidden fallback media and bounded tint alpha in both themes, plus the reduced-transparency alternative. The full suite passes 36 cases; unit tests remain 11 passing and the build has no budget warnings.
 - Both desktop/light-dark review stills and controlled timeline clips were regenerated. The review clips remain designed-timeline exports, not real-time performance evidence. Live blur adds compositing cost; representative physical-device smoothness remains unverified.
+
+### Follow-up — clearer glass and circular logo clearance
+
+The owner requested a further reduction of the glass treatment and reported that the logo exceeded its circular surface. Only these two visual ratios were adjusted; artwork, plate geometry, animation timing and homepage content remain unchanged.
+
+- Current live lens: 6 px blur on desktop, 4 px on mobile, saturation 1.08. Tint alpha is now at most approximately 10.2% in light mode and 9.1% in dark mode, with a very faint independent surface highlight. These replace the heavier values recorded in the preceding correction.
+- The logo's rectangular artwork must fit inside a circle, not merely the circle's enclosing square. The previous fixed 79% width did not provide enough clearance for the wordmark's lower corners. The artwork now uses `calc(75% - 33px)` uniformly; the circle is unchanged. This reserves approximately 22 px of radial clearance, including on small landscape/portrait surfaces.
+- Added a geometric browser assertion for all four artwork-box corners: at least 20 px inside the circular boundary. It passes at 320 × 568, 1280 × 800 and 844 × 390. Light/dark transparency assertions and the reduced-transparency case also pass: **six targeted browser tests** after this follow-up. Unit suite: **11 passing**; production build: no warnings. The earlier full 36-test run predates this narrow follow-up and was not repeated for it.
+- Desktop and mobile stills were inspected; the linked light/dark motion-review exports and desktop stills were refreshed. Controlled timeline exports remain visual review artifacts, not real-time performance evidence.
