@@ -18,5 +18,4 @@
 
 .is-introducing main,.is-introducing app-site-footer{visibility:hidden}
 
-.is-introducing .header-actions{position:fixed;top:3.4svh;right:2.4vw}.is-introducing .theme-switch{width:44px;height:44px;background:#23303a66;color:#fff3db;border-color:#e7dfcc;box-shadow:0 0 16px #ffd59615}.is-introducing.is-revealing main,.is-introducing.is-revealing app-site-footer{visibility:visible}
-.is-introducing .header-project{display:none}
+.is-introducing .site-header{visibility:hidden}.is-introducing.is-revealing main,.is-introducing.is-revealing app-site-footer{visibility:visible}

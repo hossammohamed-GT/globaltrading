@@ -70,4 +70,4 @@ body:has(dialog[open]) { overflow: hidden; }
 :root[data-effects="minimal"] *, :root[data-effects="minimal"] *::before, :root[data-effects="minimal"] *::after{backdrop-filter:none!important}
 @media(prefers-reduced-transparency:reduce){*,*::before,*::after{backdrop-filter:none!important}}
 
-body:has(app-logo-intro){overflow:hidden}
+body:has(app-showroom-intro){overflow:hidden}

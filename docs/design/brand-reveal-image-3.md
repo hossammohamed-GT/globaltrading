@@ -1,3 +1,5 @@
+> **Historical, replaced:** The owner subsequently supplied the actual responsive showroom HTML and requested a white-mode replacement without hover/inspection UI. See [Owner Showroom — White Intro](owner-showroom-white-intro.md) for the current implementation and verification. The runtime described below has been removed.
+
 # Global Trading — Brand Reveal, Image-3 Review Iteration
 
 ## Scope and precedence

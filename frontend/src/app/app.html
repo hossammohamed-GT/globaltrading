@@ -17,5 +17,5 @@
   <main id="main" tabindex="-1"><app-home [ready]="!introducing() || introRevealing()" [attr.inert]="introducing() ? '' : null" /></main>
   <app-site-footer [attr.inert]="introducing() ? '' : null" [introducing]="introducing()" (replayRequested)="replay()" />
 </div>
-@if (introducing()) {<app-logo-intro (revealing)="revealIntro()" (done)="finishIntro($event)" />}
+@if (introducing()) {<app-showroom-intro (revealing)="revealIntro()" (done)="finishIntro($event)" />}
 <span class="sr-only" role="status">{{ introducing() ? 'Global Trading introduction. You can skip this animation.' : 'Introduction complete.' }}</span>
