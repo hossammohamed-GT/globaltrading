@@ -1,0 +1,29 @@
+<section id="categories" class="journey-chapter category-chapter" aria-labelledby="category-title">
+  <div class="section-heading"><p class="eyebrow">02 / FIND YOUR STARTING POINT</p><div class="heading-line"><h2 id="category-title">A place for<br><em>every detail.</em></h2><p>Start with a category.<br>Find the pieces that bring it together.</p></div></div>
+  <div class="category-layout">
+    <div class="category-stage" aria-hidden="true"><span class="drawing-label">THE EVERYDAY, RECONSIDERED</span><app-category-mark [kind]="selectedCategory()?.mark || 'basin'" /><div class="drawing-caption"><span>{{ selectedCategory()?.name || 'Bathroom & kitchen' }}</span><span>FORM / FUNCTION</span></div></div>
+    <div class="category-index"><div class="index-top"><span>EXPLORE BY CATEGORY</span><span>SELECT A DIRECTION ↘</span></div>
+      @for (item of availableCategories(); track item.id; let i = $index) {
+        <button type="button" class="category-choice" [attr.aria-pressed]="category() === item.id" (click)="chooseCategory(item.id)"><span class="choice-number">0{{ i + 1 }}</span><span>{{ item.name }}</span><span class="choice-arrow" aria-hidden="true">↗</span></button>
+      }
+      <a class="category-result-link" href="#collections">See the selection ({{ products().length }}) <span aria-hidden="true">↓</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="collections" class="journey-chapter selection-chapter" aria-labelledby="selection-title">
+  <div class="section-heading"><p class="eyebrow">03 / THE CONSIDERED SELECTION</p><div class="heading-line"><h2 id="selection-title">Good design.<br><em>In the details.</em></h2><p>A small edit from LUFLY and DEANTE.<br>A starting point, not the whole catalogue.</p></div></div>
+  <div class="selection-toolbar"><div class="brand-filters" role="group" aria-label="Filter selection by brand">@for (option of filters; track option) {<button type="button" [attr.aria-pressed]="brand() === option" (click)="setBrand(option)">{{ option === 'All' ? 'Both brands' : option }}</button>}</div><label class="category-select">Category<select [value]="category()" (change)="chooseCategory($any($event.target).value)"><option value="all">All categories</option>@for (item of availableCategories(); track item.id) {<option [value]="item.id">{{ item.name }}</option>}</select></label></div>
+  <div class="result-line" role="status"><span>{{ products().length }} {{ products().length === 1 ? 'reference' : 'references' }}{{ selectedCategory() ? ' / ' + selectedCategory()!.name : '' }}</span><span>{{ shortlist().length }} saved to your brief</span></div>
+  <div class="product-grid">
+    @for (product of products(); track product.id; let i = $index) {
+      <article class="reference-card">
+        <div class="product-visual"><button type="button" class="product-open" [attr.aria-label]="'View ' + product.brand + ' ' + product.name" (click)="detailRequested.emit(product)"><app-reference-image [product]="product" /><span class="product-open-label">VIEW REFERENCE <span aria-hidden="true">↗</span></span></button><button type="button" class="save-reference" [attr.aria-label]="(shortlist().includes(product.id) ? 'Remove ' : 'Save ') + product.brand + ' ' + product.name" [attr.aria-pressed]="shortlist().includes(product.id)" (click)="toggle(product.id)">{{ shortlist().includes(product.id) ? '✓' : '+' }}</button></div>
+        <div class="product-meta"><span>{{ product.brand }}</span><span>{{ product.code || 'MANUFACTURER REFERENCE' }}</span></div><h3><button type="button" (click)="detailRequested.emit(product)">{{ product.name }} <span aria-hidden="true">↗</span></button></h3>
+      </article>
+    } @empty {
+      <div class="selection-empty"><span class="empty-symbol" aria-hidden="true">↗</span><h3>There is more to discover.</h3><p>This small homepage edit has no {{ brand() === 'All' ? '' : brand() + ' ' }}reference in this category yet. That is not a statement of product availability.</p><div class="source-links">@for (link of sourceLinks(); track link[0]) {<a [href]="link[1]" target="_blank" rel="noopener noreferrer">Explore {{ link[0] }} on its website ↗</a>}</div><button type="button" (click)="chooseCategory('all')">Return to all categories</button></div>
+    }
+  </div>
+  <div class="selection-footnote"><p>Source-linked manufacturer references. Reference imagery from the supplied LUFLY pack and DEANTE listings.<br>Specification, pricing and sourcing need confirmation. No live stock or checkout.</p><div class="source-links"><a href="https://lufly.tr/en/products" target="_blank" rel="noopener noreferrer">LUFLY catalogue ↗</a><a href="https://deante.net/" target="_blank" rel="noopener noreferrer">DEANTE website ↗</a></div></div>
+</section>

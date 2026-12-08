@@ -8,16 +8,17 @@ export interface WorldState {
   theme: WorldTheme;
   finish: Finish;
   exploded: boolean;
-  brand: 'LUFLY' | 'DEANTE';
   reduced: boolean;
+  category?: string;
 }
 
 const stops = [
-  { position: [12, 6.6, 17], target: [-2.8, 2.2, -2] },
-  { position: [6.8, 4.5, 9], target: [-1.5, 2.0, -1] },
-  { position: [4.8, 3.3, 5.7], target: [.1, 1.9, .1] },
-  { position: [14, 4.6, 7.8], target: [8.2, 2.4, -3.4] },
-  { position: [15, 9, 22], target: [-1, 1.5, -3] },
+  { position: [10.5, 5.6, 14.5], target: [-2.2, 2.6, -1.8] },
+  { position: [8.5, 4.8, 12], target: [-.8, 2.8, -2.0] },
+  { position: [7.2, 4.3, 10.2], target: [1.2, 2.6, -1.6] },
+  { position: [5.8, 3.5, 8.8], target: [.6, 2, -.3] },
+  { position: [10, 4.6, 11.8], target: [1.2, 2.6, -1.8] },
+  { position: [11.5, 5.3, 15], target: [-1.8, 2.8, -2] },
 ];
 const smooth = (x: number) => { x = T.MathUtils.clamp(x, 0, 1); return x * x * (3 - 2 * x); };
 
@@ -39,11 +40,10 @@ export class ImmersiveWorld {
   private readonly spout = new T.Group();
   private readonly lever = new T.Group();
   private readonly collar = new T.Group();
-  private readonly flyingRings = new T.Group();
   private readonly portals = new T.Group();
   private readonly key: T.DirectionalLight;
   private readonly fill: T.HemisphereLight;
-  private readonly brandOrbs: T.Mesh[] = [];
+  private readonly materialSamples: T.Mesh[] = [];
   private readonly target = new T.Vector3();
   private readonly targetPosition = new T.Vector3();
   private disposed = false;
@@ -100,8 +100,8 @@ export class ImmersiveWorld {
     this.scene.add(rim);
     this.buildArchitecture();
     this.buildFixture();
-    this.buildBrandGallery();
-    this.scene.add(this.fixture, this.flyingRings, this.portals);
+    this.buildMaterialLibrary();
+    this.scene.add(this.fixture, this.portals);
   }
 
   private material<M extends T.Material>(material: M): M { this.materials.push(material); return material; }
@@ -154,49 +154,49 @@ export class ImmersiveWorld {
   }
 
   private buildArchitecture(): void {
-    const ground = this.mesh(new T.PlaneGeometry(160, 160), this.water);
-    ground.rotation.x = -Math.PI / 2;
-    ground.position.y = -.41;
-    ground.castShadow = false;
-    const deck = this.mesh(new T.CylinderGeometry(5.5, 5.65, .35, 96), this.stone);
-    deck.position.set(0, -.2, -1.7);
-    const steps = [5.9, 6.3, 6.7];
-    steps.forEach((radius, i) => {
-      const step = this.mesh(new T.CylinderGeometry(radius, radius, .12, 96), this.paleStone);
-      step.position.set(0, -.38 - i * .1, -1.7);
+    const floor = this.mesh(new T.PlaneGeometry(120, 120), this.water);
+    floor.rotation.x = -Math.PI / 2; floor.position.y = -.45; floor.castShadow = false;
+    const deck = this.mesh(new T.BoxGeometry(13, .25, 13), this.stone);
+    deck.position.set(1, -.3, -3.5);
+    for (let i = 0; i < 3; i++) {
+      const step = this.mesh(new T.BoxGeometry(8.4 + i * .7, .1, 1), this.paleStone);
+      step.position.set(.8, -.38 - i * .1, 3.2 + i * .45);
+    }
+    const portal = this.mesh(this.arch(6.2, 8.3, .55), this.paleStone, this.portals);
+    portal.position.set(.8, -.16, -3.2);
+    const innerPortal = this.mesh(this.arch(5.5, 7.8, .1), this.trim);
+    innerPortal.position.set(.8, -.16, -3.36);
+    const backing = this.material(new T.MeshStandardMaterial({ color: '#567386', roughness: .9 }));
+    const wall = this.mesh(new T.BoxGeometry(6.2, 8.5, .3), backing);
+    wall.position.set(.8, 4, -4.5);
+    const ceilingLight = this.mesh(new T.PlaneGeometry(.08, 6), this.glow);
+    ceilingLight.rotation.z = Math.PI / 2; ceilingLight.position.set(.8, 6.95, -4.32);
+    for (let i = 0; i < 30; i++) {
+      const fin = this.mesh(new T.CylinderGeometry(.075, .075, 8, 10), this.stone);
+      const t = i / 29;
+      fin.position.set(4.5 + Math.sin(t * 1.1) * 3.5, 3.8, -3.2 + (1 - Math.cos(t * 1.1)) * 3.5);
+    }
+    const mirrorMaterial = this.material(new T.MeshPhysicalMaterial({ color: '#b0c5cc', metalness: 1, roughness: .075, envMapIntensity: 2.2 }));
+    const mirror = this.mesh(new T.CircleGeometry(1.72, 96), mirrorMaterial);
+    mirror.position.set(.7, 4.25, -2.95);
+    const rim = this.mesh(new T.TorusGeometry(1.77, .027, 10, 96), this.glow);
+    rim.position.set(.7, 4.25, -2.9);
+    const frame = this.mesh(new T.TorusGeometry(1.82, .035, 10, 96), this.trim);
+    frame.position.copy(rim.position);
+    const cableMaterial = this.material(new T.MeshStandardMaterial({ color: '#33434b', roughness: .7 }));
+    [3.35, 4.05].forEach((x, i) => {
+      const drop = i ? .7 : 0;
+      const cable = this.mesh(new T.CylinderGeometry(.012, .012, 2.1 + drop, 6), cableMaterial);
+      cable.position.set(x, 6.8 - drop / 2, -.6);
+      const pendant = this.mesh(new T.CylinderGeometry(.14, .14, .85, 24), this.trim);
+      pendant.position.set(x, 5.3 - drop, -.6);
+      const lamp = this.mesh(new T.SphereGeometry(.13, 16, 12), this.glow);
+      lamp.position.set(x, 4.87 - drop, -.6);
     });
-    // Repeated sculptural portals, not a patterned background grid.
-    [0, 1, 2, 3].forEach(i => {
-      const arch = this.mesh(this.arch(6.8, 8.5, .55), this.paleStone, this.portals);
-      arch.position.set(-1.5, -.08, -4.6 - i * 3.5);
-      const threshold = this.mesh(new T.BoxGeometry(6.7, .12, 3.6), this.stone);
-      threshold.position.set(-1.5, -.1, -5.7 - i * 3.5);
-    });
-    const disc = this.mesh(new T.CircleGeometry(2.15, 96), this.glow);
-    disc.position.set(-1.5, 4.7, -16.8);
-    const halo = this.mesh(new T.TorusGeometry(3.05, .045, 12, 128), this.trim);
-    halo.position.set(1, 3.4, -3.2);
-    halo.rotation.y = -.28;
-    const inner = this.mesh(new T.TorusGeometry(2.91, .012, 8, 128), this.glow);
-    inner.position.copy(halo.position); inner.rotation.copy(halo.rotation);
     const contact = this.contactTexture();
-    const contactMaterial = this.material(new T.MeshBasicMaterial({ map: contact, transparent: true, opacity: .32, depthWrite: false, color: '#122e40' }));
-    const contactPlane = this.mesh(new T.PlaneGeometry(4.5, 4.5), contactMaterial);
-    contactPlane.rotation.x = -Math.PI / 2; contactPlane.position.set(.8, .001, .6); contactPlane.castShadow = false;
-    for (let i = 0; i < 12; i++) {
-      const column = this.mesh(new T.CylinderGeometry(.09, .09, 7.3, 12), this.paleStone);
-      column.position.set(-5.9 - Math.sin(i * .18) * 1.4, 3.5, 1.8 - i * 1.05);
-    }
-    const bridge = this.mesh(new T.BoxGeometry(5.5, .18, 1.7), this.stone);
-    bridge.position.set(6.8, -.1, -3.1);
-    [-1, 1].forEach(side => {
-      const ring = this.mesh(new T.TorusGeometry(1.95, .018, 8, 100), this.trim, this.flyingRings);
-      ring.rotation.x = Math.PI / 2; ring.position.set(.8, .12, .6); ring.scale.setScalar(side === 1 ? 1.12 : 1.28);
-    });
-    for (let i = 0; i < 5; i++) {
-      const block = this.mesh(new T.BoxGeometry(.45 + i * .1, .15, 1.25), this.paleStone);
-      block.position.set(3.8, .1 + i * .17, -5.5 - i * .45);
-    }
+    const contactMaterial = this.material(new T.MeshBasicMaterial({ map: contact, transparent: true, opacity: .5, depthWrite: false, color: '#0c2332' }));
+    const contactPlane = this.mesh(new T.PlaneGeometry(6.5, 5.5), contactMaterial);
+    contactPlane.rotation.x = -Math.PI / 2; contactPlane.position.set(.8, -.16, .6); contactPlane.castShadow = false;
   }
 
   private contactTexture(): T.CanvasTexture {
@@ -210,10 +210,14 @@ export class ImmersiveWorld {
 
   private buildFixture(): void {
     this.fixture.position.set(.8, 0, .6);
-    const pedestal = this.mesh(new T.CylinderGeometry(1.52, 1.62, 1.18, 96), this.stone, this.fixture);
-    pedestal.position.y = .5;
-    const top = this.mesh(new T.CylinderGeometry(1.54, 1.54, .12, 96), this.paleStone, this.fixture);
+    const pedestal = this.mesh(new T.BoxGeometry(4.3, .85, 2.75), this.stone, this.fixture);
+    pedestal.position.y = .64;
+    const top = this.mesh(new T.BoxGeometry(4.5, .15, 2.9), this.paleStone, this.fixture);
     top.position.y = 1.14;
+    for (let i = 0; i < 32; i++) {
+      const flute = this.mesh(new T.CylinderGeometry(.035, .035, .8, 8), this.paleStone, this.fixture);
+      flute.position.set(-2.05 + i * .132, .65, 1.39);
+    }
     const bowlPoints = [
       new T.Vector2(.08, 0), new T.Vector2(.4, .01), new T.Vector2(.73, .09),
       new T.Vector2(.96, .28), new T.Vector2(1.04, .5), new T.Vector2(1.045, .58),
@@ -242,27 +246,22 @@ export class ImmersiveWorld {
     this.fixture.add(this.spout, this.lever, this.collar);
   }
 
-  private buildBrandGallery(): void {
-    const deck = this.mesh(new T.CylinderGeometry(4.6, 4.8, .35, 80), this.stone);
-    deck.position.set(11, -.2, -4.8);
-    [-1, 1].forEach((side, i) => {
-      const x = 11 + side * 2;
-      const arch = this.mesh(this.arch(3.1, 5.3, .22), this.trim);
-      arch.position.set(x, 0, -5);
-      const slab = this.mesh(new T.CylinderGeometry(1.25, 1.35, .25, 64), this.paleStone);
-      slab.position.set(x, .05, -4.9);
-      const orbMaterial = this.material(new T.MeshPhysicalMaterial({ color: i === 0 ? '#a4d1de' : '#c5c0a5', metalness: .75, roughness: .14, clearcoat: 1 }));
-      const orb = this.mesh(i === 0 ? new T.TorusKnotGeometry(.65, .17, 100, 16, 2, 3) : new T.TorusGeometry(.88, .17, 20, 80), orbMaterial);
-      orb.position.set(x, 2.25, -4.8);
-      this.brandOrbs.push(orb);
-      const light = this.mesh(new T.TorusGeometry(1.1, .012, 8, 80), this.glow);
-      light.rotation.x = -Math.PI / 2; light.position.set(x, .19, -4.8);
+  private buildMaterialLibrary(): void {
+    const sampleColors = ['#8faaa9', '#b5aea0', '#8092a0'];
+    sampleColors.forEach((color, i) => {
+      const material = this.material(new T.MeshStandardMaterial({ color, roughness: .62, metalness: i === 2 ? .7 : 0 }));
+      const sample = this.mesh(new T.BoxGeometry(1.4, 2.5, .08), material);
+      sample.position.set(6.5 + i * .2, 2.4 + i * .24, -1.7 - i * .3);
+      sample.rotation.set(.03, -.4 + i * .12, -.12 + i * .1);
+      this.materialSamples.push(sample);
     });
   }
 
   resize(): void {
     const rect = this.canvas.getBoundingClientRect();
-    this.width = Math.max(1, rect.width); this.height = Math.max(1, rect.height);
+    const width = Math.max(1, rect.width), height = Math.max(1, rect.height);
+    if (this.width === width && this.height === height) return;
+    this.width = width; this.height = height;
     this.renderer.setSize(this.width, this.height, false);
     this.camera.aspect = this.width / this.height;
     this.camera.fov = this.width < 700 ? 48 : 37;
@@ -273,42 +272,36 @@ export class ImmersiveWorld {
     if (this.disposed) return;
     this.applyTheme(state.theme);
     this.applyFinish(state.finish);
-    let p = T.MathUtils.clamp(state.progress, 0, 4);
+    let p = T.MathUtils.clamp(state.progress, 0, 5);
     if (state.reduced) p = Math.round(p);
-    const index = Math.min(3, Math.floor(p));
+    const index = Math.min(4, Math.floor(p));
     const alpha = smooth(p - index);
     const from = stops[index], to = stops[index + 1];
     this.targetPosition.fromArray(from.position).lerp(new T.Vector3(...to.position as [number, number, number]), alpha);
     this.target.fromArray(from.target).lerp(new T.Vector3(...to.target as [number, number, number]), alpha);
     if (this.width < 700) {
-      this.targetPosition.y += 1.8;
+      this.targetPosition.y += 1.1;
       this.targetPosition.z += p > 1.5 && p < 2.5 ? 1.8 : 3;
-      this.target.y -= .2;
+      this.target.x += 2.8; this.target.y -= .2;
     }
     this.camera.position.copy(this.targetPosition);
     this.camera.lookAt(this.target);
-    const detail = smooth(1 - Math.abs(p - 2));
+    const detail = smooth(1 - Math.abs(p - 4));
     const now = performance.now();
     const elapsed = this.lastRender ? Math.min(120, now - this.lastRender) : 100;
     this.lastRender = now;
     const goal = state.exploded ? detail : 0;
     this.assemblyAmount = state.reduced ? goal : T.MathUtils.lerp(this.assemblyAmount, goal, 1 - Math.exp(-elapsed / 65));
     const explode = this.assemblyAmount;
-    this.portals.children.forEach((portal, i) => {
-      portal.position.y = -.08 + Math.sin(i * .7) * Math.sin(Math.min(p, 1) * Math.PI) * .6;
-      portal.rotation.y = Math.sin(Math.min(p, 1) * Math.PI) * (i - 1.5) * .05;
-    });
     if (Math.abs(this.spout.position.y - (1.23 + explode * .55)) > .001) this.renderer.shadowMap.needsUpdate = true;
     this.spout.position.y = 1.23 + explode * .55;
     this.lever.position.x = .52 + explode * .55;
     this.lever.position.y = 2 + explode * .55;
     this.collar.position.y = explode * .18;
-    this.flyingRings.position.y = detail * .12;
-    this.flyingRings.rotation.y = p * .2;
-    this.brandOrbs.forEach((orb, i) => {
-      orb.rotation.y = p * .3 + (state.brand === 'DEANTE' ? .65 : 0);
-      orb.rotation.z = (i ? .4 : -.15) + p * .09;
-      orb.scale.setScalar((state.brand === 'LUFLY') === (i === 0) ? 1.08 : .82);
+    this.materialSamples.forEach((sample, i) => {
+      const spread = state.category && state.category !== 'all' ? .35 : .2;
+      sample.position.x = 6.5 + i * spread;
+      sample.rotation.y = -.4 + i * .12 + Math.sin(p * .45) * .12;
     });
     this.renderer.render(this.scene, this.camera);
     this.canvas.dataset['renderCount'] = String(++this.renders);
@@ -323,12 +316,12 @@ export class ImmersiveWorld {
     const background = new T.Color(dark ? '#081b27' : '#eef2f6');
     this.scene.background = background;
     this.scene.fog = new T.FogExp2(background, dark ? .023 : .018);
-    this.stone.color.set(dark ? '#254b60' : '#a7b6bc');
-    this.paleStone.color.set(dark ? '#688b9f' : '#c8cecc');
+    this.stone.color.set(dark ? '#254354' : '#b4b4a6');
+    this.paleStone.color.set(dark ? '#6b8b9b' : '#d8d7cb');
     this.water.color.set(dark ? '#12394b' : '#a6c2cc');
     this.glow.color.set(dark ? '#9ae3dd' : '#e0f8ff');
-    this.fill.intensity = dark ? .9 : 1.4;
-    this.key.intensity = dark ? 3 : 3.5;
+    this.fill.intensity = dark ? .65 : 1.05;
+    this.key.intensity = dark ? 3.4 : 3.1;
     this.renderer.shadowMap.needsUpdate = true;
     this.key.color.set(dark ? '#b2e4ff' : '#fff2da');
     this.renderer.toneMappingExposure = dark ? .95 : 1.05;

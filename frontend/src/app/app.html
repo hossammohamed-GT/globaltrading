@@ -7,7 +7,7 @@
     </a>
     <button #menuButton type="button" class="menu-toggle" aria-controls="primary-navigation" [attr.aria-expanded]="menuOpen()" (click)="menuOpen.set(!menuOpen())" [disabled]="introducing()">{{ menuOpen() ? 'Close' : 'Menu' }} <span aria-hidden="true">{{ menuOpen() ? '−' : '+' }}</span></button>
     <nav id="primary-navigation" class="primary-navigation" [class.mobile-open]="menuOpen()" aria-label="Main navigation" [attr.inert]="introducing() ? '' : null">
-      <a href="#collections" (click)="closeMenu()">Collections</a><a href="#brands" (click)="closeMenu()">Our brands</a><a href="#materials" (click)="closeMenu()">Our perspective</a><a class="mobile-project-link" href="#project" (click)="closeMenu()">Your project ↗</a>
+      <a href="#collections" (click)="closeMenu()">Products</a><a href="#brands" (click)="closeMenu()">Our brands</a><a href="#categories" (click)="closeMenu()">Categories</a><a class="mobile-project-link" href="#project" (click)="closeMenu()">Your project ↗</a>
     </nav>
     <div class="header-actions"><button type="button" class="theme-switch glass" (click)="theme.toggle()" [attr.aria-label]="theme.mode() === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'">
       @if (theme.mode() === 'dark') {<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>}

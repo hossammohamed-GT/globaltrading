@@ -9,6 +9,7 @@ import { ArchitecturalMark } from './architectural-mark';
 })
 export class ProjectContact {
   readonly compact = input(false);
+  readonly hideTrigger = input(false);
   protected readonly inspiration = signal('');
   protected readonly downloaded = signal(false);
   private readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>('brief');
@@ -39,10 +40,10 @@ export class ProjectContact {
       '',
       `Project: ${String(data.get('project') ?? '').trim()}`,
       `Project type: ${String(data.get('type') ?? '')}`,
-      `Concept inspiration: ${this.inspiration() || 'Not selected'}`,
+      `Saved references: ${this.inspiration() || 'Not selected'}`,
       '', 'Requirements:', String(data.get('requirements') ?? '').trim(),
       '',
-      'Concept imagery is not a manufacturer specification. Product selection, sourcing, pricing and technical suitability require staff review.',
+      'Reference imagery is not a confirmed manufacturer specification. Product selection, sourcing, pricing and technical suitability require staff review.',
     ].join('\n');
     if (this.downloadUrl) URL.revokeObjectURL(this.downloadUrl);
     this.downloadUrl = URL.createObjectURL(new Blob([content], { type: 'text/plain;charset=utf-8' }));

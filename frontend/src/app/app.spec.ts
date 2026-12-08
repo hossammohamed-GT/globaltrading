@@ -14,7 +14,7 @@ describe('App homepage shell', () => {
     await fixture.whenStable();
     const element: HTMLElement = fixture.nativeElement;
     expect(element.querySelector('.brand')?.getAttribute('aria-label')).toBe('Global Trading — home');
-    expect(element.querySelector('h1')?.textContent).toContain('Beyond');
+    expect(element.querySelector('h1')?.textContent).toContain('Spaces,');
     expect(element.querySelector('.replay')?.textContent).toContain('Replay introduction');
   });
 

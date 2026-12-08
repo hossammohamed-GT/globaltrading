@@ -1,30 +1,59 @@
-import { Component, DestroyRef, ElementRef, NgZone, afterNextRender, effect, inject, input, signal, viewChild } from '@angular/core';
+import { Component, DestroyRef, computed, ElementRef, NgZone, afterNextRender, effect, inject, input, signal, viewChild } from '@angular/core';
 import { Theme } from '../core/theme';
 import { ProjectContact } from './project-contact';
 import { ArchitecturalMark } from './architectural-mark';
+import { ShowroomDiscovery } from './showroom-discovery';
+import { ReferenceImage } from './reference-image';
+import { Brand, BrandFilter, CategoryId, ProductReference, PRODUCT_REFERENCES } from './showroom-data';
 import type { ImmersiveWorld, Finish, WorldState } from './immersive/world';
 
 @Component({
   selector: 'app-home',
-  imports: [ProjectContact, ArchitecturalMark],
+  imports: [ProjectContact, ArchitecturalMark, ShowroomDiscovery, ReferenceImage],
   templateUrl: './home.html',
-  styleUrls: ['./home.css', './home-controls.css', './home-details.css'],
+  styleUrls: ['./home.css', './home-controls.css', './home-details.css', './home-dialog.css'],
 })
 export class Home {
   readonly ready = input(false);
-  protected readonly chapters = [
-    { id: 'perspective', name: 'The world' }, { id: 'materials', name: 'The approach' },
-    { id: 'collections', name: 'The detail' }, { id: 'brands', name: 'The connections' },
-    { id: 'project', name: 'Your perspective' },
-  ];
+  protected readonly category = signal<CategoryId>('all');
+  protected readonly filterBrand = signal<BrandFilter>('All');
+  protected readonly shortlist = signal<readonly string[]>([]);
+  protected readonly savedProducts = computed(() => PRODUCT_REFERENCES.filter(product => this.shortlist().includes(product.id)));
+  protected readonly detail = signal<ProductReference | null>(null);
+  private readonly detailDialog = viewChild.required<ElementRef<HTMLDialogElement>>('productDialog');
+  private readonly contact = viewChild.required(ProjectContact);
+  private readonly discovery = viewChild.required(ShowroomDiscovery);
+  private detailTrigger?: HTMLElement;
+
+  protected browseBrand(brand: Brand): void {
+    this.filterBrand.set(brand);
+    this.discovery().resetCategory();
+    this.jump('categories');
+  }
+
+  protected openDetail(product: ProductReference): void {
+    this.detailTrigger = document.activeElement as HTMLElement;
+    this.detail.set(product);
+    this.detailDialog().nativeElement.showModal();
+  }
+
+  protected closeDetail(): void { this.detailDialog().nativeElement.close(); }
+  protected detailClosed(): void { this.detailTrigger?.focus({ preventScroll: true }); }
+
+  protected toggleSaved(id: string): void {
+    this.shortlist.update(ids => ids.includes(id) ? ids.filter(value => value !== id) : [...ids, id]);
+  }
+
+  protected prepareBrief(): void {
+    const inspiration = this.savedProducts().map(product => `${product.brand} — ${product.name}${product.code ? ' / ' + product.code : ''} — ${product.source}`).join('\n');
+    this.contact().openBrief(inspiration);
+  }
   protected readonly status = signal<'loading' | 'ready' | 'fallback'>('loading');
-  protected readonly active = signal(0);
   protected readonly simple = signal(false);
   protected readonly paused = signal(false);
   protected readonly reduced = signal(false);
   protected readonly finish = signal<Finish>('silver');
   protected readonly exploded = signal(false);
-  protected readonly brand = signal<'LUFLY' | 'DEANTE'>('LUFLY');
   protected readonly finishes = ['silver', 'champagne', 'graphite'] as const;
   private readonly theme = inject(Theme);
   private readonly root = inject<ElementRef<HTMLElement>>(ElementRef);
@@ -47,7 +76,7 @@ export class Home {
   constructor() {
     afterNextRender(() => this.zone.runOutsideAngular(() => this.initialize()));
     effect(() => {
-      this.theme.mode(); this.finish(); this.exploded(); this.brand(); this.simple(); this.paused(); this.ready();
+      this.theme.mode(); this.finish(); this.exploded(); this.simple(); this.paused(); this.ready(); this.filterBrand(); this.category();
       this.interactionUntil = performance.now() + 420;
       if (this.ready() && this.connected && !this.initialized && !this.simple()) this.zone.runOutsideAngular(() => this.loadWorld());
       this.invalidate();
@@ -85,9 +114,7 @@ export class Home {
       for (let i = 0; i < this.sectionOffsets.length - 1; i++) {
         if (y >= this.sectionOffsets[i]) p = i + Math.min(1, (y - this.sectionOffsets[i]) / Math.max(1, this.sectionOffsets[i + 1] - this.sectionOffsets[i]));
       }
-      this.desired = Math.max(0, Math.min(4, p));
-      const next = Math.min(4, Math.round(this.desired));
-      if (next !== this.active()) this.zone.run(() => this.active.set(next));
+      this.desired = Math.max(0, Math.min(5, p));
       this.invalidate();
     };
     const observer = new IntersectionObserver(entries => {
@@ -126,6 +153,9 @@ export class Home {
       canvas.removeEventListener('webglcontextlost', onLost);
       canvas.removeEventListener('webglcontextrestored', onRestored);
     });
+    const resizeObserver = new ResizeObserver(measure);
+    resizeObserver.observe(this.root.nativeElement);
+    this.cleanup.push(() => resizeObserver.disconnect());
     measure();
     if (connection?.saveData) { this.simple.set(true); this.status.set('fallback'); }
     this.connected = true;
@@ -165,7 +195,7 @@ export class Home {
         }
         const state: WorldState = {
           progress: this.progress, theme: this.theme.mode(), finish: this.finish(),
-          exploded: this.exploded(), brand: this.brand(), reduced: this.reduced(),
+          exploded: this.exploded(), category: this.category(), reduced: this.reduced(),
         };
         try { this.world!.render(state); }
         catch { this.status.set('fallback'); return; }

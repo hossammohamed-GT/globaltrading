@@ -1,5 +1,7 @@
 # Connected 3D Homepage — Implementation and Verification
 
+> **Superseded composition:** the owner rejected this abstract presentation and commissioned the [product-led homepage revision](product-led-homepage.md). Current product/asset usage and test results are recorded there; the implementation below is historical.
+
 ## Authorization and scope
 
 After reviewing the owner-supplied reference recordings, the owner explicitly commissioned the proposed interconnected 3D direction **for the homepage only**. This supersedes the review-only status at the end of the recorded-reference assessment and the image-led homepage composition. It is not authorization for other public pages, backend integration, production catalog data, commercial workflows, deployment or a full SRS approval.
