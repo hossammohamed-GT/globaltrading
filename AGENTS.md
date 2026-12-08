@@ -1,6 +1,7 @@
 # Global Trading UAE — Working Instructions / تعليمات العمل
 
 ## Current Slice — Logo Opening Only / نطاق الشغل الحالي
+- Latest precedence: the owner selected image-3 as the preferred reference, requesting very close visual matching, warm gold control/rim lighting, a metallic source-shape logo study, four transient plates, and a six-second reveal ending in an expanding luminous aperture into the real homepage. See `docs/design/brand-reveal-image-3.md`. This supersedes the earlier untouched-color handoff/live-blur numeric lens treatment, not the opening-only scope. No pixel-identical or smooth-real-time claim: software Chromium still stalls, despite functional tests passing. The new review MP4s are controlled timeline exports only.
 - Latest owner direction supersedes the white circular logo surface: display original artwork directly on the glass with no white disc/edge/reflection. Preserve original colors and assembly. Browser favicon uses the source symbol, not the default Angular icon.
 - Latest narrow correction: the owner requested actual transparent glass on the opening’s left lens, not a solid navy fill. The live background must remain visible through it; preserve the existing logo assembly and all other composition. Reduced-transparency/minimal-effects fallbacks remain intentionally opaque.
 - The owner rejected the previous complete homepage result and commissioned only the opening as the next small review slice. Do not continue redesigning hero/brands/categories/products or claim their current composition is accepted.

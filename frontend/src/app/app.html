@@ -1,5 +1,5 @@
 <a class="skip-link" href="#main" (click)="finishIntro(true)">Skip to content</a>
-<div class="experience" [class.is-introducing]="introducing()">
+<div class="experience" [class.is-introducing]="introducing()" [class.is-revealing]="introRevealing()">
   <header class="site-header" (keydown.escape)="closeMenu(menuButton)">
     <a class="brand" href="#main" aria-label="Global Trading — home" [attr.tabindex]="introducing() ? -1 : null" [attr.aria-hidden]="introducing() ? true : null">
       <span class="brand-mark" [class.waiting]="introducing()" [class.failed]="!logoAvailable()"><img src="/brand/global-trading.webp" alt="" width="840" height="730" fetchpriority="high" (error)="logoAvailable.set(false)"></span>
@@ -14,8 +14,8 @@
       @else {<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M20.2 14A8.5 8.5 0 0 1 10 3.8 8.5 8.5 0 1 0 20.2 14Z"/></svg>}
     </button><a class="header-project" href="#project" [attr.tabindex]="introducing() ? -1 : null">Your project <span aria-hidden="true">↗</span></a></div>
   </header>
-  <main id="main" tabindex="-1"><app-home [ready]="!introducing()" [attr.inert]="introducing() ? '' : null" /></main>
+  <main id="main" tabindex="-1"><app-home [ready]="!introducing() || introRevealing()" [attr.inert]="introducing() ? '' : null" /></main>
   <app-site-footer [attr.inert]="introducing() ? '' : null" [introducing]="introducing()" (replayRequested)="replay()" />
 </div>
-@if (introducing()) {<app-logo-intro (done)="finishIntro($event)" />}
+@if (introducing()) {<app-logo-intro (revealing)="revealIntro()" (done)="finishIntro($event)" />}
 <span class="sr-only" role="status">{{ introducing() ? 'Global Trading introduction. You can skip this animation.' : 'Introduction complete.' }}</span>

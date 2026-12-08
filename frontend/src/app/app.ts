@@ -13,6 +13,7 @@ import { SiteFooter } from './home/site-footer';
 export class App {
   protected readonly theme = inject(Theme);
   protected readonly introducing = signal(true);
+  protected readonly introRevealing = signal(false);
   protected readonly logoAvailable = signal(true);
   protected readonly menuOpen = signal(false);
   private readonly injector = inject(Injector);
@@ -21,6 +22,7 @@ export class App {
   protected replay(): void {
     window.scrollTo({ top: 0, behavior: 'instant' });
     this.menuOpen.set(false);
+    this.introRevealing.set(false);
     this.introducing.set(true);
   }
 
@@ -28,6 +30,10 @@ export class App {
     if (!this.menuOpen()) return;
     this.menuOpen.set(false);
     button?.focus();
+  }
+
+  protected revealIntro(): void {
+    this.introRevealing.set(true);
   }
 
   protected finishIntro(moveFocus: boolean): void {
