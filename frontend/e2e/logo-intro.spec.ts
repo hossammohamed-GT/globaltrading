@@ -181,3 +181,30 @@ test('Escape completes the introduction without trapping the page', async ({ pag
   await expect(page.locator('app-logo-intro')).toHaveCount(0);
   await expect(page.locator('body')).not.toHaveCSS('overflow', 'hidden');
 });
+
+for (const colorScheme of ['light', 'dark'] as const) {
+  test(`${colorScheme}: left lens filters the live backdrop instead of an opaque color plate`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme, reducedMotion: 'no-preference' });
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    const intro = page.locator('app-logo-intro');
+    await expect.poll(() => intro.evaluate(el => el.getAnimations({ subtree: true }).length)).toBeGreaterThan(12);
+    await intro.evaluate(el => el.getAnimations({ subtree: true }).forEach(animation => { animation.pause(); animation.currentTime = 4200; }));
+    await expect(intro.locator('.intro-lens')).toHaveCSS('backdrop-filter', 'blur(12px) saturate(1.2)');
+    await expect(intro.locator('.lens-refraction')).toHaveCSS('display', 'none');
+    const alphas = await intro.locator('.lens-tint').evaluate(el => [...getComputedStyle(el).backgroundImage.matchAll(/rgba\([^)]*,\s*([\d.]+)\)/g)].map(match => Number(match[1])));
+    expect(alphas).toHaveLength(2);
+    expect(Math.max(...alphas)).toBeLessThanOrEqual(.24);
+    await page.getByRole('button', { name: 'Skip intro' }).click();
+  });
+}
+
+test('reduced transparency keeps an opaque readable alternative to the glass lens', async ({ page }) => {
+  const session = await page.context().newCDPSession(page);
+  await session.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-transparency', value: 'reduce' }] });
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('app-logo-intro .intro-lens')).toHaveCSS('backdrop-filter', 'none');
+  await expect(page.locator('app-logo-intro .lens-refraction')).toHaveCSS('display', 'none');
+  const colors = await page.locator('.lens-tint').evaluate(el => ({ tint: getComputedStyle(el).backgroundColor, solid: getComputedStyle(document.documentElement).getPropertyValue('--bg').trim() }));
+  expect(colors.tint).not.toContain('rgba');
+  await page.getByRole('button', { name: 'Skip intro' }).click();
+});

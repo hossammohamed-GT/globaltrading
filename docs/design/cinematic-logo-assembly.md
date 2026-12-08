@@ -57,7 +57,7 @@ The animation starts after logo images decode. An independent eight-second safet
 - The complete visual tableau is decorative to assistive technology; the skip control remains semantic and keyboard accessible.
 - The header's theme control remains available. Other homepage content is inert/visually suppressed while the opening is active, and background scrolling is locked only for that interval.
 - Keyboard skip transfers focus after Angular has rendered the visible content destination. A microtask-only focus handoff was insufficient once the background was visually suppressed; it was replaced with an after-render handoff.
-- Preparation hints are bounded to the intro elements and disappear with the component. The large smoky-glass treatment uses a pre-softened reference plate rather than animating a full-screen backdrop blur.
+- Preparation hints are bounded to the intro elements and disappear with the component. The curved left lens filters the live architectural backdrop, with a low-opacity tint and a fine specular edge. The pre-softened plate is retained only for browsers without backdrop-filter support.
 - Smartphone portrait, narrow 320 px and short landscape compositions preserve the logo, signature and skip control. Review caught a signature/button overlap at 1280 × 800; the desktop composition was raised and a non-overlap assertion was added.
 
 ## Assets
@@ -90,9 +90,20 @@ Real-time headless software-rendered captures showed substantial first-paint/tim
 
 - Source-layer reconstruction check: exact on white and black.
 - Unit suite: **11 passed across four files**, rechecked after the final focus-handoff adjustment.
-- Browser suite: **33 passed in the final complete run**. Cases cover both themes at desktop/mobile widths, intermediate versus settled assembly state, exact source handoff, replay/keyboard focus, narrow/short layouts and caption/button separation, theme persistence, motion preference changes, asset failures, decoding timeout, Escape, scroll unlock and existing discovery/brief regressions.
+- Browser suite: **36 passed in the latest complete run**. Cases cover both themes at desktop/mobile widths, intermediate versus settled assembly state, exact source handoff, replay/keyboard focus, narrow/short layouts and caption/button separation, theme persistence, motion preference changes, asset failures, decoding timeout, Escape, scroll unlock and existing discovery/brief regressions.
 - Axe WCAG 2 A/AA and 2.1 AA: no violations in the tested post-intro homepage/modal states. This is not an accessibility certification or a complete manual screen-reader audit.
-- Production build succeeds without budget warnings: 334.45 kB raw initial output, approximately 84.31 kB estimated transfer, excluding separately loaded image assets.
+- Production build succeeds without budget warnings: 335.43 kB raw initial output, approximately 84.39 kB estimated transfer, excluding separately loaded image assets.
 - Visual stills reviewed at 1440 × 900 light/dark, 390 × 844 light/dark, 320 × 568 light and 844 × 390 dark. Timeline frames additionally reviewed at 1280 × 800. These checks do not equal owner creative acceptance.
 
 The review gate remains the owner's judgment of this opening only. No other homepage redesign, PR merge or production deployment is authorized by this work.
+
+## Narrow correction — transparent left glass
+
+The owner specifically rejected the left lens as a flat color fill. Only that material treatment was changed; the logo surface, artwork, assembly choreography, geometry, background plates and homepage composition are unchanged.
+
+- Replaced the heavy navy/ivory veil with a tint whose maximum alpha is 24% in light mode and 22% in dark mode.
+- The lens now uses actual `backdrop-filter` / `-webkit-backdrop-filter`: 12 px blur and 1.2 saturation on desktop, 9 px blur on mobile. The architecture and warm light visibly continue through the surface rather than being replaced by a colored/pre-softened bitmap.
+- The pre-softened bitmap is hidden when live backdrop filtering is supported and is only an unsupported-browser fallback. Reduced-transparency/minimal-effects preferences retain a readable opaque alternative.
+- A thin reflected edge and inset highlight define the material without a solid panel fill. This does not change the pearl circular logo surface.
+- New browser assertions check live filtering, hidden fallback media and bounded tint alpha in both themes, plus the reduced-transparency alternative. The full suite passes 36 cases; unit tests remain 11 passing and the build has no budget warnings.
+- Both desktop/light-dark review stills and controlled timeline clips were regenerated. The review clips remain designed-timeline exports, not real-time performance evidence. Live blur adds compositing cost; representative physical-device smoothness remains unverified.
