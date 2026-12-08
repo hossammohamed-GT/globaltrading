@@ -217,3 +217,19 @@ test('reduced transparency keeps an opaque readable alternative to the glass len
   expect(colors.tint).not.toContain('rgba');
   await page.getByRole('button', { name: 'Skip intro' }).click();
 });
+
+test('logo sits directly on the glass without a white disc and has branded tab icons', async ({ page }) => {
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  const surface = page.locator('app-logo-intro .logo-plinth');
+  await expect(surface).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+  await expect(surface).toHaveCSS('background-image', 'none');
+  await expect(surface).toHaveCSS('box-shadow', 'none');
+  await expect(page.locator('.plinth-edge, .plinth-reflection')).toHaveCount(0);
+  for (const path of ['/favicon.ico', '/brand/favicon-32.png', '/brand/apple-touch-icon.png']) {
+    const response = await page.request.get(path);
+    expect(response.ok()).toBe(true);
+    expect(response.headers()['content-type']).toMatch(/image\//);
+  }
+  await expect(page.locator('link[rel="icon"][sizes="32x32"]')).toHaveAttribute('href', '/brand/favicon-32.png');
+  await page.getByRole('button', { name: 'Skip intro' }).click();
+});

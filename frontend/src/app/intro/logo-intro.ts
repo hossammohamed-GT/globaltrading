@@ -20,7 +20,6 @@ export class LogoIntro {
   private readonly setting = viewChild.required<ElementRef<HTMLElement>>('setting');
   private readonly signature = viewChild.required<ElementRef<HTMLElement>>('signature');
   private readonly sheen = viewChild.required<ElementRef<HTMLElement>>('sheen');
-  private readonly reflection = viewChild.required<ElementRef<HTMLElement>>('reflection');
   private readonly destroyRef = inject(DestroyRef);
   private readonly animations: Animation[] = [];
   private readonly cleanup: (() => void)[] = [];
@@ -94,7 +93,6 @@ export class LogoIntro {
     animate(this.pieces().nativeElement, [{ opacity: 1 }, { opacity: 0 }], { delay: 3200, duration: 1 });
     animate(this.mark().nativeElement, [{ opacity: 0 }, { opacity: 1 }], { delay: 3200, duration: 1 });
     animate(this.sheen().nativeElement, [{ opacity: 0, transform: 'translateX(-110%)' }, { opacity: .6, offset: .4 }, { opacity: 0, transform: 'translateX(110%)' }], { delay: 3100, duration: 1050, easing: 'ease-in-out' });
-    animate(this.reflection().nativeElement, [{ opacity: 0, transform: 'translateX(-100%) rotate(-25deg)' }, { opacity: .45, offset: .4 }, { opacity: 0, transform: 'translateX(130%) rotate(-25deg)' }], { delay: 2600, duration: 1500, easing: 'ease-in-out' });
     animate(this.signature().nativeElement, [{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { delay: 2850, duration: 950, easing: ease });
     const reveal = animate(this.veil().nativeElement, [{ opacity: 1, offset: 0 }, { opacity: 1, offset: .86 }, { opacity: 0 }], { duration: 5600, easing: 'linear' });
     reveal.finished.then(() => this.finish()).catch(() => {});

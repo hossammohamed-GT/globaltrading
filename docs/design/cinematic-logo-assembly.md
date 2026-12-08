@@ -116,3 +116,16 @@ The owner requested a further reduction of the glass treatment and reported that
 - The logo's rectangular artwork must fit inside a circle, not merely the circle's enclosing square. The previous fixed 79% width did not provide enough clearance for the wordmark's lower corners. The artwork now uses `calc(75% - 33px)` uniformly; the circle is unchanged. This reserves approximately 22 px of radial clearance, including on small landscape/portrait surfaces.
 - Added a geometric browser assertion for all four artwork-box corners: at least 20 px inside the circular boundary. It passes at 320 × 568, 1280 × 800 and 844 × 390. Light/dark transparency assertions and the reduced-transparency case also pass: **six targeted browser tests** after this follow-up. Unit suite: **11 passing**; production build: no warnings. The earlier full 36-test run predates this narrow follow-up and was not repeated for it.
 - Desktop and mobile stills were inspected; the linked light/dark motion-review exports and desktop stills were refreshed. Controlled timeline exports remain visual review artifacts, not real-time performance evidence.
+
+### Follow-up — logo directly on glass and browser identity
+
+The owner requested the logo directly on the glass, without the white circular surface. The previous disc and circular clearance requirement are superseded: its layout-only wrapper remains for stable composition/animation, but now has no background, border, shadow, clipping or edge. The moving disc reflection and its animation were removed. Artwork dimensions, original colors, six-part assembly, source handoff and the glass treatment are unchanged. No white disc is restored for reduced-transparency preferences.
+
+The browser tab now uses the genuine symbol from the supplied logo (wordmark excluded for small-size legibility). `frontend/tools/prepare-favicon.py` generates transparent 16–64 px ICO sizes, a 32 px PNG and a 180 px touch icon without redrawing/recoloring the mark. The default Angular favicon was replaced and explicit icon links added to the document head. Existing title text is unchanged.
+
+Verification of this follow-up:
+- Production build passes without budget warnings: 334.40 kB initial / approximately 84.19 kB transfer.
+- All 11 unit tests pass. The new browser case verifies the absence of a white disc/edge/reflection and checks icon links, successful responses and image content types.
+- Seven controlled desktop/mobile/partial-assembly screenshots have no overflow. Desktop light/dark images were visually inspected and review stills/clips refreshed; clips remain controlled timeline exports, not real-time playback proof.
+- Full browser suite: **34 passing / 3 failing** in the isolated run. The remaining failures are two desktop natural-exit timing assertions and the global-animation-cleanup assertion after skip. A first run concurrent with frame export was worse (31/37), so it was repeated without competing rendering. No test timeouts were relaxed or assertions removed to hide the failures. Software-browser real-time timing remains an unresolved limitation, not a verified device-performance result.
+- Original blue branding has lower contrast on the dark scene without the white disc. It is deliberately not recolored or placed on a replacement white plate; this is a focused owner-review iteration, not visual acceptance.

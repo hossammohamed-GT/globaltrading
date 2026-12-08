@@ -1,6 +1,7 @@
 # Global Trading UAE — Working Instructions / تعليمات العمل
 
 ## Current Slice — Logo Opening Only / نطاق الشغل الحالي
+- Latest owner direction supersedes the white circular logo surface: display original artwork directly on the glass with no white disc/edge/reflection. Preserve original colors and assembly. Browser favicon uses the source symbol, not the default Angular icon.
 - Latest narrow correction: the owner requested actual transparent glass on the opening’s left lens, not a solid navy fill. The live background must remain visible through it; preserve the existing logo assembly and all other composition. Reduced-transparency/minimal-effects fallbacks remain intentionally opaque.
 - The owner rejected the previous complete homepage result and commissioned only the opening as the next small review slice. Do not continue redesigning hero/brands/categories/products or claim their current composition is accepted.
 - The owner explicitly wants cinematic assembly of actual logo elements, not a static fade and not arbitrary raster slices. Current review implementation, source-fidelity proof, timing, accessibility and known software-rendering limits are in `docs/design/cinematic-logo-assembly.md`; this supersedes the earlier simple-opening prescription.

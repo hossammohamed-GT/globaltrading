@@ -9,13 +9,11 @@
   <div class="intro-masthead"><span class="masthead-rule"></span><span>GLOBAL TRADING<small>UNITED ARAB EMIRATES</small></span></div>
   <div class="intro-composition">
     <div class="logo-plinth" #plinth>
-      <div class="plinth-edge"></div>
       <div class="logo-object" #artwork>
         <div class="logo-pieces" #pieces>@for (part of parts; track part.id) {<img class="logo-part" [attr.data-logo-part]="part.id" [style.left.%]="part.left" [style.top.%]="part.top" [style.width.%]="part.width" [style.height.%]="part.height" [src]="'/brand/assembly/' + part.id + '.webp'" alt="" width="840" height="730">}</div>
         <img class="logo-original" #mark src="/brand/global-trading.webp" alt="" width="840" height="730" fetchpriority="high">
         <span class="logo-sheen"><span class="sheen-beam" #sheen></span></span>
       </div>
-      <span class="plinth-reflection" #reflection></span>
     </div>
     <div class="intro-signature" #signature><p>Considered materials.<br><em>Exceptional spaces.</em></p><span>SANITARYWARE <i>·</i> MATERIALS <i>·</i> FINISHING TOUCHES</span></div>
   </div>

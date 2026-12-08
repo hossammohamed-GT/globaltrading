@@ -5,7 +5,7 @@
 @media(max-height:720px) and (min-width:761px){.logo-plinth{width:min(30vw,330px)}.intro-composition{top:47%}.intro-signature{margin-top:15px}.intro-signature p{font-size:22px;margin-bottom:12px}.skip-intro{bottom:55px}.intro-footer{bottom:23px}}
 @media(max-height:650px) and (max-width:760px){.logo-plinth{width:min(67vw,260px)}.intro-composition{top:47%}.intro-signature{margin-top:12px}.intro-signature p{font-size:18px;margin-bottom:10px}.intro-signature>span{font-size:5px}.skip-intro{bottom:45px;min-height:46px;padding:10px 22px}.intro-footer{bottom:19px}}
 @media(max-height:450px){.intro-composition{top:49%;left:5vw;right:auto;width:52vw;display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center}.logo-plinth{width:min(27vw,220px)}.intro-signature{margin:0;text-align:left}.intro-signature p{font-size:19px}.intro-signature>span{display:none}.intro-lens{top:-40svh;left:-30vw;width:106vw;height:180svh;border-radius:50%}.intro-masthead{top:20px}.skip-intro{left:calc(31vw - 110px);transform:none;bottom:35px;min-width:220px;min-height:44px;padding:10px 20px}.intro-footer{bottom:15px;font-size:5px}.intro-masthead small{display:none}}
-@media(prefers-reduced-transparency:reduce){.lens-tint{background:var(--bg)}.logo-plinth{background:#eef3f7}}
+@media(prefers-reduced-transparency:reduce){.lens-tint{background:var(--bg)}}
 @media(forced-colors:active){.skip-intro{border:1px solid ButtonText;background:ButtonFace;color:ButtonText}}
 .logo-part,.logo-pieces,.logo-original,.logo-plinth,.intro-lens,.intro-setting{will-change:transform,opacity}
 
