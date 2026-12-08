@@ -1,5 +1,11 @@
 # Global Trading UAE — Working Instructions / تعليمات العمل
 
+## Latest Visual Direction — Current Precedence / الهوية الحالية
+- The owner selected the supplied legacy-site announcement image as the design-system identity, combined with the Global Trading logo colors: architectural realism, warm contextual lighting/materials, broad curved smoky glass, fine silver-lit edges and blue/silver interface accents. Apply `docs/design/architectural-glass-system.md`; the image is a style reference, not an instruction to add a development gate/countdown.
+- The owner explicitly rejected both the procedural 3D setting and the previous fractured-logo opening. This supersedes earlier instructions to preserve intro revision 2 or the procedural world. Keep the actual logo intact. The homepage now uses original illustrative imagery with lightweight scroll-bound motion, not Three.js; do not describe it as an exact copy of the reference recording or as manufacturer product geometry.
+- `2026-12-08 11-46-40.mp4` is the selected architectural/motion reference. The recording does not prove its rendering technology. Do not deploy reference frames/assets or assert that a simple animated image reproduces its water/distortion transitions.
+- الصورة اللي صاحب المشروع بعتها هي مرجع الهوية: خامات وإضاءة واقعية، جلاس دخاني ومنحنيات وحدود فضية، مع ألوان اللوجو. رفضه للوجو المتفكك ومشهد الـ3D يلغي تعليمات الحفاظ عليهم. النظام الحالي موثّق في الملف المذكور، مع بقاء البراندين والكاتيجوريز والمنتجات أساس الهوم، ومن غير توسيع النطاق أو نشر أو دمج.
+
 ## English
 
 ### Requirements gate

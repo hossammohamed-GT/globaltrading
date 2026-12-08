@@ -2,7 +2,7 @@
 <div class="experience" [class.is-introducing]="introducing()">
   <header class="site-header" (keydown.escape)="closeMenu(menuButton)">
     <a class="brand" href="#main" aria-label="Global Trading — home" [attr.tabindex]="introducing() ? -1 : null" [attr.aria-hidden]="introducing() ? true : null">
-      <span #brandTarget class="brand-mark" [class.waiting]="introducing()" [class.failed]="!logoAvailable()"><img src="/brand/global-trading.webp" alt="" width="840" height="730" fetchpriority="high" (error)="logoAvailable.set(false)"></span>
+      <span class="brand-mark" [class.waiting]="introducing()" [class.failed]="!logoAvailable()"><img src="/brand/global-trading.webp" alt="" width="840" height="730" fetchpriority="high" (error)="logoAvailable.set(false)"></span>
       <span class="brand-name">GLOBAL TRADING<span>UNITED ARAB EMIRATES</span></span>
     </a>
     <button #menuButton type="button" class="menu-toggle" aria-controls="primary-navigation" [attr.aria-expanded]="menuOpen()" (click)="menuOpen.set(!menuOpen())" [disabled]="introducing()">{{ menuOpen() ? 'Close' : 'Menu' }} <span aria-hidden="true">{{ menuOpen() ? '−' : '+' }}</span></button>
@@ -17,5 +17,5 @@
   <main id="main" tabindex="-1"><app-home [ready]="!introducing()" [attr.inert]="introducing() ? '' : null" /></main>
   <app-site-footer [attr.inert]="introducing() ? '' : null" [introducing]="introducing()" (replayRequested)="replay()" />
 </div>
-@if (introducing()) {<app-logo-intro [target]="brandTarget" (done)="finishIntro($event)" />}
+@if (introducing()) {<app-logo-intro (done)="finishIntro($event)" />}
 <span class="sr-only" role="status">{{ introducing() ? 'Global Trading introduction. You can skip this animation.' : 'Introduction complete.' }}</span>

@@ -1,5 +1,7 @@
 # Owner-Recorded Immersive References — Visual Feasibility Review
 
+> **Latest owner direction:** the owner subsequently selected `2026-12-08 11-46-40.mp4` specifically, rejected the procedural scene and fractured-logo opening, and selected a supplied architectural-glass image as the identity. See [Architectural Glass Design System](architectural-glass-system.md). Earlier conclusions below are assessment history, not proof of the reference engine or a requirement to retain Three.js.
+
 > **Subsequent owner decision:** after this assessment the owner explicitly commissioned the proposed connected 3D direction for the **homepage only**. The review-only authorization statements below describe the assessment stage; current implementation authority and evidence are recorded in [Connected 3D Homepage](../architecture/immersive-homepage-prototype.md). No wider public-site implementation is authorized.
 
 

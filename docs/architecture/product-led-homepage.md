@@ -1,5 +1,7 @@
 # Product-Led Homepage — Current Frontend Implementation
 
+> **Current visual revision:** the owner subsequently rejected the procedural scene and fractured-logo opening and selected the legacy-site glass identity plus the `11-46-40` recording. The product references/discovery functions below remain, but current visuals, motion, assets and superseding rules are in [Architectural Glass Design System](../design/architectural-glass-system.md). Three.js and the assembly/finish controls have been removed.
+
 ## Authority and acceptance status
 
 The owner explicitly commissioned implementation after supplying the LUFLY and DEANTE websites and rejecting the previous abstract 3D demonstration. This is a homepage-only frontend revision. It does not authorize other public routes, database/API integration, production deployment, commercial transactions or full SRS approval.

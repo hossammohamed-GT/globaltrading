@@ -13,6 +13,9 @@
   --art: #cfdeed;
   --glint: rgba(255,255,255,.65);
   --glass-edge: rgba(255,255,255,.6);
+  --panel-glass: rgba(246,249,252,.9);
+  --chapter-wash: rgba(238,242,246,.94);
+  --glass-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 18px 60px rgba(13,35,59,.12);
   color-scheme: light;
 }
 :root[data-theme="dark"] {
@@ -29,6 +32,9 @@
   --art: #20536b;
   --glint: rgba(146,213,255,.2);
   --glass-edge: rgba(234,248,255,.08);
+  --panel-glass: rgba(12,31,46,.9);
+  --chapter-wash: rgba(8,27,39,.92);
+  --glass-shadow: inset 0 1px 0 rgba(220,237,255,.15), 0 18px 60px rgba(0,8,16,.22);
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -57,3 +63,9 @@ a, button, input, select, textarea { touch-action: manipulation; }
 section[id], main[id] { scroll-margin-top: 112px; }
 body:has(dialog[open]) { overflow: hidden; }
 @media (max-width: 760px) { section[id], main[id] { scroll-margin-top: 96px; } }
+
+@media(prefers-reduced-transparency:reduce){:root{--panel-glass:var(--surface);--chapter-wash:var(--bg)}}
+:root[data-effects="minimal"]{--panel-glass:var(--surface);--chapter-wash:var(--bg)}
+
+:root[data-effects="minimal"] *, :root[data-effects="minimal"] *::before, :root[data-effects="minimal"] *::after{backdrop-filter:none!important}
+@media(prefers-reduced-transparency:reduce){*,*::before,*::after{backdrop-filter:none!important}}
