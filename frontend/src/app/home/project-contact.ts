@@ -1,4 +1,4 @@
-import { Component, DestroyRef, ElementRef, inject, signal, viewChild } from '@angular/core';
+import { Component, DestroyRef, ElementRef, inject, input, signal, viewChild } from '@angular/core';
 import { ArchitecturalMark } from './architectural-mark';
 
 @Component({
@@ -8,6 +8,7 @@ import { ArchitecturalMark } from './architectural-mark';
   styleUrl: './project-contact.css',
 })
 export class ProjectContact {
+  readonly compact = input(false);
   protected readonly inspiration = signal('');
   protected readonly downloaded = signal(false);
   private readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>('brief');

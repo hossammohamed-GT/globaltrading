@@ -1,7 +1,12 @@
+@if (!compact()) {
 <section id="project" class="project section-pad" aria-labelledby="project-title">
   <div class="project-top"><p class="eyebrow">06 / FROM POSSIBILITY TO PROJECT</p><span>LET'S FIND YOUR STARTING POINT.</span></div>
   <div class="project-layout"><div class="project-copy"><h2 id="project-title">Your next space.<br><em>Our next conversation.</em></h2><p class="body-copy">An idea, a material palette or a project taking shape.<br>Bring the details together in your project brief.</p><button type="button" class="solid-button" (click)="openBrief()">Prepare a project brief <span aria-hidden="true">↗</span></button><p class="local-note">Prototype tool: download a draft to your device. Nothing is sent.</p></div><div class="project-art"><app-architectural-mark /><span>FORMING CONNECTIONS / GLOBAL TRADING</span></div></div>
 </section>
+}
+@else {
+  <button type="button" class="solid-button" (click)="openBrief()">Prepare your project brief <span aria-hidden="true">↗</span></button>
+}
 <dialog #brief class="brief-dialog" aria-labelledby="brief-title" aria-describedby="brief-disclosure">
   <button type="button" class="dialog-close" (click)="close()" aria-label="Close project brief">×</button>
   <p class="eyebrow">YOUR STARTING POINT</p><h2 id="brief-title">A space worth<br>thinking about.</h2>

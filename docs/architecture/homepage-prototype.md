@@ -1,5 +1,8 @@
 # Homepage — Frontend Experience Prototype
 
+> **Historical implementation:** the image-led composition below has been superseded by the [connected 3D homepage](immersive-homepage-prototype.md). Its asset usage, dependency list and test results describe the earlier prototype, not the current homepage.
+
+
 ## Authority and scope
 
 The owner approved implementation of the proposed complete homepage narrative: cinematic logo entry, an architectural opening scene, a closer material perspective, product-world discovery, LUFLY/DEANTE discovery, a considered selection and a project-oriented closing. This supersedes the earlier opening-logo-only implementation boundary for this homepage prototype.

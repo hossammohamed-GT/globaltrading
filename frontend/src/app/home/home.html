@@ -1,0 +1,81 @@
+<div class="immersive-home" [class.simple-view]="simple() || status() === 'fallback'" [class.world-ready]="status() === 'ready'" [class.entry-pending]="!ready()">
+  <div class="world-stage" aria-hidden="true">
+    <canvas #worldCanvas class="world-canvas"></canvas>
+    @if (simple() || status() === 'fallback' || status() === 'loading') {
+      <div class="world-poster"><div class="poster-orbit"></div><app-architectural-mark /></div>
+    }
+    <div class="world-vignette"></div>
+    <div class="stage-coordinates"><span>GT / SPATIAL STUDY 001</span><span>{{ status() === 'ready' && !simple() ? 'REAL-TIME 3D' : 'ARCHITECTURAL STUDY' }}</span></div>
+    <div class="world-watermark">GLOBAL<br>TRADING</div>
+  </div>
+
+  <div class="journey">
+    <section id="perspective" class="journey-chapter opening-chapter" aria-labelledby="world-title">
+      <div class="chapter-content opening-content arrival">
+        <p class="eyebrow"><span class="chapter-dot"></span> A WORLD OF CONSIDERED POSSIBILITIES</p>
+        <h1 id="world-title">Beyond<br>the surface<span>.</span></h1>
+        <p class="chapter-copy">Not just what fills a space.<br>What makes it feel like nothing else.</p>
+        <a class="journey-link" href="#materials">Enter the perspective <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="opening-footnote"><span>ARCHITECTURE / MATERIAL / CONNECTION</span><span class="scroll-indicator">SCROLL TO ENTER <span aria-hidden="true">↓</span></span></div>
+    </section>
+
+    <section id="materials" class="journey-chapter" aria-labelledby="approach-title">
+      <div class="chapter-content">
+        <p class="eyebrow">01 — THE APPROACH</p>
+        <h2 id="approach-title">A space.<br>A feeling.<br><em>A possibility.</em></h2>
+        <p class="chapter-copy">Light through an arch. The quiet of stone.<br>Move closer. The story is in the details.</p>
+        <a class="journey-link" href="#collections">Take a closer look <span aria-hidden="true">↗</span></a>
+        <span class="specimen-note">ORIGINAL PROCEDURAL ARCHITECTURE</span>
+      </div>
+    </section>
+
+    <section id="collections" class="journey-chapter detail-chapter" aria-labelledby="detail-title">
+      <div class="chapter-content">
+        <p class="eyebrow">02 — THE DETAIL</p>
+        <h2 id="detail-title">Small detail.<br><em>Entirely different.</em></h2>
+        <p class="chapter-copy">Explore a sculptural fitting in three dimensions.<br>A study in proportion, finish and presence.</p>
+        <div class="finish-controls" role="group" aria-label="Concept fitting finish">
+          @for (option of finishes; track option) {
+            <button type="button" class="finish-button" [class]="'finish-button finish-' + option" [attr.aria-label]="'Preview ' + option + ' finish'" [attr.aria-pressed]="finish() === option" (click)="finish.set(option)"><span aria-hidden="true"></span><span>{{ option }}</span></button>
+          }
+        </div>
+        <button type="button" class="assembly-button" [attr.aria-pressed]="exploded()" (click)="exploded.set(!exploded())">{{ exploded() ? 'Reassemble the concept' : 'Explore the assembly' }} <span aria-hidden="true">{{ exploded() ? '−' : '+' }}</span></button>
+        <p class="specimen-note">UNBRANDED CONCEPT / NOT AN ENGINEERING ASSEMBLY<br>Finish studies only. Not catalog variants or verified specifications.</p>
+      </div>
+    </section>
+
+    <section id="brands" class="journey-chapter brands-chapter" aria-labelledby="connections-title">
+      <div class="chapter-content">
+        <p class="eyebrow">03 — THE CONNECTIONS</p>
+        <h2 id="connections-title">Different worlds.<br><em>Shared perspective.</em></h2>
+        <p class="chapter-copy">Discover the names in our portfolio.<br>Two perspectives. One Global Trading experience.</p>
+        <div class="spatial-brand-options" role="group" aria-label="Choose a brand perspective"><button type="button" [attr.aria-pressed]="brand() === 'LUFLY'" (click)="brand.set('LUFLY')"><span>01</span> LUFLY <span aria-hidden="true">↗</span></button><button type="button" [attr.aria-pressed]="brand() === 'DEANTE'" (click)="brand.set('DEANTE')"><span>02</span> DEANTE <span aria-hidden="true">↗</span></button></div>
+        <p class="brand-status" role="status">{{ brand() }} / SELECTED PERSPECTIVE</p>
+        <p class="specimen-note">Abstract portal sculptures, not manufacturer products.<br>Approved brand catalogs will be connected separately.</p>
+      </div>
+    </section>
+
+    <section id="project" class="journey-chapter closing-chapter" aria-labelledby="project-title">
+      <div class="chapter-content">
+        <p class="eyebrow">04 — YOUR PERSPECTIVE</p>
+        <h2 id="project-title">Imagine<br>what's <em>next.</em></h2>
+        <p class="chapter-copy">Your ideas. Your materials. Your next space.<br>Every connection begins with a possibility.</p>
+        <app-project-contact [compact]="true" />
+        <p class="specimen-note">LOCAL DRAFT ONLY / NOTHING IS SENT</p>
+        <a class="back-to-world" href="#perspective">Return to the world <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </div>
+</div>
+
+<aside class="world-controls" aria-label="Experience controls">
+  <nav class="chapter-navigation" aria-label="Spatial chapters">
+    @for (chapter of chapters; track chapter.id; let i = $index) {<a [href]="'#' + chapter.id" [attr.aria-current]="active() === i ? 'step' : null" [attr.aria-label]="chapter.name" [class.active]="active() === i"><span class="chapter-number">0{{ i + 1 }}</span><span class="chapter-label">{{ chapter.name }}</span><span class="chapter-line" aria-hidden="true"></span></a>}
+  </nav>
+  <div class="experience-settings">
+    <span class="render-status" role="status">{{ status() === 'loading' ? 'Preparing 3D world…' : status() === 'ready' && !simple() ? '3D WORLD / READY' : 'SIMPLIFIED VIEW' }}</span>
+    @if (status() === 'ready' && !simple() && !reduced()) {<button type="button" (click)="paused.set(!paused())" [attr.aria-pressed]="paused()">{{ paused() ? 'Resume camera' : 'Pause camera' }}</button>}
+    <button type="button" (click)="toggleSimple()" [attr.aria-pressed]="simple()">{{ simple() ? 'Try 3D view' : 'Simplified view' }}</button>
+  </div>
+</aside>

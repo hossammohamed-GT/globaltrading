@@ -14,7 +14,7 @@ describe('App homepage shell', () => {
     await fixture.whenStable();
     const element: HTMLElement = fixture.nativeElement;
     expect(element.querySelector('.brand')?.getAttribute('aria-label')).toBe('Global Trading — home');
-    expect(element.querySelector('h1')?.textContent).toContain('Spaces that');
+    expect(element.querySelector('h1')?.textContent).toContain('Beyond');
     expect(element.querySelector('.replay')?.textContent).toContain('Replay introduction');
   });
 
@@ -36,6 +36,6 @@ describe('App homepage shell', () => {
     await fixture.whenStable();
     expect(fixture.nativeElement.querySelector('form[action]')).toBeNull();
     expect(fixture.nativeElement.querySelector('input[type=password], input[name=card]')).toBeNull();
-    expect(fixture.nativeElement.querySelector('iframe, canvas, video, audio')).toBeNull();
+    expect(fixture.nativeElement.querySelector('iframe, video, audio')).toBeNull();
   });
 });

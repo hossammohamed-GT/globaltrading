@@ -1,5 +1,8 @@
 # Homepage Prototype — Asset Register
 
+> **Historical image studies:** the current [connected 3D homepage](../architecture/immersive-homepage-prototype.md) uses procedural geometry rather than the images listed below. These retained assets are not current homepage product or brand evidence.
+
+
 ## Representation boundary
 
 The owner authorized a frontend-only homepage review with static content. The generated media below supports architectural mood and interface composition only. It is not verified product evidence, manufacturer photography, a completed Global Trading project, a client commission, or a technical specification. No third-party site imagery or animation code was copied.

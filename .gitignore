@@ -1,0 +1,3 @@
+# Local research, browser tooling and extracted video evidence.
+.cache/
+.venv/
