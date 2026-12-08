@@ -1,4 +1,4 @@
-> **Historical, replaced:** The owner subsequently supplied the actual responsive showroom HTML and requested a white-mode replacement without hover/inspection UI. See [Owner Showroom — White Intro](owner-showroom-white-intro.md) for the current implementation and verification. The runtime described below has been removed.
+> **Historical, replaced:** The owner subsequently supplied the actual responsive showroom HTML and requested the supplied showroom used exactly as supplied, with only the prior six-part animated logo substituted and no hover/inspection UI. See [Owner Showroom — Original Intro](owner-showroom-original-intro.md) for the current implementation and verification. The runtime described below has been removed.
 
 > **Superseded visual/material treatment:** The current owner-requested image-3 brand reveal, its actual-page aperture, verification and unresolved smoothness limitation are documented in [Brand Reveal — Image-3](brand-reveal-image-3.md). Historical results and exact-original-color handoff descriptions below apply to earlier revisions. Reused review video/still paths have been refreshed for the new iteration.
 

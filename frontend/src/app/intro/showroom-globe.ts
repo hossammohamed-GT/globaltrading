@@ -1,4 +1,4 @@
-// Adapted from the owner-supplied responsive showroom's Canvas 2D globe.
+// Owner-supplied responsive showroom Canvas 2D globe, ported with cleanup on exit.
 type GlobePoint = { lat: number; lon: number; cosLat: number; sinLat: number; size: number; bright: number; twinklePhase: number };
 
 export function startShowroomGlobe(globeCanvas: HTMLCanvasElement, animated = true): () => void {
@@ -139,7 +139,7 @@ export function startShowroomGlobe(globeCanvas: HTMLCanvasElement, animated = tr
 
     gctx.save();
     gctx.lineWidth = Math.max(0.7, W * 0.0012);
-    gctx.strokeStyle = "rgba(154, 116, 58, 0.17)";
+    gctx.strokeStyle = "rgba(245, 198, 118, 0.11)";
 
     for (let latDeg = -45; latDeg <= 75; latDeg += 20) {
       const lat = (latDeg * Math.PI) / 180;
@@ -209,7 +209,7 @@ export function startShowroomGlobe(globeCanvas: HTMLCanvasElement, animated = tr
         gctx.fill();
       }
 
-      gctx.fillStyle = "rgba(151, 110, 47, " + alpha.toFixed(3) + ")";
+      gctx.fillStyle = "rgba(255, 224, 152, " + alpha.toFixed(3) + ")";
       gctx.beginPath();
       gctx.arc(sx, sy, rad, 0, Math.PI * 2);
       gctx.fill();
@@ -239,7 +239,7 @@ export function startShowroomGlobe(globeCanvas: HTMLCanvasElement, animated = tr
           started = false;
         }
       }
-      gctx.strokeStyle = "rgba(155, 111, 42, 0.3)";
+      gctx.strokeStyle = "rgba(255, 214, 132, 0.26)";
       gctx.stroke();
     }
     gctx.restore();

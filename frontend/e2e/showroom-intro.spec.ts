@@ -12,7 +12,7 @@ async function freezeIntro(page: Page, time = 4250) {
 
 for (const colorScheme of ['light', 'dark'] as const) {
   for (const width of [1440, 390]) {
-    test(`${colorScheme} ${width}: white owner showroom finishes naturally and preserves the homepage theme`, async ({ page }) => {
+    test(`${colorScheme} ${width}: original dark owner showroom finishes naturally and preserves the homepage theme`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });
       await page.emulateMedia({ colorScheme, reducedMotion: 'no-preference' });
       const errors: string[] = [], requests: string[] = [];
@@ -20,15 +20,17 @@ for (const colorScheme of ['light', 'dark'] as const) {
       page.on('request', request => requests.push(request.url()));
       await page.goto('/', { waitUntil: 'domcontentloaded' });
       const opening = page.locator('app-showroom-intro');
-      await expect(opening).toHaveCSS('color-scheme', 'light');
-      await expect(opening.locator('.scene-base')).toHaveAttribute('src', '/images/showroom-intro/scene-white.webp');
-      await expect(opening.locator('.logo-piece')).toHaveCount(5);
+      await expect(opening).toHaveCSS('color-scheme', 'dark');
+      await expect(opening.locator('.scene-base')).toHaveAttribute('src', '/images/showroom-intro/scene-original.webp');
+      await expect(opening.locator('[data-logo-part]')).toHaveCount(6);
+      await expect(opening.locator('.symbol-lock')).toHaveAttribute('src', '/brand/intro-mark/symbol.webp');
+      await expect(opening.locator('.wordmark-lock')).toHaveAttribute('src', '/brand/intro-mark/wordmark.webp');
       await expect(page.locator('.site-header')).toHaveCSS('visibility', 'hidden');
       await expect(opening).toHaveCount(0, { timeout: 11000 });
       await expect(page.locator('html')).toHaveAttribute('data-theme', colorScheme);
       await expect(page.locator('.arrival')).toHaveCSS('opacity', '1');
       await expect(page.locator('app-home')).not.toHaveAttribute('inert', '');
-      expect(requests.some(url => /\/images\/intro\/|\/brand\/reveal\/|\/brand\/assembly\/|rocket-loader|cdn-cgi/.test(url))).toBe(false);
+      expect(requests.some(url => /\/images\/intro\/|\/brand\/reveal\/|\/brand\/assembly\/|scene-white|\/images\/showroom-intro\/piece-|rocket-loader|cdn-cgi/.test(url))).toBe(false);
       expect(errors).toEqual([]);
       const report = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
       expect(report.violations).toEqual([]);
@@ -47,7 +49,7 @@ for (const viewport of [
     const opening = await freezeIntro(page);
     const stage = await opening.locator('.scene-inner-stage').boundingBox();
     expect(stage!.width / stage!.height).toBeCloseTo(1672 / 941, 2);
-    for (const selector of ['.text-title', '.text-uae', '.text-tagline', '.enter-website']) {
+    for (const selector of ['.text-title-stage', '.text-uae', '.text-tagline', '.enter-website']) {
       const box = await opening.locator(selector).boundingBox();
       expect(box).toBeTruthy();
       expect(box!.x).toBeGreaterThanOrEqual(0);
@@ -72,26 +74,31 @@ test('hover has no inspection labels, popups, hidden control dock or parallax', 
   const opening = await freezeIntro(page);
   await expect(opening.locator('button')).toHaveCount(1);
   await expect(opening.locator('[title], [role="dialog"], .hotspot-svg, .hover-pill, .control-dock, .modal-backdrop')).toHaveCount(0);
-  const before = await opening.textContent();
+  const normalize = (value: string | null) => (value ?? '').replace(/\d+%/, '');
+  const before = normalize(await opening.textContent());
   for (const position of [{ x: 150, y: 300 }, { x: 500, y: 300 }, { x: 1200, y: 300 }]) await page.mouse.move(position.x, position.y);
-  expect(await opening.textContent()).toBe(before);
+  expect(normalize(await opening.textContent())).toBe(before);
   await expect(opening.locator('.scene-frame')).toHaveCSS('transform', 'none');
   await page.getByRole('button', { name: 'Skip intro' }).click();
 });
 
-test('five supplied pieces assemble, settle on the supplied mark, and use no fake loading percentage', async ({ page }) => {
+test('six prior-logo pieces assemble with the prior animation and settle on the prior mark', async ({ page }) => {
   await page.goto('/', { waitUntil: 'domcontentloaded' });
   const opening = await freezeIntro(page, 1000);
-  await expect(opening.locator('.logo-full-lock')).toHaveCSS('opacity', '0');
-  await expect(opening.locator('.logo-piece-5')).toHaveCSS('opacity', '0');
-  await expect(opening.locator('.logo-piece-3')).not.toHaveCSS('transform', 'none');
+  await expect(opening.locator('.symbol-lock')).toHaveCSS('opacity', '0');
+  await expect(opening.locator('.wordmark-lock')).toHaveCSS('opacity', '0');
+  await expect(opening.locator('[data-logo-part="trading"]')).toHaveCSS('opacity', '0');
+  await expect(opening.locator('[data-logo-part="architecture"]')).not.toHaveCSS('transform', 'none');
   await opening.evaluate(el => el.getAnimations({ subtree: true }).forEach(animation => { animation.currentTime = 4250; }));
-  await expect(opening.locator('.logo-full-lock')).toHaveCSS('opacity', '1');
+  await expect(opening.locator('.symbol-lock')).toHaveCSS('opacity', '1');
+  await expect(opening.locator('.wordmark-lock')).toHaveCSS('opacity', '1');
   await expect(opening.locator('.logo-pieces')).toHaveCSS('opacity', '0');
-  await expect(opening.locator('.text-title')).toHaveCSS('opacity', '1');
-  await expect(opening.locator('.loader-overlay')).toHaveCSS('opacity', '0');
-  await expect(opening.locator('.loader-percent, [role="progressbar"]')).toHaveCount(0);
-  await expect(opening.locator('.loader-fill')).toHaveCSS('transform', 'matrix(1, 0, 0, 1, 0, 0)');
+  await expect(opening.locator('.text-uae')).toHaveCSS('opacity', '1');
+  await expect(opening.locator('.loader-percent')).toHaveText('100%', { timeout: 7000 });
+  await expect(opening.locator('.loader-overlay')).toHaveClass(/done/, { timeout: 7000 });
+  const fill = await opening.locator('.loader-fill').boundingBox();
+  const track = await opening.locator('.loader-track').boundingBox();
+  expect(fill!.width / track!.width).toBeGreaterThan(.99);
   await page.getByRole('button', { name: 'Skip intro' }).click();
 });
 
@@ -149,9 +156,9 @@ test('save-data skips the showroom and leaves minimal effects', async ({ page })
   await expect(page.locator('html')).toHaveAttribute('data-effects', 'minimal');
 });
 
-for (const asset of ['scene-white*.webp', 'logo.webp', 'piece-3.webp']) {
+for (const asset of ['scene-original.webp', 'symbol.webp', 'architecture.webp']) {
   test(`missing ${asset} cannot trap the visitor`, async ({ page }) => {
-    await page.route(`**/images/showroom-intro/${asset}`, route => route.abort());
+    await page.route(`**/${asset}`, route => route.abort());
     await page.goto('/');
     await expect(page.locator('app-showroom-intro')).toHaveCount(0);
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
