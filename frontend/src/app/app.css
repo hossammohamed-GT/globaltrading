@@ -13,3 +13,7 @@
 @media(max-width:760px){.primary-navigation{padding:15px 24px;border-radius:22px;background:var(--surface)}}
 :host-context([data-effects="minimal"]) .site-header{backdrop-filter:none;background:var(--surface)}
 @media(prefers-reduced-transparency:reduce){.site-header{backdrop-filter:none;background:var(--surface)}}
+
+.is-introducing .site-header{backdrop-filter:none;box-shadow:none}.is-introducing .theme-switch{background:var(--surface);border-color:var(--line);box-shadow:0 4px 20px #0000000a}
+
+.is-introducing main,.is-introducing app-site-footer{visibility:hidden}

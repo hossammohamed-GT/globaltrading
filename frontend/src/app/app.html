@@ -1,4 +1,4 @@
-<a class="skip-link" href="#main" (click)="finishIntro(false)">Skip to content</a>
+<a class="skip-link" href="#main" (click)="finishIntro(true)">Skip to content</a>
 <div class="experience" [class.is-introducing]="introducing()">
   <header class="site-header" (keydown.escape)="closeMenu(menuButton)">
     <a class="brand" href="#main" aria-label="Global Trading — home" [attr.tabindex]="introducing() ? -1 : null" [attr.aria-hidden]="introducing() ? true : null">

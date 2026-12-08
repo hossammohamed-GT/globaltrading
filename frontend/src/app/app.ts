@@ -1,4 +1,4 @@
-import { Component, ElementRef, inject, signal } from '@angular/core';
+import { Component, ElementRef, Injector, afterNextRender, inject, signal } from '@angular/core';
 import { Theme } from './core/theme';
 import { LogoIntro } from './intro/logo-intro';
 import { Home } from './home/home';
@@ -15,6 +15,7 @@ export class App {
   protected readonly introducing = signal(true);
   protected readonly logoAvailable = signal(true);
   protected readonly menuOpen = signal(false);
+  private readonly injector = inject(Injector);
   private readonly root = inject<ElementRef<HTMLElement>>(ElementRef);
 
   protected replay(): void {
@@ -31,6 +32,6 @@ export class App {
 
   protected finishIntro(moveFocus: boolean): void {
     this.introducing.set(false);
-    if (moveFocus) queueMicrotask(() => this.root.nativeElement.querySelector<HTMLElement>('main')?.focus({ preventScroll: true }));
+    if (moveFocus) afterNextRender(() => this.root.nativeElement.querySelector<HTMLElement>('main')?.focus({ preventScroll: true }), { injector: this.injector });
   }
 }

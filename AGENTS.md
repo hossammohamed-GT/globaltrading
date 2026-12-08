@@ -1,5 +1,11 @@
 # Global Trading UAE — Working Instructions / تعليمات العمل
 
+## Current Slice — Logo Opening Only / نطاق الشغل الحالي
+- The owner rejected the previous complete homepage result and commissioned only the opening as the next small review slice. Do not continue redesigning hero/brands/categories/products or claim their current composition is accepted.
+- The owner explicitly wants cinematic assembly of actual logo elements, not a static fade and not arbitrary raster slices. Current review implementation, source-fidelity proof, timing, accessibility and known software-rendering limits are in `docs/design/cinematic-logo-assembly.md`; this supersedes the earlier simple-opening prescription.
+- The six semantic layers reconstruct the supplied logo exactly; the settled state uses the untouched original. New generated architectural plates are illustrative backgrounds only. Do not call the controlled timeline-review videos real-time performance recordings.
+- المطلوب حاليًا افتتاحية اللوجو فقط للمراجعة قبل باقي الهوم. اللوجو يتجمع من عناصره الحقيقية ويستقر على الأصل، مش يتبدل بلوجو مولّد أو تقطيع عشوائي. النسخة اللي تحت الافتتاحية لسه مرفوضة بصريًا؛ نجاح الاختبارات أو فيديو معاينة الحركة مش اعتماد بصري ولا إثبات للسلاسة على الأجهزة الفعلية.
+
 ## Latest Visual Direction — Current Precedence / الهوية الحالية
 - The owner selected the supplied legacy-site announcement image as the design-system identity, combined with the Global Trading logo colors: architectural realism, warm contextual lighting/materials, broad curved smoky glass, fine silver-lit edges and blue/silver interface accents. Apply `docs/design/architectural-glass-system.md`; the image is a style reference, not an instruction to add a development gate/countdown.
 - The owner explicitly rejected both the procedural 3D setting and the previous fractured-logo opening. This supersedes earlier instructions to preserve intro revision 2 or the procedural world. Keep the actual logo intact. The homepage now uses original illustrative imagery with lightweight scroll-bound motion, not Three.js; do not describe it as an exact copy of the reference recording or as manufacturer product geometry.

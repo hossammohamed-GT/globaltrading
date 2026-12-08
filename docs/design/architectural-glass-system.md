@@ -1,5 +1,7 @@
 # Global Trading — Architectural Glass Design System
 
+> **Latest owner review:** the owner rejected the homepage composition and simple logo fade described below, then commissioned only a carefully reviewed cinematic logo-opening slice. See [Cinematic Logo Assembly](cinematic-logo-assembly.md). The supplied identity image remains a reference, but the earlier page composition and simple-opening prescription are not accepted and must not be treated as a mandate to extend the design.
+
 ## Design authority
 
 The owner's latest instruction establishes the supplied legacy-site announcement image as the identity reference, combined with Global Trading's logo colors. It explicitly rejects the procedural 3D homepage and the previous fractured-logo opening, requests more prominent glass, and selects `2026-12-08 11-46-40.mp4` as the motion reference.

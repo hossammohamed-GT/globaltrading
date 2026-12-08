@@ -3,7 +3,7 @@ import AxeBuilder from '@axe-core/playwright';
 
 for (const colorScheme of ['light', 'dark'] as const) {
   for (const viewport of [{ width: 1440, height: 1000 }, { width: 390, height: 844 }]) {
-    test(`${colorScheme} ${viewport.width}: unmodified logo, glass reveal, replay, accessibility`, async ({ page }) => {
+    test(`${colorScheme} ${viewport.width}: semantic logo assembly, original-art handoff, replay and accessibility`, async ({ page }) => {
       await page.emulateMedia({ colorScheme, reducedMotion: 'no-preference' });
       await page.setViewportSize(viewport);
       const errors: string[] = [];
@@ -11,9 +11,11 @@ for (const colorScheme of ['light', 'dark'] as const) {
       await page.goto('/', { waitUntil: 'domcontentloaded' });
       await expect(page.getByRole('button', { name: 'Skip intro' })).toBeVisible();
       await expect(page.locator('.theme-switch')).toBeVisible();
-      await expect(page.locator('.logo-portrait img')).toHaveAttribute('src', '/brand/global-trading.webp');
+      await expect(page.locator('.logo-original')).toHaveAttribute('src', '/brand/global-trading.webp');
+      await expect(page.locator('.logo-part')).toHaveCount(6);
+      expect(await page.locator('.intro-setting img').getAttribute('src')).toContain(`suite-${colorScheme}.webp`);
       await expect(page.locator('.logo-facet, .letter, .sequence-number')).toHaveCount(0);
-      await expect(page.locator('.logo-portrait img')).toHaveCSS('transform', 'none');
+      await expect(page.locator('.logo-original')).toHaveCSS('transform', 'none');
       await expect(page.locator('app-logo-intro')).toHaveCount(0, { timeout: 10000 });
       await expect(page.locator('.brand-mark')).toHaveCSS('opacity', '1');
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
@@ -38,7 +40,7 @@ test('theme switches during the opening and persists on refresh', async ({ page 
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-  await expect(page.locator('app-logo-intro')).toHaveCount(0, { timeout: 5500 });
+  await expect(page.locator('app-logo-intro')).toHaveCount(0, { timeout: 11000 });
 });
 
 test('reduced motion and a preference change skip the animation', async ({ page }) => {
@@ -80,7 +82,7 @@ test('stalled decoding has a hard timeout', async ({ page }) => {
     HTMLImageElement.prototype.decode = () => new Promise(() => {});
   });
   await page.goto('/', { waitUntil: 'domcontentloaded' });
-  await expect(page.locator('app-logo-intro')).toHaveCount(0, { timeout: 6000 });
+  await expect(page.locator('app-logo-intro')).toHaveCount(0, { timeout: 11000 });
 });
 
 test('save-data disables opening animation and glass blur', async ({ page }) => {
@@ -102,22 +104,80 @@ test('320px layout and keyboard skip-to-content', async ({ page }) => {
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
-test('the short opening is decorative, has no fake loader and cleans up its animations', async ({ page }) => {
+test('the opening assembles genuine artwork, switches to the original and cleans up', async ({ page }) => {
   await page.goto('/', { waitUntil: 'domcontentloaded' });
   const opening = page.locator('app-logo-intro');
-  await expect(opening.locator('.intro-glass')).toContainText('A considered');
+  await expect.poll(() => opening.evaluate(el => el.getAnimations({ subtree: true }).length)).toBeGreaterThan(12);
+  await opening.evaluate(el => el.getAnimations({ subtree: true }).forEach(animation => { animation.pause(); animation.currentTime = 1600; }));
+  await expect(opening.locator('.logo-original')).toHaveCSS('opacity', '0');
+  await expect(opening.locator('[data-logo-part="architecture"]')).toHaveCSS('visibility', 'visible');
+  await expect(opening.locator('[data-logo-part="trading"]')).toHaveCSS('opacity', '0');
+  const moving = await opening.locator('[data-logo-part="blue-orbit"]').evaluate(el => getComputedStyle(el).transform);
+  expect(moving).not.toBe('none');
+  await opening.evaluate(el => el.getAnimations({ subtree: true }).forEach(animation => { animation.currentTime = 4200; }));
+  await expect(opening.locator('.logo-original')).toHaveCSS('opacity', '1');
+  await expect(opening.locator('.logo-pieces')).toHaveCSS('opacity', '0');
+  await expect(opening.locator('.intro-signature')).toContainText('Considered materials.');
   await expect(opening.locator('.intro-veil')).toHaveAttribute('aria-hidden', 'true');
   await expect(opening.locator('[role="progressbar"], .sequence-number, canvas')).toHaveCount(0);
-  await expect(opening).toHaveCount(0, { timeout: 6000 });
+  await opening.evaluate(el => el.getAnimations({ subtree: true }).forEach(animation => animation.finish()));
+  await expect(opening).toHaveCount(0, { timeout: 11000 });
   await page.waitForTimeout(800);
   expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
 });
 
-test('skip cancels the glass reveal and no animations remain', async ({ page }) => {
+test('skip cancels the assembly and no animations remain', async ({ page }) => {
   await page.goto('/', { waitUntil: 'domcontentloaded' });
   await page.waitForTimeout(700);
   await page.getByRole('button', { name: 'Skip intro' }).click();
   await expect(page.locator('.intro-veil')).toHaveCount(0);
   await page.waitForTimeout(1000);
   await expect.poll(() => page.evaluate(() => document.getAnimations().length)).toBe(0);
+});
+
+for (const viewport of [{ width: 320, height: 568 }, { width: 1280, height: 800 }, { width: 844, height: 390 }]) {
+  test(`${viewport.width}x${viewport.height}: assembled logo, caption and skip fit the screen`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    const intro = page.locator('app-logo-intro');
+    await expect.poll(() => intro.evaluate(el => el.getAnimations({ subtree: true }).length)).toBeGreaterThan(12);
+    await intro.evaluate(el => el.getAnimations({ subtree: true }).forEach(animation => { animation.pause(); animation.currentTime = 4200; }));
+    for (const selector of ['.logo-plinth', '.intro-signature', '.skip-intro']) {
+      const bounds = await intro.locator(selector).boundingBox();
+      expect(bounds).toBeTruthy();
+      expect(bounds!.x).toBeGreaterThanOrEqual(0);
+      expect(bounds!.y).toBeGreaterThanOrEqual(0);
+      expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(viewport.width);
+      expect(bounds!.y + bounds!.height).toBeLessThanOrEqual(viewport.height);
+    }
+    const caption = await intro.locator('.intro-signature').boundingBox();
+    const skip = await intro.locator('.skip-intro').boundingBox();
+    expect(caption!.y + caption!.height).toBeLessThan(skip!.y);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    await page.getByRole('button', { name: 'Skip intro' }).click();
+    await expect(intro).toHaveCount(0);
+  });
+}
+
+test('a missing assembly layer exits safely instead of displaying a broken mark', async ({ page }) => {
+  await page.route('**/brand/assembly/blue-orbit.webp', route => route.abort());
+  await page.goto('/');
+  await expect(page.locator('app-logo-intro')).toHaveCount(0);
+  await expect(page.locator('.brand-mark img')).toBeVisible();
+});
+
+test('missing architectural plates cannot block logo assembly or the skip control', async ({ page }) => {
+  await page.route('**/images/intro/**', route => route.abort());
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  await expect(page.getByRole('button', { name: 'Skip intro' })).toBeVisible();
+  await page.getByRole('button', { name: 'Skip intro' }).click();
+  await expect(page.locator('app-logo-intro')).toHaveCount(0);
+});
+
+test('Escape completes the introduction without trapping the page', async ({ page }) => {
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('app-logo-intro')).toHaveCount(1);
+  await page.keyboard.press('Escape');
+  await expect(page.locator('app-logo-intro')).toHaveCount(0);
+  await expect(page.locator('body')).not.toHaveCSS('overflow', 'hidden');
 });
