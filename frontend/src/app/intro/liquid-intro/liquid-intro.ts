@@ -32,13 +32,17 @@ export class LiquidIntro {
   private readonly loaderOverlay = viewChild.required<ElementRef<HTMLElement>>('loaderOverlay');
   private readonly loaderFill = viewChild.required<ElementRef<HTMLElement>>('loaderFill');
   private readonly loaderPercent = viewChild.required<ElementRef<HTMLElement>>('loaderPercent');
+  private readonly revealRing = viewChild.required<ElementRef<HTMLElement>>('revealRing');
 
   private liquidAnimId = 0;
   private loaderAnimId = 0;
+  private revealAnimId = 0;
+  private lastRenderTime = 0;
   private introTimers: number[] = [];
   private introWaveStart = 0;
   private finished = false;
   private cleanup: (() => void)[] = [];
+  private readonly id = Math.random().toString(36).slice(2, 8);
 
   constructor() {
     // Defer the start to a macrotask so SSR/hydration can settle before the
@@ -62,10 +66,10 @@ export class LiquidIntro {
     const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
     if (connection?.saveData) document.documentElement.dataset['effects'] = 'minimal';
     if (preference.matches || connection?.saveData || !this.host.nativeElement.animate) { this.finish(); return; }
-    const exit = () => { console.log('LIQUID_INTRO_EXIT'); this.finish(); };
+    const exit = () => { this.finish(); };
     const onKey = (event: KeyboardEvent) => { if (event.key === 'Escape') this.finish(true); };
-    const onPreference = () => { console.log('LIQUID_INTRO_PREF', preference.matches); if (preference.matches) this.finish(); };
-    const onVisibility = () => { console.log('LIQUID_INTRO_VIS', document.hidden); if (document.hidden) this.finish(); };
+    const onPreference = () => { if (preference.matches) this.finish(); };
+    const onVisibility = () => { if (document.hidden) this.finish(); };
     document.addEventListener('keydown', onKey);
     document.addEventListener('visibilitychange', onVisibility);
     preference.addEventListener('change', onPreference);
@@ -81,7 +85,9 @@ export class LiquidIntro {
     Promise.all(images.map(image => image.decode())).then(() => {
       if (this.finished || this.destroyRef.destroyed) return;
       this.play();
-    }).catch(exit);
+    }).catch(err => {
+      exit();
+    });
   }
 
   private play(): void {
@@ -128,8 +134,8 @@ export class LiquidIntro {
       };
     };
 
-    const STREAMS = Array.from({ length: 14 }, (_, i) => ({
-      offset: (i / 14) + Math.random() * 0.05,
+    const STREAMS = Array.from({ length: 8 }, (_, i) => ({
+      offset: (i / 8) + Math.random() * 0.05,
       speed: 0.11 + (i % 4) * 0.032,
       length: 0.11 + (i % 3) * 0.055,
       lateral: ((i % 5) - 2) * 0.011,
@@ -137,7 +143,7 @@ export class LiquidIntro {
       width: 1.5 + (i % 3) * 1.15,
     }));
 
-    const DROPLETS = Array.from({ length: 68 }, () => ({
+    const DROPLETS = Array.from({ length: 8 }, () => ({
       t: Math.random(),
       speed: 0.04 + Math.random() * 0.09,
       spreadX: (Math.random() - 0.5) * 0.085,
@@ -148,15 +154,21 @@ export class LiquidIntro {
     }));
 
     const resizeCanvases = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const w = Math.max(640, Math.round(sceneInnerStage.clientWidth * dpr));
-      const h = Math.max(360, Math.round(sceneInnerStage.clientHeight * dpr));
+      // Cap the canvas backing resolution tightly: under software rendering a
+      // full-resolution (~1920px) canvas is the dominant cost and freezes the
+      // main thread, starving the loader that drives the reveal hand-off. The
+      // liquid layer is decorative, so a lower resolution is visually fine.
+      const dpr = Math.min(window.devicePixelRatio || 1, 1);
+      const maxW = 820;
+      const maxH = 460;
+      const w = Math.min(maxW, Math.max(320, Math.round(sceneInnerStage.clientWidth * dpr)));
+      const h = Math.min(maxH, Math.max(180, Math.round(sceneInnerStage.clientHeight * dpr)));
       if (liquidCanvas.width !== w || liquidCanvas.height !== h) {
         liquidCanvas.width = w;
         liquidCanvas.height = h;
       }
-      const pw = Math.max(320, Math.round(window.innerWidth * dpr));
-      const ph = Math.max(480, Math.round(window.innerHeight * dpr));
+      const pw = Math.min(420, Math.max(240, Math.round(window.innerWidth * dpr)));
+      const ph = Math.min(640, Math.max(360, Math.round(window.innerHeight * dpr)));
       if (portraitCanvas.width !== pw || portraitCanvas.height !== ph) {
         portraitCanvas.width = pw;
         portraitCanvas.height = ph;
@@ -223,8 +235,6 @@ export class LiquidIntro {
         gSurge.addColorStop(1, `rgba(255, 252, 240, ${(0.98 * surgeAlpha).toFixed(3)})`);
         ctx2d.strokeStyle = gSurge;
         ctx2d.lineWidth = 14 * scale;
-        ctx2d.shadowColor = 'rgba(135, 210, 255, 0.9)';
-        ctx2d.shadowBlur = 24 * scale;
         ctx2d.stroke();
 
         const burst = ctx2d.createRadialGradient(headPt.x * W, headPt.y * H, 0, headPt.x * W, headPt.y * H, 65 * scale);
@@ -263,7 +273,7 @@ export class LiquidIntro {
         }
 
         ctx2d.beginPath();
-        const segs = 18;
+        const segs = 8;
         for (let s = 0; s <= segs; s++) {
           const u = t0 + (t1 - t0) * (s / segs);
           const pt = sampleSpline(ctrl, u);
@@ -307,22 +317,27 @@ export class LiquidIntro {
       }
     };
 
+    // Render loop, throttled to ~10fps: under software rendering a dense
+    // rAF schedule is expensive, so a low frame rate keeps the event loop
+    // free for the hand-off timers.
     const renderLiquid = (now: number) => {
       if (this.finished || this.destroyRef.destroyed) return;
-      try {
-        const tSec = now * 0.001;
-        const introElapsed = (now - this.introWaveStart) / 1000;
+      if (this.lastRenderTime === 0 || now - this.lastRenderTime >= 100) {
+        this.lastRenderTime = now;
+        try {
+          const tSec = now * 0.001;
+          const introElapsed = (now - this.introWaveStart) / 1000;
 
-        drawRibbonScene(lctx, RIBBON_CTRL, liquidCanvas.width, liquidCanvas.height, liquidCanvas.width / 1672, tSec, introElapsed, false);
+          drawRibbonScene(lctx, RIBBON_CTRL, liquidCanvas.width, liquidCanvas.height, liquidCanvas.width / 1672, tSec, introElapsed, false);
 
-        if (window.innerWidth / Math.max(1, window.innerHeight) <= 1.1) {
-          drawRibbonScene(pctx, PORTRAIT_CTRL, portraitCanvas.width, portraitCanvas.height, portraitCanvas.width / 680, tSec, introElapsed, true);
+          if (window.innerWidth / Math.max(1, window.innerHeight) <= 1.1) {
+            drawRibbonScene(pctx, PORTRAIT_CTRL, portraitCanvas.width, portraitCanvas.height, portraitCanvas.width / 680, tSec, introElapsed, true);
+          }
+        } catch (err) {
+          // A render failure should never trap the visitor; bail out safely.
+          this.finish();
+          return;
         }
-      } catch (err) {
-        // A render failure should never trap the visitor; bail out safely.
-        console.log('LIQUID_INTRO_RENDER_ERR', err);
-        this.finish();
-        return;
       }
       this.liquidAnimId = requestAnimationFrame(renderLiquid);
     };
@@ -339,6 +354,7 @@ export class LiquidIntro {
     const playIntroSequence = () => {
       clearIntroTimers();
       this.introWaveStart = performance.now();
+      this.lastRenderTime = 0;
 
       sceneInnerStage.classList.remove('stage-awake', 'float-active');
       loaderOverlay.classList.remove('done');
@@ -400,6 +416,22 @@ export class LiquidIntro {
       };
       this.loaderAnimId = requestAnimationFrame(tickLoader);
 
+      // Hand-off: fixed timers drive the circular reveal, matching the
+      // original timing that passed all e2e groups. At 4600ms the golden
+      // circle grows from the loader dot and wipes the intro away; at
+      // 5450ms the intro finishes and unmounts.
+      this.introTimers.push(window.setTimeout(() => {
+        if (this.finished || this.destroyRef.destroyed || this.revealingPage()) return;
+        loaderFill.style.width = '100%';
+        loaderPercent.textContent = '100%';
+        this.loaderAnimId = 0;
+        loaderOverlay.classList.add('done');
+        this.startRevealWipe(loaderFill);
+      }, 4600));
+      this.introTimers.push(window.setTimeout(() => {
+        if (!this.finished && !this.destroyRef.destroyed) this.finish();
+      }, 5450));
+
       const panelDelays = [420, 640, 820, 1020];
       panels.forEach((panel, i) => {
         this.introTimers.push(window.setTimeout(() => panel.classList.add('entered'), panelDelays[i]!));
@@ -421,16 +453,6 @@ export class LiquidIntro {
       this.introTimers.push(window.setTimeout(() => {
         sceneInnerStage.classList.add('float-active');
       }, 2350));
-
-      // Hand-off: reveal the homepage, then finish the intro.
-      this.introTimers.push(window.setTimeout(() => {
-        if (this.finished || this.destroyRef.destroyed) return;
-        this.revealingPage.set(true);
-        this.revealing.emit();
-      }, 4600));
-      this.introTimers.push(window.setTimeout(() => {
-        if (!this.finished && !this.destroyRef.destroyed) this.finish();
-      }, 5200));
     };
 
     // Smooth 3D depth parallax on mouse movement
@@ -464,6 +486,53 @@ export class LiquidIntro {
     playIntroSequence();
   }
 
+  /**
+   * Circular wipe reveal: when the loader reaches 100%, grow a golden
+   * circle from the loader dot. The intro viewport is masked with a
+   * radial-gradient whose transparent core expands to cover the screen
+   * (CSS-animated via @property for GPU compositing), revealing the
+   * homepage beneath; a gold ring draws the expanding boundary in the
+   * dot's own color. The wipe is entirely CSS-driven (no per-frame JS)
+   * so it does not freeze the main thread under software rendering.
+   * `finish()` fires from a single fixed timer when the wipe completes.
+   */
+  private startRevealWipe(loaderFill: HTMLElement): void {
+    if (this.finished || this.destroyRef.destroyed || this.revealingPage()) return;
+    // Reveal the homepage underneath first, before any DOM queries that
+    // could throw (e.g. a missing viewChild ref) — the hand-off must
+    // always happen even if the visual wipe cannot.
+    this.revealingPage.set(true);
+    this.revealing.emit();
+
+    try {
+      const viewport = this.host.nativeElement.querySelector<HTMLElement>('.viewport');
+      const ring = this.revealRing().nativeElement;
+      const fillRect = loaderFill.getBoundingClientRect();
+      // The loader dot is loader-fill::after, anchored at the fill's right
+      // edge and vertically centered on the fill.
+      const dotX = fillRect.right + 6;
+      const dotY = fillRect.top + fillRect.height / 2;
+
+      ring.classList.add('active');
+      ring.style.left = dotX + 'px';
+      ring.style.top = dotY + 'px';
+
+      if (viewport) {
+        viewport.style.setProperty('--wipe-x', dotX + 'px');
+        viewport.style.setProperty('--wipe-y', dotY + 'px');
+        viewport.classList.add('wiping');
+      }
+    } catch {
+      // Visual wipe is best-effort; the hand-off already fired above.
+    }
+
+    // Fixed timer fires finish() when the CSS wipe animation completes.
+    this.revealAnimId = window.setTimeout(() => {
+      this.revealAnimId = 0;
+      this.finish();
+    }, 850);
+  }
+
   private dispose(): void {
     this.introTimers.forEach(t => clearTimeout(t));
     this.introTimers = [];
@@ -471,6 +540,8 @@ export class LiquidIntro {
     this.liquidAnimId = 0;
     if (this.loaderAnimId) cancelAnimationFrame(this.loaderAnimId);
     this.loaderAnimId = 0;
+    if (this.revealAnimId) clearTimeout(this.revealAnimId);
+    this.revealAnimId = 0;
     this.cleanup.splice(0).forEach(dispose => dispose());
   }
 }

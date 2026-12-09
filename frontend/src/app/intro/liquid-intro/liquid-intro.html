@@ -76,4 +76,10 @@
       <div class="loader-percent" #loaderPercent id="loaderPercent">0%</div>
     </div>
   </div>
+
 </div>
+
+  <!-- Circular wipe reveal: a golden ring expands from the loader dot and
+       masks the intro away, revealing the homepage beneath. Lives outside
+       .viewport so it is not clipped by the growing mask. -->
+  <div class="reveal-ring" #revealRing id="revealRing" aria-hidden="true"></div>
