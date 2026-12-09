@@ -416,10 +416,10 @@ export class LiquidIntro {
       };
       this.loaderAnimId = requestAnimationFrame(tickLoader);
 
-      // Hand-off: fixed timers drive the circular reveal, matching the
-      // original timing that passed all e2e groups. At 4600ms the golden
-      // circle grows from the loader dot and wipes the intro away; at
-      // 5450ms the intro finishes and unmounts.
+      // Hand-off: a single fixed timer starts the circular reveal. The wipe
+      // rAF loop drives the mask radius and calls finish() when it completes,
+      // so no separate finish timer is needed (a second timer would fire in
+      // the same burst under software rendering and kill the wipe early).
       this.introTimers.push(window.setTimeout(() => {
         if (this.finished || this.destroyRef.destroyed || this.revealingPage()) return;
         loaderFill.style.width = '100%';
@@ -428,9 +428,6 @@ export class LiquidIntro {
         loaderOverlay.classList.add('done');
         this.startRevealWipe(loaderFill);
       }, 4600));
-      this.introTimers.push(window.setTimeout(() => {
-        if (!this.finished && !this.destroyRef.destroyed) this.finish();
-      }, 5450));
 
       const panelDelays = [420, 640, 820, 1020];
       panels.forEach((panel, i) => {
@@ -492,17 +489,21 @@ export class LiquidIntro {
    * radial-gradient whose transparent core expands to cover the screen
    * (CSS-animated via @property for GPU compositing), revealing the
    * homepage beneath; a gold ring draws the expanding boundary in the
-   * dot's own color. The wipe is entirely CSS-driven (no per-frame JS)
-   * so it does not freeze the main thread under software rendering.
-   * `finish()` fires from a single fixed timer when the wipe completes.
+   * dot's own color. The canvas render loop is paused and a lightweight rAF
+   * loop drives the mask radius so the wipe is visible. `finish()` fires when
+   * the wipe completes.
    */
   private startRevealWipe(loaderFill: HTMLElement): void {
     if (this.finished || this.destroyRef.destroyed || this.revealingPage()) return;
-    // Reveal the homepage underneath first, before any DOM queries that
-    // could throw (e.g. a missing viewChild ref) — the hand-off must
-    // always happen even if the visual wipe cannot.
+    // Reveal the homepage underneath first — the hand-off must always happen.
     this.revealingPage.set(true);
     this.revealing.emit();
+
+    // Pause the canvas render loop so the main thread is free for the wipe.
+    if (this.liquidAnimId) {
+      cancelAnimationFrame(this.liquidAnimId);
+      this.liquidAnimId = 0;
+    }
 
     try {
       const viewport = this.host.nativeElement.querySelector<HTMLElement>('.viewport');
@@ -520,17 +521,38 @@ export class LiquidIntro {
       if (viewport) {
         viewport.style.setProperty('--wipe-x', dotX + 'px');
         viewport.style.setProperty('--wipe-y', dotY + 'px');
+        viewport.style.setProperty('--wipe-r', '0px');
         viewport.classList.add('wiping');
       }
     } catch {
       // Visual wipe is best-effort; the hand-off already fired above.
+      this.finish();
+      return;
     }
 
-    // Fixed timer fires finish() when the CSS wipe animation completes.
-    this.revealAnimId = window.setTimeout(() => {
-      this.revealAnimId = 0;
-      this.finish();
-    }, 850);
+    // rAF loop drives the mask radius from 0 to 1500px over 850ms.
+    const wipeStart = performance.now();
+    const wipeDuration = 850;
+    const maxR = 1500;
+    const tickWipe = (now: number) => {
+      if (this.finished || this.destroyRef.destroyed) return;
+      const elapsed = now - wipeStart;
+      const t = Math.min(1, elapsed / wipeDuration);
+      // Ease-out for a natural reveal.
+      const eased = 1 - Math.pow(1 - t, 3);
+      const r = Math.round(eased * maxR);
+      const viewport = this.host.nativeElement.querySelector<HTMLElement>('.viewport');
+      if (viewport) {
+        viewport.style.setProperty('--wipe-r', r + 'px');
+      }
+      if (t < 1) {
+        this.revealAnimId = requestAnimationFrame(tickWipe);
+      } else {
+        this.revealAnimId = 0;
+        this.finish();
+      }
+    };
+    this.revealAnimId = requestAnimationFrame(tickWipe);
   }
 
   private dispose(): void {
@@ -540,7 +562,7 @@ export class LiquidIntro {
     this.liquidAnimId = 0;
     if (this.loaderAnimId) cancelAnimationFrame(this.loaderAnimId);
     this.loaderAnimId = 0;
-    if (this.revealAnimId) clearTimeout(this.revealAnimId);
+    if (this.revealAnimId) cancelAnimationFrame(this.revealAnimId);
     this.revealAnimId = 0;
     this.cleanup.splice(0).forEach(dispose => dispose());
   }
