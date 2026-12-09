@@ -5,28 +5,53 @@
     /* Portrait / Mobile adjustments: keep logo centered & full-screen immersive */
     @media (max-aspect-ratio: 10/11) {
       .logo-stage {
-        top: 12%;
-        width: min(28%, 68vw);
-        height: min(40%, 60vw);
+        top: 10%;
+        width: min(34%, 72vw);
+        height: min(46%, 66vw);
       }
 
       .title-global {
-        top: 48%;
-        width: min(50%, 88vw);
+        top: 34%;
+        width: min(60%, 92vw);
+        height: 7%;
       }
 
       .subtitle-uae {
-        top: 54.5%;
-        width: min(46%, 86vw);
+        top: 42%;
+        width: min(52%, 90vw);
+        height: 4.5%;
       }
 
       .loader-overlay {
-        top: 50%;
-        bottom: auto;
-        transform: translate(-50%, -50%);
+        top: auto;
+        bottom: calc(48px + env(safe-area-inset-bottom, 0px));
+        transform: translateX(-50%);
       }
 
       .loader-overlay.done {
-        transform: translate(-50%, -50%) translateY(-10px);
+        transform: translateX(-50%) translateY(10px);
+      }
+    }
+
+    /* Tall / narrow mobile: tighten vertical spacing further */
+    @media (max-aspect-ratio: 10/11) and (max-height: 740px) {
+      .logo-stage {
+        top: 8%;
+        width: min(30%, 66vw);
+        height: min(40%, 58vw);
+      }
+
+      .title-global {
+        top: 32%;
+        height: 6.5%;
+      }
+
+      .subtitle-uae {
+        top: 40%;
+        height: 4%;
+      }
+
+      .loader-overlay {
+        bottom: calc(36px + env(safe-area-inset-bottom, 0px));
       }
     }
