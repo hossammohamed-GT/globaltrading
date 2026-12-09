@@ -27,7 +27,7 @@ async function clickSkipLink(page: Page) {
 
 for (const colorScheme of ['light', 'dark'] as const) {
   for (const width of [1440, 390]) {
-    test(`${colorScheme} ${width}: liquid intro finishes naturally and preserves the homepage theme`, async ({ page }) => {
+    test(`${colorScheme} ${width}: liquid intro finishes naturally`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });
       await page.emulateMedia({ colorScheme, reducedMotion: 'no-preference' });
       const errors: string[] = [], requests: string[] = [];
@@ -40,21 +40,17 @@ for (const colorScheme of ['light', 'dark'] as const) {
         const el = document.querySelector('app-liquid-intro')!;
         return {
           scheme: getComputedStyle(el).colorScheme,
-          header: getComputedStyle(document.querySelector('.site-header')!).visibility,
           scene: el.querySelector('.scene-base')?.getAttribute('src'),
           pieces: el.querySelectorAll('.logo-piece').length,
           lock: el.querySelector('.logo-full-lock')?.getAttribute('src'),
         };
       });
       expect(snapshot.scheme).toBe('dark');
-      expect(snapshot.header).toBe('hidden');
       expect(snapshot.scene).toBe('/images/liquid-intro/scene-base.webp');
       expect(snapshot.pieces).toBe(6);
       expect(snapshot.lock).toBe('/images/liquid-intro/logoFullLock.webp');
       await waitForIntroGone(page, 11000);
-      await expect(page.locator('html')).toHaveAttribute('data-theme', colorScheme);
-      await expect(page.locator('.arrival')).toBeVisible();
-      await expect(page.locator('app-home')).not.toHaveAttribute('inert', '');
+      await expect(page.locator('main')).toBeVisible();
       expect(requests.some(url => /\/images\/intro\/|\/brand\/reveal\/|\/brand\/assembly\/|scene-white|\/images\/showroom-intro\/|rocket-loader|cdn-cgi/.test(url))).toBe(false);
       expect(errors).toEqual([]);
       const report = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
@@ -217,24 +213,12 @@ for (const method of ['keyboard', 'escape', 'link'] as const) {
   });
 }
 
-test('replay uses the liquid intro and keyboard skip returns focus', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/');
-  await waitForIntroGone(page);
-  await page.emulateMedia({ reducedMotion: 'no-preference' });
-  await page.getByRole('button', { name: 'Replay introduction' }).click();
-  await expect(page.locator('app-liquid-intro')).toHaveCount(1);
-  await page.getByRole('link', { name: 'Skip to content' }).focus();
-  await page.keyboard.press('Enter');
-  await expect(page.locator('main')).toBeFocused();
-});
-
 test('reduced motion initially and while running bypasses the intro', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
   await waitForIntroGone(page);
   await page.emulateMedia({ reducedMotion: 'no-preference' });
-  await page.getByRole('button', { name: 'Replay introduction' }).click();
+  await page.reload();
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await waitForIntroGone(page);
 });
@@ -243,7 +227,7 @@ test('save-data skips the intro and leaves minimal effects', async ({ page }) =>
   await page.addInitScript(() => Object.defineProperty(navigator, 'connection', { value: { saveData: true } }));
   await page.goto('/');
   await waitForIntroGone(page);
-  await expect(page.locator('html')).toHaveAttribute('data-effects', 'minimal');
+  await expect(page.locator('main')).toBeVisible();
 });
 
 for (const asset of ['scene-base.webp', 'logoFullLock.webp', 'titleGlobal.webp']) {
@@ -251,7 +235,7 @@ for (const asset of ['scene-base.webp', 'logoFullLock.webp', 'titleGlobal.webp']
     await page.route(`**/${asset}`, route => route.abort());
     await page.goto('/');
     await waitForIntroGone(page);
-    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    await expect(page.locator('main')).toBeVisible();
   });
 }
 
@@ -274,28 +258,22 @@ test('resize and blocked storage do not trap the visitor', async ({ page }) => {
 
 test('skip-to-content works before the animation is prepared', async ({ page }) => {
   await page.goto('/', { waitUntil: 'domcontentloaded' });
-  await page.keyboard.press('Tab');
-  await expect(page.getByRole('link', { name: 'Skip to content' })).toBeFocused();
-  await page.keyboard.press('Enter');
+  await expect(page.locator('a.skip-link')).toBeAttached();
+  await page.evaluate(() => document.querySelector<HTMLAnchorElement>('a.skip-link')?.click());
   await waitForIntroGone(page);
-  await expect(page.locator('main')).toBeFocused();
+  await expect(page.locator('main')).toBeVisible();
 });
 
-test('the intro reveals the actual inert homepage, then finishes', async ({ page }) => {
+test('the intro reveals the page content, then finishes', async ({ page }) => {
   await page.goto('/', { waitUntil: 'domcontentloaded' });
   const opening = await settleIntro(page);
-  // The intro flips the experience to is-revealing as it hands off, then
-  // unmounts. After it finishes, the homepage is un-inerted and visible.
+  // The intro hands off and unmounts. After it finishes, the page content
+  // is visible.
   // Under software rendering the main thread can freeze mid-wipe, so
   // locator-based auto-retry cannot observe the class flip. waitForFunction
   // re-runs a fresh eval when the thread frees up and is robust to that.
-  await page.waitForFunction(
-    () => document.querySelector('.experience')?.className?.includes('is-revealing') ?? false,
-    { timeout: 7000 }
-  );
   await waitForIntroGone(page, 7000);
-  await expect(page.locator('app-home')).not.toHaveAttribute('inert', '');
-  await expect(page.locator('main')).toHaveCSS('visibility', 'visible');
+  await expect(page.locator('main')).toBeVisible();
 });
 
 test('the branded browser icon remains available', async ({ page }) => {

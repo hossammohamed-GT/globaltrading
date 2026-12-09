@@ -1,21 +1,8 @@
 <a class="skip-link" href="#main" (click)="finishIntro(true)">Skip to content</a>
-<div class="experience" [class.is-introducing]="introducing()" [class.is-revealing]="introRevealing()">
-  <header class="site-header" (keydown.escape)="closeMenu(menuButton)">
-    <a class="brand" href="#main" aria-label="Global Trading — home" [attr.tabindex]="introducing() ? -1 : null" [attr.aria-hidden]="introducing() ? true : null">
-      <span class="brand-mark" [class.waiting]="introducing()" [class.failed]="!logoAvailable()"><img src="/brand/global-trading.webp" alt="" width="840" height="730" fetchpriority="high" (error)="logoAvailable.set(false)"></span>
-      <span class="brand-name">GLOBAL TRADING<span>UNITED ARAB EMIRATES</span></span>
-    </a>
-    <button #menuButton type="button" class="menu-toggle" aria-controls="primary-navigation" [attr.aria-expanded]="menuOpen()" (click)="menuOpen.set(!menuOpen())" [disabled]="introducing()">{{ menuOpen() ? 'Close' : 'Menu' }} <span aria-hidden="true">{{ menuOpen() ? '−' : '+' }}</span></button>
-    <nav id="primary-navigation" class="primary-navigation" [class.mobile-open]="menuOpen()" aria-label="Main navigation" [attr.inert]="introducing() ? '' : null">
-      <a href="#collections" (click)="closeMenu()">Products</a><a href="#brands" (click)="closeMenu()">Our brands</a><a href="#categories" (click)="closeMenu()">Categories</a><a class="mobile-project-link" href="#project" (click)="closeMenu()">Your project ↗</a>
-    </nav>
-    <div class="header-actions"><button type="button" class="theme-switch glass" (click)="theme.toggle()" [attr.aria-label]="theme.mode() === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'">
-      @if (theme.mode() === 'dark') {<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>}
-      @else {<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M20.2 14A8.5 8.5 0 0 1 10 3.8 8.5 8.5 0 1 0 20.2 14Z"/></svg>}
-    </button><a class="header-project" href="#project" [attr.tabindex]="introducing() ? -1 : null">Your project <span aria-hidden="true">↗</span></a></div>
-  </header>
-  <main id="main" tabindex="-1"><app-home [ready]="!introducing() || introRevealing()" [attr.inert]="introducing() ? '' : null" /></main>
-  <app-site-footer [attr.inert]="introducing() ? '' : null" [introducing]="introducing()" (replayRequested)="replay()" />
-</div>
+<main id="main" tabindex="-1">
+  <div style="min-height: 100svh; display: flex; align-items: center; justify-content: center;">
+    <p style="color: #92d5ff; font-size: 14px; letter-spacing: 0.1em;">Global Trading UAE</p>
+  </div>
+</main>
 @if (introducing()) {<app-liquid-intro (revealing)="revealIntro()" (done)="finishIntro($event)" />}
 <span class="sr-only" role="status">{{ introducing() ? 'Global Trading introduction. You can skip this animation.' : 'Introduction complete.' }}</span>
