@@ -5,22 +5,28 @@
     /* Portrait / Mobile adjustments: keep logo centered & full-screen immersive */
     @media (max-aspect-ratio: 10/11) {
       .logo-stage {
-        top: 15%;
-        width: min(22.8%, 62vw);
-        height: min(33.6%, 51vw);
+        top: 12%;
+        width: min(28%, 68vw);
+        height: min(40%, 60vw);
       }
 
       .title-global {
-        top: 47.5%;
-        width: min(30.5024%, 84vw);
+        top: 48%;
+        width: min(50%, 88vw);
       }
 
       .subtitle-uae {
-        top: 53.2%;
-        width: min(29.9043%, 82vw);
+        top: 54.5%;
+        width: min(46%, 86vw);
       }
 
       .loader-overlay {
-        bottom: calc(36px + env(safe-area-inset-bottom, 0px));
+        top: 50%;
+        bottom: auto;
+        transform: translate(-50%, -50%);
+      }
+
+      .loader-overlay.done {
+        transform: translate(-50%, -50%) translateY(-10px);
       }
     }
