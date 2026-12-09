@@ -1,11 +1,11 @@
-import { Component, ElementRef, Injector, afterNextRender, inject, signal } from '@angular/core';
+import { Component, ElementRef, Injector, inject, signal } from '@angular/core';
 import { Theme } from './core/theme';
-import { ShowroomIntro } from './intro/showroom-intro';
+import { LiquidIntro } from './intro/liquid-intro/liquid-intro';
 import { Home } from './home/home';
 import { SiteFooter } from './home/site-footer';
 
 @Component({
-  imports: [ShowroomIntro, Home, SiteFooter],
+  imports: [LiquidIntro, Home, SiteFooter],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
@@ -38,6 +38,12 @@ export class App {
 
   protected finishIntro(moveFocus: boolean): void {
     this.introducing.set(false);
-    if (moveFocus) afterNextRender(() => this.root.nativeElement.querySelector<HTMLElement>('main')?.focus({ preventScroll: true }), { injector: this.injector });
+    if (moveFocus) {
+      document.querySelector('app-home')?.removeAttribute('inert');
+      const focusMain = () => document.getElementById('main')?.focus();
+      focusMain();
+      requestAnimationFrame(focusMain);
+      setTimeout(focusMain, 100);
+    }
   }
 }

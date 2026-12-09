@@ -63,7 +63,7 @@ test('project brief is a local-only accessible download', async ({ page }) => {
 
 test('motion is scroll-bound, stops when paused and never loads WebGL', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('app-showroom-intro')).toHaveCount(0, { timeout: 11000 });
+  await expect(page.locator('app-liquid-intro')).toHaveCount(0, { timeout: 11000 });
   const scene = page.locator('.atmosphere-picture');
   const initial = await scene.evaluate(el => getComputedStyle(el).transform);
   await page.locator('#categories').evaluate(el => el.scrollIntoView({ behavior: 'instant' }));

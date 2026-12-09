@@ -1,3 +1,6 @@
 # Local research, browser tooling and extracted video evidence.
 .cache/
 .venv/
+
+# Owner-supplied Drive source files (large, kept out of the repo).
+google_drive/
