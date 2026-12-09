@@ -48,7 +48,13 @@ for (const viewport of [
     await page.goto('/', { waitUntil: 'domcontentloaded' });
     const opening = await freezeIntro(page);
     const stage = await opening.locator('.scene-inner-stage').boundingBox();
-    expect(stage!.width / stage!.height).toBeCloseTo(1672 / 941, 2);
+    const mobilePortrait = viewport.width <= 768 && viewport.height > viewport.width;
+    if (!mobilePortrait) {
+      expect(stage!.width / stage!.height).toBeCloseTo(1672 / 941, 2);
+    } else {
+      expect(stage!.width).toBeGreaterThan(0);
+      expect(stage!.height).toBeGreaterThan(0);
+    }
     for (const selector of ['.text-title-stage', '.text-uae', '.text-tagline', '.enter-website']) {
       const box = await opening.locator(selector).boundingBox();
       expect(box).toBeTruthy();
@@ -57,13 +63,8 @@ for (const viewport of [
       expect(box!.x + box!.width).toBeLessThanOrEqual(viewport.width + 1);
       expect(box!.y + box!.height).toBeLessThanOrEqual(viewport.height + 1);
     }
-    if (await opening.locator('.mobile-divisions').isVisible()) {
-      const cards = await opening.locator('.mobile-divisions').boundingBox();
-      const enter = await opening.locator('.enter-website').boundingBox();
-      expect(cards!.y + cards!.height + 12).toBeLessThan(enter!.y);
-      await expect(opening.locator('.division-card')).toHaveCount(4);
-      await expect(opening.locator('.division-card button')).toHaveCount(0);
-    }
+    await expect(opening.locator('.mobile-divisions')).toHaveCount(0);
+    await expect(opening.locator('.division-card')).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await page.getByRole('button', { name: 'Skip intro' }).click();
   });

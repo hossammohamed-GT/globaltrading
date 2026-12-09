@@ -14,12 +14,6 @@ export class ShowroomIntro {
   protected readonly revealingPage = signal(false);
   protected readonly symbolParts = SHOWROOM_LOGO_PARTS.filter(part => part.group === 'symbol');
   protected readonly wordmarkParts = SHOWROOM_LOGO_PARTS.filter(part => part.group === 'wordmark');
-  protected readonly divisions = [
-    { id: 'sanitary', name: 'Sanitary Ware' },
-    { id: 'tiles', name: 'Tiles' },
-    { id: 'lighting', name: 'Lighting' },
-    { id: 'glass', name: 'Glass Partitions' },
-  ];
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly destroyRef = inject(DestroyRef);
   private readonly canvas = viewChild.required<ElementRef<HTMLCanvasElement>>('globe');

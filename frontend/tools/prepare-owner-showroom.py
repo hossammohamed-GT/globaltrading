@@ -18,7 +18,6 @@ for stale in ['scene-white.webp', 'scene-white-small.webp', 'logo.webp', *[f'pie
 class Extract(HTMLParser):
     def __init__(self):
         super().__init__()
-        self.card = 0
         self.saved = []
 
     def handle_starttag(self, tag, attrs):
@@ -27,8 +26,7 @@ class Extract(HTMLParser):
             return
         name = {'scene-base': 'scene-original', 'textUae': 'text-uae', 'textTagline': 'text-tagline'}.get(attrs.get('id') or attrs.get('class'))
         if attrs.get('class') == 'division-card-img':
-            name = ('sanitary', 'tiles', 'lighting', 'glass')[self.card]
-            self.card += 1
+            return
         if not name:
             return
         mime, encoded = attrs['src'].split(',', 1)
@@ -42,5 +40,5 @@ class Extract(HTMLParser):
 
 extract = Extract()
 extract.feed(args.source.read_text())
-assert len(extract.saved) == 7
-print('Seven original media assets extracted byte-for-byte; owner logo layers intentionally excluded.')
+assert len(extract.saved) == 3
+print('Three original media assets extracted byte-for-byte; owner logo and division-card layers intentionally excluded.')

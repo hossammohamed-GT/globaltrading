@@ -29,14 +29,6 @@
         </div>
       </div>
     </div>
-    <section class="mobile-divisions" aria-label="Architectural Divisions">
-      <div class="mobile-divisions-header"><span class="mobile-divisions-title">Architectural Divisions</span></div>
-      <div class="division-grid">
-        @for (division of divisions; track division.id) {
-          <figure class="division-card"><img class="division-card-img" [src]="'/images/showroom-intro/' + division.id + '.webp'" [alt]="division.name" width="320" height="280"><figcaption class="division-card-label">{{ division.name }}</figcaption></figure>
-        }
-      </div>
-    </section>
   </div>
 </div>
 <button type="button" class="enter-website" aria-label="Enter Website — Skip intro" (click)="finish()">Enter Website <span aria-hidden="true">↗</span></button>

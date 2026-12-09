@@ -46,16 +46,18 @@ The script intentionally does not extract the source's logo layers or `textTitle
 
 ## Responsive repair
 
-The supplied mobile wrapper combined percentage-derived width with a fixed height and an independent aspect ratio, which can stretch the internal coordinate system. The integration retains the source's mobile breakpoint and scene structure while repairing layout so the 1672:941 internal stage stays undistorted.
+The supplied mobile wrapper combined percentage-derived width with a fixed height and an independent aspect ratio, which can stretch the internal coordinate system. The integration retains the source's mobile breakpoint and globe/logo composition while repairing layout.
 
 The integration uses:
 - Desktop/landscape: an undistorted 1672:941 scene contained in the viewport.
-- Phone portrait: a centered, proportionally cropped circular stage, followed by a compact two-column set of all four divisions.
-- Tablet portrait: a larger centered stage and four-column detail strip.
+- Phone portrait: only the globe and its surrounding stage, centered vertically; the logo, wordmark, UAE and slogan are stacked in a centered flex column beneath it. The bottom division-card strip is removed entirely on small devices.
+- Tablet portrait: the same centered globe/logo column.
 - Small landscape: the full contained scene with a reachable entry button.
 - Explicit short-height spacing, safe-area-aware entry-button placement and a scrollable mobile intro surface.
 
 The current application already has a 320 px minimum document width. Verified support starts at **320 px**, not below it. The 280 px exploratory viewport retains that existing global minimum-width overflow; this iteration did not change the rest of the homepage to support sub-320 px layouts.
+
+The original division-card images were extracted from the source but are no longer rendered. They are not part of the runtime on any breakpoint.
 
 ## Motion, handoff and lifecycle
 
@@ -76,9 +78,9 @@ The ten-second safety timer, missing-critical-image escape, reduced-motion/save-
 - Production build: **341.53 kB initial / approximately 86.88 kB estimated transfer**, no budget warnings. These are JS/CSS bundle figures; separately loaded intro image files are not included.
 - Unit suite: **11 passing**.
 - Complete browser suite: **43 passing**, including 14 unchanged homepage cases and 29 intro cases.
-- Nine asserted layouts: 320 × 568, 360 × 640, 390 × 844, 600 × 800, 768 × 1024, 1024 × 768, 667 × 375, 844 × 390 and 1672 × 941. Scene ratio, text/entry bounds, card-to-button separation and no horizontal overflow pass.
-- Additional still review at 1672 × 941, 1440 × 900, 1024 × 768, 768 × 1024, 390 × 844, 320 × 568, 844 × 390 and 667 × 375. Desktop, phone, small-phone, tablet and landscape screenshots were captured.
-- Tests verify absence of inspection/hover/control-dock elements and old asset/CDN requests, the six-part prior-logo handoff, natural completion, missing assets, stalled decoding, reduced motion, save-data, resize, blocked storage, keyboard replay/skip/focus, branded favicon and actual inert-page aperture.
+- Nine asserted layouts: 320 × 568, 360 × 640, 390 × 844, 600 × 800, 768 × 1024, 1024 × 768, 667 × 375, 844 × 390 and 1672 × 941. Scene ratio, text/entry bounds and no horizontal overflow pass. On mobile portrait the scene-stage ratio is intentionally the viewport ratio, since only the centered globe/logo column is shown.
+- Additional still review at 1672 × 941, 1440 × 900, 1024 × 768, 768 × 1024, 390 × 844, 320 × 568, 360 × 640, 600 × 800, 844 × 390 and 667 × 375. Desktop, phone, small-phone, tablet and landscape screenshots were captured.
+- Tests verify absence of inspection/hover/control-dock elements and old asset/CDN requests, the six-part prior-logo handoff, natural completion, missing assets, stalled decoding, reduced motion, save-data, resize, blocked storage, keyboard replay/skip/focus, branded favicon, actual inert-page aperture, and that mobile division cards are absent on every breakpoint.
 - A Canvas 2D call counter proves that globe painting stops after button, keyboard and Escape exits.
 
 **Performance limitation:** functional completion is verified, not smooth physical-device playback. A natural software-Chromium sample still contained a sampling/rendering gap before completing the intro. The software-rendered environment therefore cannot substantiate a smooth/60-fps claim for this replacement either. The 30-fps globe value is a scheduling ceiling, not measured delivered FPS. Hardware-device/Safari review remains outstanding. No controlled-timeline clip is offered as real-time proof.
@@ -87,10 +89,11 @@ The ten-second safety timer, missing-critical-image escape, reduced-motion/save-
 
 - [Desktop showroom](reviews/owner-showroom-original-desktop.webp)
 - [Desktop 1440](reviews/owner-showroom-original-desktop-1440.webp)
-- [Phone portrait](reviews/owner-showroom-original-mobile.webp)
-- [Small phone, 320 × 568](reviews/owner-showroom-original-mobile-small.webp)
-- [Tablet portrait](reviews/owner-showroom-original-tablet.webp)
-- [Tablet portrait, 768 × 1024](reviews/owner-showroom-original-tablet-portrait.webp)
+- [Phone portrait, 390](reviews/owner-showroom-mobile-390.webp)
+- [Small phone, 320 × 568](reviews/owner-showroom-mobile-320.webp)
+- [Phone, 360](reviews/owner-showroom-mobile-360.webp)
+- [Phone, 600](reviews/owner-showroom-mobile-600.webp)
+- [Tablet portrait](reviews/owner-showroom-mobile-tablet.webp)
 - [Landscape](reviews/owner-showroom-original-landscape.webp)
 - [Small landscape](reviews/owner-showroom-original-landscape-small.webp)
 
