@@ -2,22 +2,22 @@
 
 .loader-overlay{position:fixed;left:50%;bottom:clamp(32px,9dvh,96px);transform:translateX(-50%);z-index:12;width:min(560px,84vw);display:flex;flex-direction:column;align-items:center;gap:9px;pointer-events:none;opacity:1;transition:opacity 0.8s cubic-bezier(0.22,1,0.36,1),transform 0.8s ease;}.loader-overlay.done{opacity:0;transform:translate(-50%,10px);}.loader-label{font-size:clamp(14px,1.5vw,21px);font-weight:300;letter-spacing:0.03em;color:#f3f6fb;text-shadow:0 2px 14px rgba(0,0,0,0.85),0 0 24px rgba(255,212,130,0.25);text-align:center;}.loader-row{width:100%;display:flex;align-items:center;gap:clamp(10px,1.5vw,18px);}.loader-track{position:relative;flex:1;height:clamp(7px,0.72vw,10px);border-radius:999px;background:rgba(7,12,22,0.56);border:1px solid rgba(255,255,255,0.36);box-shadow:0 4px 18px rgba(0,0,0,0.65),inset 0 1px 3px rgba(0,0,0,0.7);overflow:visible;}.loader-fill{position:relative;height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#b88856 0%,#d8a972 45%,#f8cf88 82%,#fff7db 100%);box-shadow:0 0 14px rgba(255,198,102,0.58),0 0 28px rgba(255,178,68,0.36);}.loader-fill::after{content:"";position:absolute;right:-6px;top:50%;width:24px;height:24px;transform:translateY(-50%);border-radius:50%;background:radial-gradient( circle,rgba(255,252,235,0.98) 0%,rgba(255,214,122,0.74) 32%,rgba(245,168,66,0.26) 60%,transparent 75% );filter:blur(1px);}.loader-percent{min-width:3.1em;text-align:left;font-size:clamp(14px,1.55vw,23px);font-weight:300;letter-spacing:0.02em;font-variant-numeric:tabular-nums;color:#f4f7fc;text-shadow:0 2px 14px rgba(0,0,0,0.85);}
 
-    /* Portrait / Mobile adjustments: keep logo centered & full-screen immersive */
+    /* Portrait / Mobile adjustments: group logo + text in vertical center */
     @media (max-aspect-ratio: 10/11) {
       .logo-stage {
-        top: 10%;
+        top: 26%;
         width: min(34%, 72vw);
         height: min(46%, 66vw);
       }
 
       .title-global {
-        top: 34%;
+        top: 48%;
         width: min(60%, 92vw);
         height: 7%;
       }
 
       .subtitle-uae {
-        top: 42%;
+        top: 56%;
         width: min(52%, 90vw);
         height: 4.5%;
       }
@@ -36,18 +36,18 @@
     /* Tall / narrow mobile: tighten vertical spacing further */
     @media (max-aspect-ratio: 10/11) and (max-height: 740px) {
       .logo-stage {
-        top: 8%;
+        top: 22%;
         width: min(30%, 66vw);
         height: min(40%, 58vw);
       }
 
       .title-global {
-        top: 32%;
+        top: 46%;
         height: 6.5%;
       }
 
       .subtitle-uae {
-        top: 40%;
+        top: 54%;
         height: 4%;
       }
 
