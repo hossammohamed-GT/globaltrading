@@ -28,7 +28,7 @@ export class LiquidIntro {
   private readonly logoStage = viewChild.required<ElementRef<HTMLElement>>('logoStage');
   private readonly logoFullLock = viewChild.required<ElementRef<HTMLImageElement>>('logoFullLock');
   private readonly titleGlobal = viewChild.required<ElementRef<HTMLImageElement>>('titleGlobal');
-  private readonly subtitleUae = viewChild.required<ElementRef<HTMLImageElement>>('subtitleUae');
+  private readonly subtitleUae = viewChild.required<ElementRef<HTMLElement>>('subtitleUae');
   private readonly loaderOverlay = viewChild.required<ElementRef<HTMLElement>>('loaderOverlay');
   private readonly loaderFill = viewChild.required<ElementRef<HTMLElement>>('loaderFill');
   private readonly loaderPercent = viewChild.required<ElementRef<HTMLElement>>('loaderPercent');
@@ -81,7 +81,9 @@ export class LiquidIntro {
       window.removeEventListener('resize', exit);
     });
     this.introTimers.push(window.setTimeout(exit, 10000));
-    const images = [...this.host.nativeElement.querySelectorAll<HTMLImageElement>('.scene-base, .logo-piece, .logo-full-lock, .brand-text-layer, .panel-wrap img')];
+    // The subtitle is now a <span>, not an <img> — only call decode() on
+    // actual image elements so the promise doesn't reject and skip play().
+    const images = [...this.host.nativeElement.querySelectorAll<HTMLImageElement>('.scene-base, .logo-piece, .logo-full-lock, .title-global, .panel-wrap img')];
     Promise.all(images.map(image => image.decode())).then(() => {
       if (this.finished || this.destroyRef.destroyed) return;
       this.play();
