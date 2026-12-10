@@ -1,7 +1,13 @@
-@if (showIntro) {
-  <app-intro
-    (homeReveal)="revealHome()"
-    (completed)="finishIntro()"
-  ></app-intro>
-}
-<app-home [visible]="homeVisible" [revealing]="homeRevealing"></app-home>
+<app-scene-background></app-scene-background>
+<app-loading-stage
+  [animationRun]="animationRun"
+  [brandRevealed]="brandRevealed"
+  [completionActive]="completionActive"
+  [exiting]="stageExiting"
+  [stageHidden]="stageHidden"
+></app-loading-stage>
+<app-final-screen
+  [visible]="finalVisible"
+  [replayVisible]="replayVisible"
+  (replay)="replay()"
+></app-final-screen>

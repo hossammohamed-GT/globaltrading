@@ -1,0 +1,23 @@
+<!-- Post-Loading Final Screen: Company Name Centered -->
+  <section id="finalScreen" class="final-screen" [class.is-visible]="visible"
+    aria-label="Global Trading">
+    <div class="final-aura" aria-hidden="true"></div>
+    <h1 class="final-brand-name">GLOBAL TRADING</h1>
+    <div class="final-divider">
+      <span class="final-divider-line"
+        aria-hidden="true"></span>
+      <p class="final-subtitle">UNITED ARAB EMIRATES</p>
+      <span class="final-divider-line"
+        aria-hidden="true"></span>
+    </div>
+  </section>
+
+  <!-- Discreet Replay Button -->
+  <button id="replayBtn" class="replay-btn" type="button" [class.visible]="replayVisible" (click)="replay.emit()"
+    aria-label="Replay loading animation">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+      <path d="M3 3v5h5"></path>
+    </svg>
+    Replay
+  </button>

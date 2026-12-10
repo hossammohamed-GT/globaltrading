@@ -26,7 +26,7 @@ interface AssemblySpark {
   size: number;
 }
 
-export class IntroLogoAnimator {
+export class LogoAssemblyAnimator {
   private readonly sampleWidth = 190;
   private readonly sampleStep = 3;
   private cachedShards: LogoShard[] | null = null;
