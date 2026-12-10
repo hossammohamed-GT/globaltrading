@@ -1,10 +1,10 @@
 <div class="viewport" id="viewport">
   <div class="scene-frame" #sceneFrame id="sceneFrame">
     <div class="scene-inner-stage" #sceneInnerStage id="sceneInnerStage">
-      <!-- Layer 1: Dark Obsidian Stage, Sweeping Liquid-Glass Ribbon & Veined Marble Floor -->
+      <!-- Layer 1: Clean Light Stage, Sweeping Liquid-Glass Ribbon & Polished Marble Floor -->
       <img
         class="scene-base"
-        src="/images/liquid-intro/scene-base.webp"
+        src="/images/liquid-intro/scene-base-light.webp"
         alt="Global Trading United Arab Emirates"
         width="1672"
         height="941"
@@ -66,14 +66,10 @@
   <!-- Viewport-Fit Orbital Liquid Water Layer for Mobile & Portrait Screens -->
   <canvas class="portrait-liquid-canvas" #portraitLiquidCanvas id="portraitLiquidCanvas" aria-hidden="true"></canvas>
 
-  <!-- Layer 6: Synchronized Golden Experience Progress Bar -->
+  <!-- Layer 6: Elegant animated loading indicator (no numbers) -->
   <div class="loader-overlay" #loaderOverlay id="loaderOverlay" role="status" aria-live="polite">
-    <div class="loader-label">Preparing Your Experience...</div>
-    <div class="loader-row">
-      <div class="loader-track">
-        <div class="loader-fill" #loaderFill id="loaderFill"></div>
-      </div>
-      <div class="loader-percent" #loaderPercent id="loaderPercent">0%</div>
+    <div class="loader-track">
+      <div class="loader-fill" #loaderFill id="loaderFill"></div>
     </div>
   </div>
 

@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="150" viewBox="0 0 900 150">
   <text x="450" y="95" text-anchor="middle" dominant-baseline="middle"
         font-family="Arial, Helvetica, sans-serif" font-size="68" font-weight="800"
-        letter-spacing="7" fill="#ffffff"
-        style="filter: drop-shadow(0 0 12px rgba(96,178,255,0.5)) drop-shadow(0 0 24px rgba(96,178,255,0.25));">
+        letter-spacing="7" fill="#1a2b45"
+        style="filter: drop-shadow(0 2px 8px rgba(20,40,70,0.15));">
     GLOBAL TRADING
   </text>
 </svg>
