@@ -1,5 +1,14 @@
+<div class="intro-shell" [class.is-exiting]="isExiting" [attr.aria-hidden]="isExiting ? 'true' : null">
+<!-- Global Trading Architectural Showroom Background (Marble + Dubai Skyline + Lighting) -->
+  <div class="scene-bg" aria-hidden="true">
+    <img src="/intro/backgroundentro.png" alt="background entro">
+  </div>
+  <div class="scene-gold-atmosphere" aria-hidden="true">
+  </div>
+  <div class="scene-vignette" aria-hidden="true"></div>
+
   <!-- Geometric Glass Architecture Stage -->
-  <main id="loaderStage" class="loader-stage" [class.is-exiting]="exiting" [class.is-hidden]="stageHidden"
+  <main id="loaderStage" class="loader-stage" [class.is-exiting]="stageExiting"
     aria-label="Global Trading Loading Screen">
     <div class="glass-architecture">
       <!-- Studio Floor Contact Shadow & Golden Caustic Reflection -->
@@ -191,7 +200,17 @@
 
         <div class="disc-content">
           <!-- Larger Hero-Scale Logo (Always Highest Layer On Top) -->
-          <div appLogoAssembly class="logo-stage" [animationRun]="animationRun"></div>
+          <div class="logo-stage">
+            <div id="logoLockFlare" #logoLockFlare class="logo-lock-flare"
+              aria-hidden="true"></div>
+            <canvas id="logoAssemblyCanvas" #logoAssemblyCanvas
+              aria-hidden="true"></canvas>
+            <div id="logoFinalWrap" #logoFinalWrap class="logo-final-wrap">
+              <img id="logoSourceImg" #logoSourceImg
+                src="/intro/logo.png"
+                alt="Global Trading Logo" />
+            </div>
+          </div>
 
           <!-- Company Name (Pure HTML/CSS Text) -->
           <h1 id="brandTitle" class="brand-title" [class.revealed]="brandRevealed">GLOBAL
@@ -210,3 +229,4 @@
       </div>
     </div>
   </main>
+</div>
