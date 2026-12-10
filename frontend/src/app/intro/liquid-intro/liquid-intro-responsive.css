@@ -1,5 +1,5 @@
-.panel-wrap{position:absolute;z-index:4;transform-style:preserve-3d;opacity:0;transition:transform 1.15s cubic-bezier(0.16,1,0.3,1),opacity 0.85s ease,filter 0.45s ease;will-change:transform,opacity,filter;}
-.panel-wrap img{width:100%;height:100%;object-fit:fill;display:block;pointer-events:none;transition:transform 0.38s cubic-bezier(0.22,1,0.36,1),filter 0.38s ease;}
+.panel-wrap{position:absolute;z-index:4;transform-style:preserve-3d;opacity:0;transition:transform 1.15s cubic-bezier(0.16,1,0.3,1),opacity 0.85s ease,filter 0.45s ease;will-change:transform,opacity,filter;display:flex;align-items:center;justify-content:center;}
+.panel-wrap img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;transition:transform 0.38s cubic-bezier(0.22,1,0.36,1),filter 0.38s ease;}
 .panel-wrap:hover img{transform:scale(1.045) translateY(-6px);filter:brightness(0.95) drop-shadow(0 0 20px rgba(60,100,160,0.3));}
 .panel-sanitary{left:1.7943%;top:23.8045%;width:20.6938%;height:44.8459%;transform:translate3d(-45%,18%,-180px) rotateY(42deg) scale(0.75);filter:blur(6px);}
 .panel-tiles{left:18.8995%;top:28.2678%;width:16.6268%;height:38.4697%;transform:translate3d(-35%,24%,-140px) rotateY(28deg) scale(0.78);filter:blur(6px);}
