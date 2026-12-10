@@ -9,16 +9,16 @@ import { IntroComponent } from './intro/intro.component';
   templateUrl: './app.html',
 })
 export class AppComponent {
-  public showIntro = true;
-  public homeVisible = false;
-  public homeRevealing = false;
+  showIntro = true;
+  homeVisible = false;
+  homeRevealing = false;
 
-  public revealHome(): void {
+  revealHome(): void {
     this.homeVisible = true;
     this.homeRevealing = true;
   }
 
-  public finishIntro(): void {
+  finishIntro(): void {
     this.showIntro = false;
     this.homeRevealing = false;
   }

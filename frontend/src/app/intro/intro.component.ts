@@ -8,6 +8,7 @@ import {
   OnDestroy,
   Output,
   PLATFORM_ID,
+  Renderer2,
   ViewChild,
   inject,
 } from '@angular/core';
@@ -17,7 +18,6 @@ import { IntroLogoAnimator } from './intro-logo-animator';
   selector: 'app-intro',
   standalone: true,
   templateUrl: './intro.component.html',
-  styleUrl: './intro.component.css',
 })
 export class IntroComponent implements AfterViewInit, OnDestroy {
   @Output() readonly homeReveal = new EventEmitter<void>();
@@ -38,6 +38,7 @@ export class IntroComponent implements AfterViewInit, OnDestroy {
   private readonly logoSourceImg!: ElementRef<HTMLImageElement>;
   private readonly document = inject(DOCUMENT);
   private readonly platformId = inject(PLATFORM_ID);
+  private readonly renderer = inject(Renderer2);
   private readonly zone = inject(NgZone);
   private readonly logoAnimator = new IntroLogoAnimator();
   private startupTimeoutId: number | null = null;
@@ -96,6 +97,7 @@ export class IntroComponent implements AfterViewInit, OnDestroy {
 
     this.clearTimers();
     this.zone.run(() => {
+      this.renderer.removeClass(this.document.body, 'loaded');
       this.brandRevealed = false;
       this.completionActive = false;
       this.stageExiting = false;
@@ -147,6 +149,7 @@ export class IntroComponent implements AfterViewInit, OnDestroy {
 
   private beginHomeTransition(): void {
     this.finishTimeoutId = null;
+    this.renderer.addClass(this.document.body, 'loaded');
     this.stageExiting = true;
     this.isExiting = true;
     this.homeReveal.emit();
@@ -162,6 +165,7 @@ export class IntroComponent implements AfterViewInit, OnDestroy {
 
   private finishTransition(): void {
     this.exitTimeoutId = null;
+    this.renderer.removeClass(this.document.body, 'loaded');
     this.completed.emit();
   }
 
