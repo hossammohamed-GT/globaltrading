@@ -1,0 +1,379 @@
+<div class="intro-shell" [class.is-exiting]="isExiting()">
+  <!-- Global Trading Architectural Showroom Background (Marble + Dubai Skyline + Lighting) -->
+  <div class="scene-bg" aria-hidden="true">
+    <img src="/intro/backgroundentro.png" alt="" fetchpriority="high" decoding="async" />
+  </div>
+  <div class="scene-gold-atmosphere" aria-hidden="true"></div>
+  <div class="scene-vignette" aria-hidden="true"></div>
+
+  <!-- Geometric Glass Architecture Stage -->
+  <section
+    id="loaderStage"
+    class="loader-stage"
+    [class.is-exiting]="isExiting()"
+    [class.is-hidden]="stageHidden()"
+    [attr.aria-hidden]="isExiting() ? 'true' : null"
+    aria-label="Global Trading Loading Screen"
+  >
+    <div class="glass-architecture">
+      <!-- Studio Floor Contact Shadow & Golden Caustic Reflection -->
+      <div class="floor-shadow" aria-hidden="true"></div>
+      <div class="floor-reflection" aria-hidden="true"></div>
+
+      <!-- Depth Layers Behind Core -->
+      <div class="arch-panel-back" aria-hidden="true"></div>
+      <div class="arch-panel-mid" aria-hidden="true"></div>
+
+      <!-- Rear Architectural SVG Truss & Elliptical Frames -->
+      <svg class="arch-frame-back-svg" viewBox="0 0 700 600" aria-hidden="true">
+        <defs>
+          <linearGradient id="silverArchEdge" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.72" />
+            <stop offset="45%" stop-color="#b8cee8" stop-opacity="0.34" />
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="0.08" />
+          </linearGradient>
+          <linearGradient id="goldEdgeAccent" x1="0%" y1="100%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#f29d35" stop-opacity="0" />
+            <stop offset="30%" stop-color="#f7aa3e" stop-opacity="0.72" />
+            <stop offset="65%" stop-color="#ffe59e" stop-opacity="0.96" />
+            <stop offset="100%" stop-color="#f29d35" stop-opacity="0" />
+          </linearGradient>
+          <filter id="goldMicroGlow" x="-40%" y="-40%" width="180%" height="180%">
+            <feGaussianBlur stdDeviation="3.4" result="b" />
+            <feMerge>
+              <feMergeNode in="b" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+
+        <!-- Tilted Asymmetrical Elliptical Glass Frame (Rear Structural Orbit) -->
+        <ellipse
+          cx="348"
+          cy="300"
+          rx="308"
+          ry="178"
+          transform="rotate(-21 348 300)"
+          fill="none"
+          stroke="url(#silverArchEdge)"
+          stroke-width="1.3"
+          opacity="0.68"
+        />
+        <path
+          d="M 96 422 A 308 178 -21 0 0 364 472"
+          fill="none"
+          stroke="url(#goldEdgeAccent)"
+          stroke-width="2.4"
+          stroke-linecap="round"
+          filter="url(#goldMicroGlow)"
+        />
+
+        <!-- Counter-Angled Architectural Elliptical Rib -->
+        <ellipse
+          cx="356"
+          cy="296"
+          rx="284"
+          ry="148"
+          transform="rotate(14 356 296)"
+          fill="none"
+          stroke="rgba(215, 232, 255, 0.30)"
+          stroke-width="1.15"
+          stroke-dasharray="140 28 220 32"
+        />
+        <path
+          d="M 488 156 A 284 148 14 0 1 628 312"
+          fill="none"
+          stroke="url(#goldEdgeAccent)"
+          stroke-width="2.2"
+          stroke-linecap="round"
+          filter="url(#goldMicroGlow)"
+        />
+
+        <!-- Angular Structural Glass Monolith Outline (Back Layer) -->
+        <polygon
+          points="104,48 564,68 606,182 552,542 128,522 58,402"
+          fill="none"
+          stroke="rgba(220, 236, 255, 0.25)"
+          stroke-width="1.15"
+          transform="rotate(-9 350 300)"
+        />
+
+        <!-- Precision Architectural Engineering Cross-Bracing Lines -->
+        <line
+          x1="68"
+          y1="158"
+          x2="220"
+          y2="96"
+          stroke="rgba(220, 236, 255, 0.28)"
+          stroke-width="1"
+        />
+        <line
+          x1="484"
+          y1="504"
+          x2="636"
+          y2="418"
+          stroke="rgba(220, 236, 255, 0.24)"
+          stroke-width="1"
+        />
+        <line
+          x1="112"
+          y1="478"
+          x2="178"
+          y2="538"
+          stroke="rgba(255, 206, 108, 0.65)"
+          stroke-width="1.5"
+          filter="url(#goldMicroGlow)"
+        />
+
+        <!-- Precision Intersection Nodes -->
+        <circle cx="112" cy="478" r="2.6" fill="#ffd672" filter="url(#goldMicroGlow)" />
+        <circle cx="586" cy="202" r="2.2" fill="#ffd672" filter="url(#goldMicroGlow)" />
+        <circle cx="220" cy="96" r="2.0" fill="#d8ecff" opacity="0.82" />
+      </svg>
+
+      <!-- Sculpted Glass Prisms & Edge Highlights (Positioned BELOW the Logo!) -->
+      <div class="fg-glass-fin-right" aria-hidden="true"></div>
+      <div class="fg-glass-fin-left" aria-hidden="true"></div>
+
+      <svg class="arch-foreground-svg" viewBox="0 0 700 600" aria-hidden="true">
+        <defs>
+          <linearGradient id="fgEdgeHighlight" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.78" />
+            <stop offset="50%" stop-color="#c4daf5" stop-opacity="0.30" />
+            <stop offset="100%" stop-color="#ffd672" stop-opacity="0.76" />
+          </linearGradient>
+        </defs>
+        <polyline
+          points="558,92 642,144 608,342"
+          fill="none"
+          stroke="url(#fgEdgeHighlight)"
+          stroke-width="1.5"
+          stroke-linecap="round"
+        />
+        <polyline
+          points="62,482 146,544 192,492"
+          fill="none"
+          stroke="#ffd672"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          opacity="0.86"
+          filter="url(#goldMicroGlow)"
+        />
+        <line
+          x1="158"
+          y1="68"
+          x2="196"
+          y2="68"
+          stroke="rgba(255, 214, 114, 0.72)"
+          stroke-width="1.4"
+        />
+        <line
+          x1="504"
+          y1="532"
+          x2="542"
+          y2="532"
+          stroke="rgba(220, 236, 255, 0.55)"
+          stroke-width="1.2"
+        />
+      </svg>
+
+      <!-- Lighter Frosted Glass Chamber Directly Under Logo with Orbiting Neon Frame Light -->
+      <div class="glass-core-chamber">
+        <svg
+          class="glass-core-border-svg"
+          viewBox="0 0 100 100"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <defs>
+            <linearGradient id="coreEdgeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#e8f3ff" stop-opacity="0.58" />
+              <stop offset="35%" stop-color="#9cb4d4" stop-opacity="0.24" />
+              <stop offset="70%" stop-color="#ffd672" stop-opacity="0.48" />
+              <stop offset="100%" stop-color="#e2eeff" stop-opacity="0.44" />
+            </linearGradient>
+            <linearGradient id="neonFrameGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#f29d35" />
+              <stop offset="45%" stop-color="#ffd970" />
+              <stop offset="78%" stop-color="#ffffff" />
+              <stop offset="100%" stop-color="#ffca58" />
+            </linearGradient>
+            <filter id="neonFrameBloom" x="-25%" y="-25%" width="150%" height="150%">
+              <feGaussianBlur stdDeviation="1.8" result="b1" />
+              <feMerge>
+                <feMergeNode in="b1" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+
+          <!-- Static subtle architectural glass bevel -->
+          <polygon
+            points="11,0.4 89,0.4 99.6,12 99.6,88 89,99.6 11,99.6 0.4,88 0.4,12"
+            fill="none"
+            stroke="url(#coreEdgeGrad)"
+            stroke-width="0.6"
+          />
+          <polygon
+            points="13.5,3.2 86.5,3.2 96.8,14 96.8,86 86.5,96.8 13.5,96.8 3.2,86 3.2,14"
+            fill="none"
+            stroke="rgba(225, 238, 255, 0.18)"
+            stroke-width="0.35"
+          />
+
+          <!-- Continuous Orbiting Neon Beam Hugging the Glass Frame Directly Under the Logo -->
+          <polygon
+            class="neon-perimeter-beam"
+            points="11,0.4 89,0.4 99.6,12 99.6,88 89,99.6 11,99.6 0.4,88 0.4,12"
+            pathLength="380"
+            fill="none"
+            stroke="url(#neonFrameGrad)"
+            stroke-width="2.1"
+            stroke-linecap="round"
+            filter="url(#neonFrameBloom)"
+            opacity="0.92"
+          />
+          <polygon
+            class="neon-perimeter-core"
+            points="11,0.4 89,0.4 99.6,12 99.6,88 89,99.6 11,99.6 0.4,88 0.4,12"
+            pathLength="380"
+            fill="none"
+            stroke="#ffffff"
+            stroke-width="0.8"
+            stroke-linecap="round"
+            opacity="0.95"
+          />
+        </svg>
+
+        <div
+          id="completionPulse"
+          class="completion-pulse"
+          [class.active]="completionActive()"
+          aria-hidden="true"
+        ></div>
+
+        <div class="disc-content">
+          <!-- Larger Hero-Scale Logo (Always Highest Layer On Top) -->
+          <div class="logo-stage">
+            <div id="logoLockFlare" #logoLockFlare class="logo-lock-flare" aria-hidden="true"></div>
+            <canvas id="logoAssemblyCanvas" #logoAssemblyCanvas aria-hidden="true"></canvas>
+            <div id="logoFinalWrap" #logoFinalWrap class="logo-final-wrap">
+              <img
+                id="logoSourceImg"
+                #logoSourceImg
+                src="/intro/logo.png"
+                alt="Global Trading Logo"
+                fetchpriority="high"
+                decoding="async"
+              />
+            </div>
+          </div>
+
+          <!-- Company Name (Pure HTML/CSS Text) -->
+          <h1 id="brandTitle" class="brand-title">GLOBAL TRADING</h1>
+
+          <!-- Subtitle with Hairlines (Pure HTML/CSS Text) -->
+          <div id="brandSubtitleRow" class="brand-subtitle-row">
+            <span class="subtitle-line left" aria-hidden="true"></span>
+            <p class="brand-subtitle">UNITED ARAB EMIRATES</p>
+            <span class="subtitle-line right" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main
+    class="home-screen"
+    [class.is-visible]="homeVisible()"
+    [class.is-revealing]="homeRevealing()"
+    [attr.aria-hidden]="homeVisible() ? null : 'true'"
+    aria-label="Global Trading Home"
+  >
+    <div class="home-transition-surface" aria-hidden="true">
+      <svg class="home-transition-particles" viewBox="0 0 1000 562" preserveAspectRatio="none">
+        <g class="particle-field particle-field--amber">
+          <circle cx="74" cy="86" r="2.2" />
+          <circle cx="198" cy="262" r="1.7" />
+          <circle cx="318" cy="122" r="2.5" />
+          <circle cx="427" cy="404" r="1.8" />
+          <circle cx="566" cy="204" r="2.1" />
+          <circle cx="718" cy="92" r="1.7" />
+          <circle cx="824" cy="356" r="2.4" />
+          <circle cx="936" cy="208" r="1.9" />
+        </g>
+        <g class="particle-field particle-field--cyan">
+          <circle cx="112" cy="388" r="1.8" />
+          <circle cx="252" cy="90" r="2.1" />
+          <circle cx="378" cy="292" r="2.5" />
+          <circle cx="508" cy="82" r="1.7" />
+          <circle cx="648" cy="438" r="2" />
+          <circle cx="768" cy="250" r="1.8" />
+          <circle cx="904" cy="106" r="2.2" />
+        </g>
+        <g class="particle-field particle-field--violet">
+          <circle cx="56" cy="230" r="1.7" />
+          <circle cx="284" cy="454" r="2.2" />
+          <circle cx="462" cy="178" r="1.8" />
+          <circle cx="592" cy="332" r="2.4" />
+          <circle cx="736" cy="470" r="1.8" />
+          <circle cx="858" cy="176" r="2.2" />
+          <circle cx="962" cy="420" r="1.7" />
+        </g>
+        <g class="particle-field particle-field--pearl">
+          <circle cx="146" cy="158" r="1.5" />
+          <circle cx="346" cy="368" r="1.6" />
+          <circle cx="534" cy="464" r="1.4" />
+          <circle cx="686" cy="174" r="1.6" />
+          <circle cx="878" cy="302" r="1.5" />
+        </g>
+      </svg>
+    </div>
+
+    <div class="home-scene" aria-hidden="true">
+      <div class="home-scene-card">
+        <img src="/intro/backgroundentro.png" alt="" fetchpriority="high" decoding="async" />
+        <svg class="home-scene-dots" viewBox="0 0 1000 562" preserveAspectRatio="none">
+          <g class="scene-dot-field scene-dot-field--white">
+            <circle cx="82" cy="94" r="2.1" />
+            <circle cx="155" cy="226" r="1.8" />
+            <circle cx="238" cy="120" r="1.6" />
+            <circle cx="298" cy="340" r="2.2" />
+            <circle cx="371" cy="180" r="1.8" />
+            <circle cx="441" cy="82" r="1.7" />
+            <circle cx="516" cy="268" r="2.1" />
+            <circle cx="586" cy="138" r="1.7" />
+            <circle cx="649" cy="392" r="2.2" />
+            <circle cx="728" cy="222" r="1.8" />
+            <circle cx="804" cy="104" r="2" />
+            <circle cx="887" cy="306" r="1.7" />
+            <circle cx="944" cy="180" r="1.9" />
+            <circle cx="105" cy="438" r="1.8" />
+            <circle cx="217" cy="492" r="2.1" />
+            <circle cx="356" cy="438" r="1.7" />
+            <circle cx="472" cy="500" r="1.9" />
+            <circle cx="572" cy="446" r="1.6" />
+            <circle cx="697" cy="500" r="2.1" />
+            <circle cx="836" cy="438" r="1.8" />
+            <circle cx="920" cy="488" r="2" />
+            <circle cx="54" cy="316" r="1.7" />
+            <circle cx="932" cy="376" r="1.8" />
+            <circle cx="315" cy="70" r="1.6" />
+            <circle cx="702" cy="72" r="1.9" />
+            <circle cx="421" cy="294" r="1.5" />
+          </g>
+          <g class="scene-dot-field scene-dot-field--warm">
+            <circle cx="128" cy="178" r="2.4" />
+            <circle cx="331" cy="262" r="2" />
+            <circle cx="622" cy="318" r="2.2" />
+            <circle cx="779" cy="170" r="2.5" />
+            <circle cx="876" cy="392" r="2.1" />
+            <circle cx="504" cy="108" r="1.8" />
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <h1 class="home-brand-name">GLOBAL TRADING</h1>
+  </main>
+</div>

@@ -24,7 +24,7 @@
                 "input": "public"
               }
             ],
-            "styles": []
+            "styles": ["./src/styles.css"]
           },
           "configurations": {
             "production": {
@@ -36,11 +36,14 @@
                 },
                 {
                   "type": "anyComponentStyle",
-                  "maximumWarning": "7kB",
-                  "maximumError": "9kB"
+                  "maximumWarning": "18kB",
+                  "maximumError": "20kB"
                 }
               ],
-              "outputHashing": "all"
+              "outputHashing": "all",
+              "optimization": {
+                "fonts": false
+              }
             },
             "development": {
               "optimization": false,
