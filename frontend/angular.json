@@ -24,14 +24,10 @@
                 "input": "public"
               }
             ],
-            "styles": [
-              "src/styles.css"
-            ]
+            "styles": []
           },
           "configurations": {
             "production": {
-              // Budgets tuned for the liquid-intro component which uses
-              // a CSS-driven circular wipe reveal with @property + mask-image.
               "budgets": [
                 {
                   "type": "initial",

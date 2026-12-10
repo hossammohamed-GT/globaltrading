@@ -1,23 +1,8 @@
-import { Component, signal } from '@angular/core';
-import { LiquidIntro } from './intro/liquid-intro/liquid-intro';
+import { Component } from '@angular/core';
 
 @Component({
-  imports: [LiquidIntro],
   selector: 'app-root',
+  standalone: true,
   templateUrl: './app.html',
 })
-export class App {
-  protected readonly introducing = signal(true);
-  protected readonly introRevealing = signal(false);
-
-  protected revealIntro(): void {
-    this.introRevealing.set(true);
-  }
-
-  protected finishIntro(moveFocus: boolean): void {
-    this.introducing.set(false);
-    if (moveFocus) {
-      document.getElementById('main')?.focus();
-    }
-  }
-}
+export class AppComponent {}
