@@ -2,52 +2,44 @@ import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import {
   AfterViewInit,
   Component,
-  ElementRef,
   NgZone,
   OnDestroy,
   PLATFORM_ID,
-  ViewChild,
+  Renderer2,
   inject,
 } from '@angular/core';
-import { LogoAssemblyAnimator } from './logo-assembly';
+import { FinalScreenComponent } from './components/final-screen/final-screen.component';
+import { LoadingStageComponent } from './components/loading-stage/loading-stage.component';
+import { SceneBackgroundComponent } from './components/scene-background/scene-background.component';
 
 @Component({
   selector: 'app-root',
   standalone: true,
+  imports: [
+    FinalScreenComponent,
+    LoadingStageComponent,
+    SceneBackgroundComponent,
+  ],
   templateUrl: './app.html',
 })
 export class AppComponent implements AfterViewInit, OnDestroy {
-  @ViewChild('loaderStage', { static: true })
-  private readonly loaderStage!: ElementRef<HTMLElement>;
-  @ViewChild('completionPulse', { static: true })
-  private readonly completionPulse!: ElementRef<HTMLElement>;
-  @ViewChild('logoLockFlare', { static: true })
-  private readonly logoLockFlare!: ElementRef<HTMLElement>;
-  @ViewChild('logoAssemblyCanvas', { static: true })
-  private readonly logoAssemblyCanvas!: ElementRef<HTMLCanvasElement>;
-  @ViewChild('logoFinalWrap', { static: true })
-  private readonly logoFinalWrap!: ElementRef<HTMLElement>;
-  @ViewChild('logoSourceImg', { static: true })
-  private readonly logoSourceImg!: ElementRef<HTMLImageElement>;
-  @ViewChild('brandTitle', { static: true })
-  private readonly brandTitle!: ElementRef<HTMLElement>;
-  @ViewChild('brandSubtitleRow', { static: true })
-  private readonly brandSubtitleRow!: ElementRef<HTMLElement>;
-  @ViewChild('finalScreen', { static: true })
-  private readonly finalScreen!: ElementRef<HTMLElement>;
-  @ViewChild('replayBtn', { static: true })
-  private readonly replayButton!: ElementRef<HTMLButtonElement>;
+  animationRun = 0;
+  brandRevealed = false;
+  completionActive = false;
+  stageExiting = false;
+  stageHidden = false;
+  finalVisible = false;
+  replayVisible = false;
 
   private readonly document = inject(DOCUMENT);
   private readonly platformId = inject(PLATFORM_ID);
+  private readonly renderer = inject(Renderer2);
   private readonly zone = inject(NgZone);
-  private readonly logoAnimator = new LogoAssemblyAnimator();
+  private startupTimeoutId: number | null = null;
   private finishTimeoutId: number | null = null;
-  private revealTimerIds: number[] = [];
+  private timelineTimeoutIds: number[] = [];
   private removeWindowLoadListener: (() => void) | null = null;
   private destroyed = false;
-
-  private readonly onLogoImageLoad = (): void => this.runLogoAssembly();
 
   ngAfterViewInit(): void {
     if (!isPlatformBrowser(this.platformId)) return;
@@ -55,15 +47,21 @@ export class AppComponent implements AfterViewInit, OnDestroy {
     const view = this.document.defaultView;
     if (!view) return;
 
-    const startOnLoad = (): void =>
-      this.zone.runOutsideAngular(() => this.startExperience());
+    const startOnLoad = (): void => this.startExperience();
 
     if (this.document.readyState === 'complete') {
-      startOnLoad();
+      this.startupTimeoutId = this.zone.runOutsideAngular(() =>
+        view.setTimeout(() => {
+          this.startupTimeoutId = null;
+          startOnLoad();
+        }, 0),
+      );
       return;
     }
 
-    view.addEventListener('load', startOnLoad, { once: true });
+    this.zone.runOutsideAngular(() =>
+      view.addEventListener('load', startOnLoad, { once: true }),
+    );
     this.removeWindowLoadListener = () =>
       view.removeEventListener('load', startOnLoad);
   }
@@ -71,19 +69,11 @@ export class AppComponent implements AfterViewInit, OnDestroy {
   ngOnDestroy(): void {
     this.destroyed = true;
     this.removeWindowLoadListener?.();
-    this.clearAllTimers();
-
-    if (isPlatformBrowser(this.platformId)) {
-      this.logoSourceImg.nativeElement.removeEventListener(
-        'load',
-        this.onLogoImageLoad,
-      );
-    }
+    this.clearTimers();
   }
 
   replay(): void {
-    if (!isPlatformBrowser(this.platformId)) return;
-    this.zone.runOutsideAngular(() => this.startExperience());
+    this.startExperience();
   }
 
   private startExperience(): void {
@@ -92,78 +82,78 @@ export class AppComponent implements AfterViewInit, OnDestroy {
     const view = this.document.defaultView;
     if (!view) return;
 
-    this.clearAllTimers();
+    this.clearTimers();
 
-    this.document.body.classList.remove('loaded');
-    this.loaderStage.nativeElement.classList.remove('is-hidden', 'is-exiting');
-    this.finalScreen.nativeElement.classList.remove('is-visible');
-    this.replayButton.nativeElement.classList.remove('visible');
-    this.completionPulse.nativeElement.classList.remove('active');
-    this.brandTitle.nativeElement.classList.remove('revealed');
-    this.brandSubtitleRow.nativeElement.classList.remove('revealed');
+    this.zone.run(() => {
+      this.renderer.removeClass(this.document.body, 'loaded');
+      this.stageExiting = false;
+      this.stageHidden = false;
+      this.finalVisible = false;
+      this.replayVisible = false;
+      this.completionActive = false;
+      this.brandRevealed = false;
+      this.animationRun += 1;
 
-    this.revealTimerIds.push(
-      view.setTimeout(() => {
-        this.brandTitle.nativeElement.classList.add('revealed');
-        this.brandSubtitleRow.nativeElement.classList.add('revealed');
-      }, 720),
-    );
-    this.revealTimerIds.push(
-      view.setTimeout(() => this.completeLoading(), 6200),
-    );
-
-    const logoImage = this.logoSourceImg.nativeElement;
-    if (logoImage.complete && logoImage.naturalWidth > 0) {
-      this.runLogoAssembly();
-    } else {
-      logoImage.addEventListener('load', this.onLogoImageLoad, { once: true });
-    }
-  }
-
-  private runLogoAssembly(): void {
-    this.logoAnimator.play(
-      this.logoSourceImg.nativeElement,
-      this.logoAssemblyCanvas.nativeElement,
-      this.logoFinalWrap.nativeElement,
-      this.logoLockFlare.nativeElement,
-    );
+      this.timelineTimeoutIds.push(
+        this.schedule(() => {
+          this.brandRevealed = true;
+        }, 720),
+      );
+      this.timelineTimeoutIds.push(
+        this.schedule(() => this.completeLoading(), 6200),
+      );
+    });
   }
 
   private completeLoading(): void {
-    const view = this.document.defaultView;
-    if (!view || this.destroyed) return;
+    if (this.destroyed) return;
 
-    this.completionPulse.nativeElement.classList.add('active');
-    this.finishTimeoutId = view.setTimeout(() => {
+    this.completionActive = true;
+    this.finishTimeoutId = this.schedule(() => {
       this.finishTimeoutId = null;
-      this.document.body.classList.add('loaded');
-      this.loaderStage.nativeElement.classList.add('is-exiting');
+      this.renderer.addClass(this.document.body, 'loaded');
+      this.stageExiting = true;
 
-      this.revealTimerIds.push(
-        view.setTimeout(() => {
-          this.finalScreen.nativeElement.classList.add('is-visible');
-          this.replayButton.nativeElement.classList.add('visible');
+      this.timelineTimeoutIds.push(
+        this.schedule(() => {
+          this.finalVisible = true;
+          this.replayVisible = true;
         }, 420),
       );
-      this.revealTimerIds.push(
-        view.setTimeout(() => {
-          this.loaderStage.nativeElement.classList.add('is-hidden');
+      this.timelineTimeoutIds.push(
+        this.schedule(() => {
+          this.stageHidden = true;
         }, 1200),
       );
     }, 400);
   }
 
-  private clearAllTimers(): void {
-    this.logoAnimator.cancel(this.logoAssemblyCanvas?.nativeElement);
+  private schedule(callback: () => void, delay: number): number {
+    const view = this.document.defaultView;
+    if (!view) return -1;
 
+    return this.zone.runOutsideAngular(() =>
+      view.setTimeout(() => {
+        if (!this.destroyed) this.zone.run(callback);
+      }, delay),
+    );
+  }
+
+  private clearTimers(): void {
     const view = this.document.defaultView;
     if (!view) return;
 
+    if (this.startupTimeoutId !== null) {
+      view.clearTimeout(this.startupTimeoutId);
+      this.startupTimeoutId = null;
+    }
     if (this.finishTimeoutId !== null) {
       view.clearTimeout(this.finishTimeoutId);
       this.finishTimeoutId = null;
     }
-    for (const timerId of this.revealTimerIds) view.clearTimeout(timerId);
-    this.revealTimerIds = [];
+    for (const timerId of this.timelineTimeoutIds) {
+      view.clearTimeout(timerId);
+    }
+    this.timelineTimeoutIds = [];
   }
 }

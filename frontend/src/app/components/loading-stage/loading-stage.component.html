@@ -1,0 +1,212 @@
+  <!-- Geometric Glass Architecture Stage -->
+  <main id="loaderStage" class="loader-stage" [class.is-exiting]="exiting" [class.is-hidden]="stageHidden"
+    aria-label="Global Trading Loading Screen">
+    <div class="glass-architecture">
+      <!-- Studio Floor Contact Shadow & Golden Caustic Reflection -->
+      <div class="floor-shadow" aria-hidden="true"></div>
+      <div class="floor-reflection" aria-hidden="true">
+      </div>
+
+      <!-- Depth Layers Behind Core -->
+      <div class="arch-panel-back" aria-hidden="true"></div>
+      <div class="arch-panel-mid" aria-hidden="true"></div>
+
+      <!-- Rear Architectural SVG Truss & Elliptical Frames -->
+      <svg class="arch-frame-back-svg" viewBox="0 0 700 600"
+        aria-hidden="true">
+        <defs>
+          <linearGradient id="silverArchEdge" x1="0%"
+            y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ffffff"
+              stop-opacity="0.72" />
+            <stop offset="45%" stop-color="#b8cee8"
+              stop-opacity="0.34" />
+            <stop offset="100%" stop-color="#ffffff"
+              stop-opacity="0.08" />
+          </linearGradient>
+          <linearGradient id="goldEdgeAccent" x1="0%"
+            y1="100%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#f29d35"
+              stop-opacity="0" />
+            <stop offset="30%" stop-color="#f7aa3e"
+              stop-opacity="0.72" />
+            <stop offset="65%" stop-color="#ffe59e"
+              stop-opacity="0.96" />
+            <stop offset="100%" stop-color="#f29d35"
+              stop-opacity="0" />
+          </linearGradient>
+          <filter id="goldMicroGlow" x="-40%" y="-40%"
+            width="180%" height="180%">
+            <feGaussianBlur stdDeviation="3.4" result="b" />
+            <feMerge>
+              <feMergeNode in="b" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+
+        <!-- Tilted Asymmetrical Elliptical Glass Frame (Rear Structural Orbit) -->
+        <ellipse cx="348" cy="300" rx="308" ry="178"
+          transform="rotate(-21 348 300)" fill="none"
+          stroke="url(#silverArchEdge)" stroke-width="1.3"
+          opacity="0.68" />
+        <path d="M 96 422 A 308 178 -21 0 0 364 472"
+          fill="none" stroke="url(#goldEdgeAccent)"
+          stroke-width="2.4" stroke-linecap="round"
+          filter="url(#goldMicroGlow)" />
+
+        <!-- Counter-Angled Architectural Elliptical Rib -->
+        <ellipse cx="356" cy="296" rx="284" ry="148"
+          transform="rotate(14 356 296)" fill="none"
+          stroke="rgba(215, 232, 255, 0.30)"
+          stroke-width="1.15"
+          stroke-dasharray="140 28 220 32" />
+        <path d="M 488 156 A 284 148 14 0 1 628 312"
+          fill="none" stroke="url(#goldEdgeAccent)"
+          stroke-width="2.2" stroke-linecap="round"
+          filter="url(#goldMicroGlow)" />
+
+        <!-- Angular Structural Glass Monolith Outline (Back Layer) -->
+        <polygon
+          points="104,48 564,68 606,182 552,542 128,522 58,402"
+          fill="none" stroke="rgba(220, 236, 255, 0.25)"
+          stroke-width="1.15"
+          transform="rotate(-9 350 300)" />
+
+        <!-- Precision Architectural Engineering Cross-Bracing Lines -->
+        <line x1="68" y1="158" x2="220" y2="96"
+          stroke="rgba(220, 236, 255, 0.28)"
+          stroke-width="1" />
+        <line x1="484" y1="504" x2="636" y2="418"
+          stroke="rgba(220, 236, 255, 0.24)"
+          stroke-width="1" />
+        <line x1="112" y1="478" x2="178" y2="538"
+          stroke="rgba(255, 206, 108, 0.65)"
+          stroke-width="1.5" filter="url(#goldMicroGlow)" />
+
+        <!-- Precision Intersection Nodes -->
+        <circle cx="112" cy="478" r="2.6" fill="#ffd672"
+          filter="url(#goldMicroGlow)" />
+        <circle cx="586" cy="202" r="2.2" fill="#ffd672"
+          filter="url(#goldMicroGlow)" />
+        <circle cx="220" cy="96" r="2.0" fill="#d8ecff"
+          opacity="0.82" />
+      </svg>
+
+      <!-- Sculpted Glass Prisms & Edge Highlights (Positioned BELOW the Logo!) -->
+      <div class="fg-glass-fin-right" aria-hidden="true">
+      </div>
+      <div class="fg-glass-fin-left" aria-hidden="true">
+      </div>
+
+      <svg class="arch-foreground-svg" viewBox="0 0 700 600"
+        aria-hidden="true">
+        <defs>
+          <linearGradient id="fgEdgeHighlight" x1="0%"
+            y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ffffff"
+              stop-opacity="0.78" />
+            <stop offset="50%" stop-color="#c4daf5"
+              stop-opacity="0.30" />
+            <stop offset="100%" stop-color="#ffd672"
+              stop-opacity="0.76" />
+          </linearGradient>
+        </defs>
+        <polyline points="558,92 642,144 608,342"
+          fill="none" stroke="url(#fgEdgeHighlight)"
+          stroke-width="1.5" stroke-linecap="round" />
+        <polyline points="62,482 146,544 192,492"
+          fill="none" stroke="#ffd672" stroke-width="1.8"
+          stroke-linecap="round" opacity="0.86"
+          filter="url(#goldMicroGlow)" />
+        <line x1="158" y1="68" x2="196" y2="68"
+          stroke="rgba(255, 214, 114, 0.72)"
+          stroke-width="1.4" />
+        <line x1="504" y1="532" x2="542" y2="532"
+          stroke="rgba(220, 236, 255, 0.55)"
+          stroke-width="1.2" />
+      </svg>
+
+      <!-- Lighter Frosted Glass Chamber Directly Under Logo with Orbiting Neon Frame Light -->
+      <div class="glass-core-chamber">
+        <svg class="glass-core-border-svg"
+          viewBox="0 0 100 100" preserveAspectRatio="none"
+          aria-hidden="true">
+          <defs>
+            <linearGradient id="coreEdgeGrad" x1="0%"
+              y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#e8f3ff"
+                stop-opacity="0.58" />
+              <stop offset="35%" stop-color="#9cb4d4"
+                stop-opacity="0.24" />
+              <stop offset="70%" stop-color="#ffd672"
+                stop-opacity="0.48" />
+              <stop offset="100%" stop-color="#e2eeff"
+                stop-opacity="0.44" />
+            </linearGradient>
+            <linearGradient id="neonFrameGrad" x1="0%"
+              y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#f29d35" />
+              <stop offset="45%" stop-color="#ffd970" />
+              <stop offset="78%" stop-color="#ffffff" />
+              <stop offset="100%" stop-color="#ffca58" />
+            </linearGradient>
+            <filter id="neonFrameBloom" x="-25%" y="-25%"
+              width="150%" height="150%">
+              <feGaussianBlur stdDeviation="1.8"
+                result="b1" />
+              <feMerge>
+                <feMergeNode in="b1" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+
+          <!-- Static subtle architectural glass bevel -->
+          <polygon
+            points="11,0.4 89,0.4 99.6,12 99.6,88 89,99.6 11,99.6 0.4,88 0.4,12"
+            fill="none" stroke="url(#coreEdgeGrad)"
+            stroke-width="0.6" />
+          <polygon
+            points="13.5,3.2 86.5,3.2 96.8,14 96.8,86 86.5,96.8 13.5,96.8 3.2,86 3.2,14"
+            fill="none" stroke="rgba(225, 238, 255, 0.18)"
+            stroke-width="0.35" />
+
+          <!-- Continuous Orbiting Neon Beam Hugging the Glass Frame Directly Under the Logo -->
+          <polygon class="neon-perimeter-beam"
+            points="11,0.4 89,0.4 99.6,12 99.6,88 89,99.6 11,99.6 0.4,88 0.4,12"
+            pathLength="380" fill="none"
+            stroke="url(#neonFrameGrad)" stroke-width="2.1"
+            stroke-linecap="round"
+            filter="url(#neonFrameBloom)" opacity="0.92" />
+          <polygon class="neon-perimeter-core"
+            points="11,0.4 89,0.4 99.6,12 99.6,88 89,99.6 11,99.6 0.4,88 0.4,12"
+            pathLength="380" fill="none" stroke="#ffffff"
+            stroke-width="0.8" stroke-linecap="round"
+            opacity="0.95" />
+        </svg>
+
+        <div id="completionPulse" class="completion-pulse" [class.active]="completionActive"
+          aria-hidden="true"></div>
+
+        <div class="disc-content">
+          <!-- Larger Hero-Scale Logo (Always Highest Layer On Top) -->
+          <div appLogoAssembly class="logo-stage" [animationRun]="animationRun"></div>
+
+          <!-- Company Name (Pure HTML/CSS Text) -->
+          <h1 id="brandTitle" class="brand-title" [class.revealed]="brandRevealed">GLOBAL
+            TRADING</h1>
+
+          <!-- Subtitle with Hairlines (Pure HTML/CSS Text) -->
+          <div id="brandSubtitleRow" class="brand-subtitle-row" [class.revealed]="brandRevealed">
+            <span class="subtitle-line left"
+              aria-hidden="true"></span>
+            <p class="brand-subtitle">UNITED ARAB EMIRATES
+            </p>
+            <span class="subtitle-line right"
+              aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
