@@ -198,9 +198,9 @@ export class LiquidIntro {
           else ctx2d.lineTo(sx, sy);
         }
         const bodyGrad = ctx2d.createLinearGradient(0, 0, W, H * 0.8);
-        bodyGrad.addColorStop(0, 'rgba(40, 90, 170, 0.10)');
-        bodyGrad.addColorStop(0.5, 'rgba(170, 120, 40, 0.12)');
-        bodyGrad.addColorStop(1, 'rgba(40, 90, 170, 0.10)');
+        bodyGrad.addColorStop(0, 'rgba(110, 185, 255, 0.14)');
+        bodyGrad.addColorStop(0.5, 'rgba(255, 214, 140, 0.18)');
+        bodyGrad.addColorStop(1, 'rgba(120, 200, 255, 0.16)');
         ctx2d.strokeStyle = bodyGrad;
         ctx2d.lineWidth = 24 * scale;
         ctx2d.stroke();
@@ -227,18 +227,18 @@ export class LiquidIntro {
         const headPt = sampleSpline(ctrl, Math.min(1, headT));
         const tailPt = sampleSpline(ctrl, tailT);
         const gSurge = ctx2d.createLinearGradient(tailPt.x * W, tailPt.y * H, headPt.x * W, headPt.y * H);
-        gSurge.addColorStop(0, 'rgba(40, 80, 150, 0)');
-        gSurge.addColorStop(0.55, `rgba(50, 110, 200, ${(0.55 * surgeAlpha).toFixed(3)})`);
-        gSurge.addColorStop(0.85, `rgba(180, 130, 40, ${(0.85 * surgeAlpha).toFixed(3)})`);
-        gSurge.addColorStop(1, `rgba(200, 150, 50, ${(0.98 * surgeAlpha).toFixed(3)})`);
+        gSurge.addColorStop(0, 'rgba(80, 175, 255, 0)');
+        gSurge.addColorStop(0.55, `rgba(135, 215, 255, ${(0.55 * surgeAlpha).toFixed(3)})`);
+        gSurge.addColorStop(0.85, `rgba(255, 224, 152, ${(0.85 * surgeAlpha).toFixed(3)})`);
+        gSurge.addColorStop(1, `rgba(255, 252, 240, ${(0.98 * surgeAlpha).toFixed(3)})`);
         ctx2d.strokeStyle = gSurge;
         ctx2d.lineWidth = 14 * scale;
         ctx2d.stroke();
 
         const burst = ctx2d.createRadialGradient(headPt.x * W, headPt.y * H, 0, headPt.x * W, headPt.y * H, 65 * scale);
-        burst.addColorStop(0, `rgba(200, 150, 50, ${(0.85 * surgeAlpha).toFixed(3)})`);
-        burst.addColorStop(0.4, `rgba(50, 100, 180, ${(0.42 * surgeAlpha).toFixed(3)})`);
-        burst.addColorStop(1, 'rgba(40, 80, 150, 0)');
+        burst.addColorStop(0, `rgba(255, 250, 232, ${(0.85 * surgeAlpha).toFixed(3)})`);
+        burst.addColorStop(0.4, `rgba(145, 218, 255, ${(0.42 * surgeAlpha).toFixed(3)})`);
+        burst.addColorStop(1, 'rgba(80, 165, 255, 0)');
         ctx2d.fillStyle = burst;
         ctx2d.beginPath();
         ctx2d.arc(headPt.x * W, headPt.y * H, 65 * scale, 0, Math.PI * 2);
@@ -259,15 +259,15 @@ export class LiquidIntro {
         const pEnd = sampleSpline(ctrl, t1);
         const grad = ctx2d.createLinearGradient(pStart.x * W, pStart.y * H, pEnd.x * W, pEnd.y * H);
         if (st.isGold) {
-          grad.addColorStop(0, 'rgba(170, 120, 40, 0)');
-          grad.addColorStop(0.5, 'rgba(180, 130, 40, 0.30)');
-          grad.addColorStop(0.88, 'rgba(200, 150, 50, 0.55)');
-          grad.addColorStop(1, 'rgba(180, 130, 40, 0)');
+          grad.addColorStop(0, 'rgba(245, 192, 96, 0)');
+          grad.addColorStop(0.5, 'rgba(255, 218, 138, 0.4)');
+          grad.addColorStop(0.88, 'rgba(255, 244, 210, 0.72)');
+          grad.addColorStop(1, 'rgba(255, 235, 180, 0)');
         } else {
-          grad.addColorStop(0, 'rgba(40, 80, 150, 0)');
-          grad.addColorStop(0.5, 'rgba(50, 110, 200, 0.28)');
-          grad.addColorStop(0.88, 'rgba(40, 90, 170, 0.50)');
-          grad.addColorStop(1, 'rgba(40, 80, 150, 0)');
+          grad.addColorStop(0, 'rgba(96, 184, 255, 0)');
+          grad.addColorStop(0.5, 'rgba(155, 222, 255, 0.36)');
+          grad.addColorStop(0.88, 'rgba(232, 248, 255, 0.68)');
+          grad.addColorStop(1, 'rgba(120, 200, 255, 0)');
         }
 
         ctx2d.beginPath();
@@ -300,13 +300,13 @@ export class LiquidIntro {
 
         const gDrop = ctx2d.createRadialGradient(sx, sy, 0, sx, sy, rad * 3.2);
         if (d.isGold) {
-          gDrop.addColorStop(0, `rgba(180, 130, 40, ${alpha.toFixed(3)})`);
-          gDrop.addColorStop(0.45, `rgba(170, 120, 40, ${(alpha * 0.45).toFixed(3)})`);
-          gDrop.addColorStop(1, 'rgba(170, 120, 40, 0)');
+          gDrop.addColorStop(0, `rgba(255, 240, 195, ${alpha.toFixed(3)})`);
+          gDrop.addColorStop(0.45, `rgba(255, 198, 98, ${(alpha * 0.45).toFixed(3)})`);
+          gDrop.addColorStop(1, 'rgba(245, 170, 60, 0)');
         } else {
-          gDrop.addColorStop(0, `rgba(40, 90, 170, ${alpha.toFixed(3)})`);
-          gDrop.addColorStop(0.45, `rgba(50, 110, 200, ${(alpha * 0.45).toFixed(3)})`);
-          gDrop.addColorStop(1, 'rgba(40, 80, 150, 0)');
+          gDrop.addColorStop(0, `rgba(235, 248, 255, ${alpha.toFixed(3)})`);
+          gDrop.addColorStop(0.45, `rgba(128, 208, 255, ${(alpha * 0.45).toFixed(3)})`);
+          gDrop.addColorStop(1, 'rgba(70, 155, 255, 0)');
         }
         ctx2d.fillStyle = gDrop;
         ctx2d.beginPath();

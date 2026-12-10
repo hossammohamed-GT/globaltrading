@@ -45,8 +45,8 @@ for (const colorScheme of ['light', 'dark'] as const) {
           lock: el.querySelector('.logo-full-lock')?.getAttribute('src'),
         };
       });
-      expect(snapshot.scheme).toBe('light');
-      expect(snapshot.scene).toBe('/images/liquid-intro/scene-base-light.webp');
+      expect(snapshot.scheme).toBe('dark');
+      expect(snapshot.scene).toBe('/images/liquid-intro/scene-base.webp');
       expect(snapshot.pieces).toBe(6);
       expect(snapshot.lock).toBe('/images/liquid-intro/logoFullLock.webp');
       await waitForIntroGone(page, 11000);
@@ -230,7 +230,7 @@ test('save-data skips the intro and leaves minimal effects', async ({ page }) =>
   await expect(page.locator('main')).toBeVisible();
 });
 
-for (const asset of ['scene-base-light.webp', 'logoFullLock.webp', 'titleGlobal.webp']) {
+for (const asset of ['scene-base.webp', 'logoFullLock.webp', 'titleGlobal.webp']) {
   test(`missing ${asset} cannot trap the visitor`, async ({ page }) => {
     await page.route(`**/${asset}`, route => route.abort());
     await page.goto('/');
