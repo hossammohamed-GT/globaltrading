@@ -1,0 +1,711 @@
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --arch-size: min(86vmin, 780px);
+      --orbit-duration: 5.2s;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #090b0f;
+      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: #ffffff;
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+
+    /* ============================================================
+       GLOBAL TRADING ARCHITECTURAL SHOWROOM BACKGROUND (DUBAI + MARBLE + LIGHTING)
+       ============================================================ */
+    .scene-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .scene-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      transform: scale(1.015);
+      filter: contrast(1.04) brightness(0.98) saturate(1.06);
+      transition: transform 1.5s cubic-bezier(0.22, 1, 0.36, 1), filter 1.5s ease;
+      will-change: transform, filter;
+    }
+
+    body.loaded .scene-bg img {
+      transform: scale(1.045);
+      filter: contrast(1.06) brightness(0.76) blur(2px);
+    }
+
+    /* Warm Golden Atmospheric Illumination Across the Scene */
+    .scene-gold-atmosphere {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      mix-blend-mode: screen;
+      background:
+        radial-gradient(ellipse 32% 60% at 15% 58%, rgba(255, 192, 82, 0.22) 0%, rgba(242, 148, 36, 0.08) 48%, transparent 78%),
+        radial-gradient(circle at 52% 48%, rgba(255, 206, 118, 0.16) 0%, rgba(242, 152, 42, 0.08) 36%, transparent 66%),
+        radial-gradient(ellipse 64% 24% at 48% 92%, rgba(255, 206, 108, 0.28) 0%, rgba(240, 146, 32, 0.13) 46%, transparent 78%),
+        radial-gradient(ellipse 24% 52% at 86% 56%, rgba(255, 188, 76, 0.18) 0%, transparent 72%);
+    }
+
+    .scene-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 78% 78% at 50% 48%, transparent 50%, rgba(5, 7, 11, 0.46) 100%),
+        linear-gradient(180deg, rgba(6, 8, 12, 0.12) 0%, transparent 24%, transparent 80%, rgba(4, 6, 10, 0.34) 100%);
+    }
+
+    /* ============================================================
+       PRELOADER STAGE
+       ============================================================ */
+    .loader-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-bottom: 2.5vh;
+      perspective: 1600px;
+      transition: opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 1.1s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 1.1s ease;
+      will-change: opacity, transform;
+    }
+
+    .loader-stage.is-exiting {
+      opacity: 0;
+      transform: scale(1.06);
+      filter: blur(12px);
+      pointer-events: none;
+    }
+
+    .loader-stage.is-hidden {
+      display: none;
+    }
+
+    /* ============================================================
+       GEOMETRIC GLASS ARCHITECTURE — ALL GLASS LAYERS BELOW THE LOGO
+       ============================================================ */
+    .glass-architecture {
+      position: relative;
+      width: var(--arch-size);
+      height: calc(var(--arch-size) * 0.86);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: archEntrance 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    @keyframes archEntrance {
+      0% {
+        opacity: 0;
+        transform: scale(0.93) translateY(14px);
+      }
+
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    /* Studio floor contact shadow & shifting golden caustic pool */
+    .floor-shadow {
+      position: absolute;
+      left: 4%;
+      right: 4%;
+      bottom: -4%;
+      height: 10%;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.82) 0%, rgba(0, 0, 0, 0.40) 58%, transparent 82%);
+      filter: blur(10px);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .floor-reflection {
+      position: absolute;
+      left: 6%;
+      right: 6%;
+      bottom: -8%;
+      height: 20%;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse 52% 44% at 46% 36%, rgba(255, 232, 165, 0.68) 0%, rgba(245, 166, 52, 0.34) 38%, rgba(235, 132, 24, 0) 76%),
+        radial-gradient(ellipse 30% 28% at 22% 42%, rgba(255, 220, 135, 0.38) 0%, transparent 74%);
+      filter: blur(14px);
+      mix-blend-mode: screen;
+      animation: floorCausticDrift var(--orbit-duration) linear infinite;
+      will-change: transform, opacity;
+    }
+
+    @keyframes floorCausticDrift {
+      0% {
+        transform: translate3d(3%, 0, 0) scaleX(1.0);
+        opacity: 0.78;
+      }
+
+      25% {
+        transform: translate3d(9%, 0, 0) scaleX(0.94);
+        opacity: 0.64;
+      }
+
+      50% {
+        transform: translate3d(-2%, 0, 0) scaleX(1.10);
+        opacity: 1.0;
+      }
+
+      75% {
+        transform: translate3d(-9%, 0, 0) scaleX(1.04);
+        opacity: 0.86;
+      }
+
+      100% {
+        transform: translate3d(3%, 0, 0) scaleX(1.0);
+        opacity: 0.78;
+      }
+    }
+
+    /* LAYER 1 (BEHIND): Cantilevered Angular Smoked-Glass Monolith */
+    .arch-panel-back {
+      position: absolute;
+      width: 82%;
+      height: 76%;
+      z-index: 1;
+      pointer-events: none;
+      transform: translate(-4%, -2%) rotate(-9deg);
+      clip-path: polygon(8% 0%, 94% 4%, 100% 24%, 92% 98%, 12% 94%, 0% 72%);
+      background:
+        radial-gradient(ellipse 52% 44% at 20% 82%, rgba(255, 192, 82, 0.28) 0%, rgba(242, 148, 36, 0.08) 48%, transparent 74%),
+        linear-gradient(138deg, rgba(215, 234, 255, 0.14) 0%, rgba(22, 30, 44, 0.42) 48%, rgba(12, 18, 28, 0.56) 100%);
+      backdrop-filter: blur(10px) saturate(120%);
+      -webkit-backdrop-filter: blur(10px) saturate(120%);
+    }
+
+    /* LAYER 2 (BEHIND): Counter-Tilted Intersecting Angular Glass Wing */
+    .arch-panel-mid {
+      position: absolute;
+      width: 78%;
+      height: 68%;
+      z-index: 2;
+      pointer-events: none;
+      transform: translate(5%, 3%) rotate(11deg);
+      clip-path: polygon(0% 14%, 86% 0%, 100% 78%, 74% 100%, 4% 88%);
+      background:
+        radial-gradient(circle at 82% 24%, rgba(255, 204, 102, 0.22) 0%, transparent 48%),
+        linear-gradient(215deg, rgba(220, 238, 255, 0.12) 0%, rgba(20, 28, 42, 0.36) 54%, rgba(12, 16, 26, 0.48) 100%);
+      backdrop-filter: blur(12px) saturate(125%);
+      -webkit-backdrop-filter: blur(12px) saturate(125%);
+    }
+
+    /* LAYER 3 (BEHIND): Precision Architectural SVG Truss & Elliptical Frames */
+    .arch-frame-back-svg {
+      position: absolute;
+      inset: -6%;
+      width: 112%;
+      height: 112%;
+      z-index: 3;
+      pointer-events: none;
+      overflow: visible;
+    }
+
+    /* LAYER 4 & 5 (BELOW LOGO): Sculpted Glass Fins Moved Behind the Logo */
+    .fg-glass-fin-right {
+      position: absolute;
+      right: 4%;
+      top: 12%;
+      width: 19%;
+      height: 46%;
+      z-index: 4;
+      pointer-events: none;
+      clip-path: polygon(34% 0%, 100% 16%, 74% 100%, 0% 76%);
+      background:
+        linear-gradient(160deg, rgba(225, 240, 255, 0.18) 0%, rgba(24, 34, 52, 0.24) 55%, rgba(255, 198, 86, 0.20) 100%);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+
+    .fg-glass-fin-left {
+      position: absolute;
+      left: 5%;
+      bottom: 10%;
+      width: 21%;
+      height: 36%;
+      z-index: 4;
+      pointer-events: none;
+      clip-path: polygon(16% 0%, 100% 30%, 80% 100%, 0% 72%);
+      background:
+        linear-gradient(35deg, rgba(255, 198, 86, 0.22) 0%, rgba(22, 30, 46, 0.24) 48%, rgba(215, 235, 255, 0.18) 100%);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+
+    .arch-foreground-svg {
+      position: absolute;
+      inset: -6%;
+      width: 112%;
+      height: 112%;
+      z-index: 5;
+      pointer-events: none;
+      overflow: visible;
+    }
+
+    /* LAYER 6 (DIRECTLY UNDER LOGO): Lighter Frosted Chamfered Glass Frame + Orbiting Neon Perimeter */
+    .glass-core-chamber {
+      position: relative;
+      width: 68%;
+      height: 84%;
+      z-index: 6;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      clip-path: polygon(11% 0%, 89% 0%, 100% 12%, 100% 88%, 89% 100%, 11% 100%, 0% 88%, 0% 12%);
+      /* Lighter, cleaner frosted architectural glass so the Global Trading logo pops clearly */
+      background:
+        radial-gradient(ellipse 76% 70% at 50% 45%, rgba(62, 78, 104, 0.44) 0%, rgba(36, 46, 66, 0.52) 60%, rgba(24, 32, 48, 0.58) 100%);
+      backdrop-filter: blur(20px) saturate(135%) brightness(1.12);
+      -webkit-backdrop-filter: blur(20px) saturate(135%) brightness(1.12);
+      overflow: hidden;
+    }
+
+    /* Soft frosted pearl-silver & warm gold internal glass sheen */
+    .glass-core-chamber::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 68% 50% at 50% 34%, rgba(235, 244, 255, 0.16) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 34% at 22% 84%, rgba(255, 204, 102, 0.16) 0%, transparent 66%),
+        linear-gradient(135deg, rgba(235, 245, 255, 0.20) 0%, rgba(255, 255, 255, 0.04) 30%, transparent 55%, rgba(255, 212, 124, 0.12) 88%, rgba(255, 255, 255, 0.18) 100%);
+    }
+
+    /* Neon light beam traveling continuously around the chamfered glass frame right under the logo */
+    .glass-core-border-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+      overflow: visible;
+    }
+
+    .neon-perimeter-beam {
+      stroke-dasharray: 95 285;
+      stroke-dashoffset: 0;
+      animation: neonFrameOrbit var(--orbit-duration) linear infinite;
+    }
+
+    .neon-perimeter-core {
+      stroke-dasharray: 65 315;
+      stroke-dashoffset: -12;
+      animation: neonFrameOrbit var(--orbit-duration) linear infinite;
+    }
+
+    @keyframes neonFrameOrbit {
+      from {
+        stroke-dashoffset: 380;
+      }
+
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    /* Completion golden pulse */
+    .completion-pulse {
+      position: absolute;
+      inset: 0;
+      z-index: 8;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(circle, rgba(255, 238, 185, 0.45) 0%, rgba(242, 157, 53, 0.22) 45%, transparent 72%);
+      transition: opacity 0.45s ease, transform 0.6s ease;
+    }
+
+    .completion-pulse.active {
+      opacity: 1;
+      transform: scale(1.05);
+    }
+
+    /* ============================================================
+       CONTENT LAYER — ALWAYS HIGHEST ON TOP (z-index: 12)
+       ============================================================ */
+    .disc-content {
+      position: relative;
+      z-index: 12;
+      width: 90%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    /* --- Larger Hero-Scale Cinematic Logo Assembly (Always Above All Glass) --- */
+    .logo-stage {
+      position: relative;
+      width: calc(var(--arch-size) * 0.39);
+      height: calc(var(--arch-size) * 0.325);
+      margin-bottom: calc(var(--arch-size) * 0.026);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 15;
+    }
+
+    #logoAssemblyCanvas {
+      position: absolute;
+      inset: -32%;
+      width: 164%;
+      height: 164%;
+      pointer-events: none;
+      z-index: 3;
+      transition: opacity 0.65s ease;
+    }
+
+    #logoAssemblyCanvas.faded {
+      opacity: 0;
+    }
+
+    .logo-final-wrap {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform: scale(0.95);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 2;
+    }
+
+    .logo-final-wrap.visible {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .logo-final-wrap img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      filter:
+        drop-shadow(0 0 14px rgba(255, 255, 255, 0.28)) drop-shadow(0 8px 18px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 24px rgba(255, 202, 96, 0.22)) brightness(1.12) contrast(1.06);
+      animation: logoFloat 5s ease-in-out infinite;
+      will-change: transform;
+    }
+
+    @keyframes logoFloat {
+
+      0%,
+      100% {
+        transform: translateY(0px);
+      }
+
+      50% {
+        transform: translateY(-3px);
+      }
+    }
+
+    .logo-lock-flare {
+      position: absolute;
+      width: 128%;
+      height: 128%;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0;
+      background: radial-gradient(circle, rgba(255, 242, 200, 0.72) 0%, rgba(245, 168, 56, 0.26) 36%, transparent 68%);
+      transform: scale(0.35);
+    }
+
+    .logo-lock-flare.burst {
+      animation: lockBurst 1.05s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes lockBurst {
+      0% {
+        opacity: 0;
+        transform: scale(0.35);
+      }
+
+      25% {
+        opacity: 0.95;
+        transform: scale(1.02);
+      }
+
+      100% {
+        opacity: 0;
+        transform: scale(1.46);
+      }
+    }
+
+    /* --- Company Name & Subtitle (100% PURE HTML/CSS TEXT) --- */
+    .brand-title {
+      font-size: calc(var(--arch-size) * 0.058);
+      font-weight: 600;
+      letter-spacing: 0.095em;
+      padding-left: 0.095em;
+      line-height: 1.15;
+      text-transform: uppercase;
+      white-space: nowrap;
+      background: linear-gradient(180deg,
+          #ffffff 0%,
+          #f2f5f9 38%,
+          #c2ccd8 54%,
+          #e8eef4 78%,
+          #a4b0bf 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.65));
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .brand-title.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .brand-subtitle-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: calc(var(--arch-size) * 0.022);
+      width: 84%;
+      margin-top: calc(var(--arch-size) * 0.018);
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.9s ease 0.18s, transform 0.9s ease 0.18s;
+    }
+
+    .brand-subtitle-row.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .subtitle-line {
+      flex: 1;
+      height: 1px;
+      max-width: calc(var(--arch-size) * 0.078);
+      transform: scaleX(0);
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.3s;
+    }
+
+    .subtitle-line.left {
+      transform-origin: right center;
+      background: linear-gradient(90deg, rgba(226, 232, 240, 0.14) 0%, rgba(242, 246, 250, 0.90) 100%);
+    }
+
+    .subtitle-line.right {
+      transform-origin: left center;
+      background: linear-gradient(90deg, rgba(242, 246, 250, 0.90) 0%, rgba(226, 232, 240, 0.14) 100%);
+    }
+
+    .brand-subtitle-row.revealed .subtitle-line {
+      transform: scaleX(1);
+    }
+
+    .brand-subtitle {
+      font-size: calc(var(--arch-size) * 0.0205);
+      font-weight: 400;
+      letter-spacing: 0.33em;
+      padding-left: 0.33em;
+      text-transform: uppercase;
+      color: rgba(242, 246, 252, 0.94);
+      white-space: nowrap;
+      text-shadow: 0 1px 5px rgba(0, 0, 0, 0.60);
+    }
+
+    /* ============================================================
+       POST-LOADING FINAL VIEW (CLEAN CENTERED COMPANY NAME)
+       ============================================================ */
+    .final-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 15;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 1.3s cubic-bezier(0.22, 1, 0.36, 1), visibility 1.3s ease;
+    }
+
+    .final-screen.is-visible {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .final-aura {
+      position: absolute;
+      width: min(680px, 90vw);
+      height: min(320px, 50vh);
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(248, 184, 72, 0.16) 0%, rgba(255, 255, 255, 0.03) 45%, transparent 72%);
+      filter: blur(28px);
+      pointer-events: none;
+    }
+
+    .final-brand-name {
+      position: relative;
+      font-size: clamp(2rem, 6vw, 4.6rem);
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      padding-left: 0.14em;
+      text-transform: uppercase;
+      background: linear-gradient(180deg,
+          #ffffff 0%,
+          #f2f5f9 36%,
+          #c4cdd8 55%,
+          #edf2f7 82%,
+          #a8b3c2 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 6px 24px rgba(0, 0, 0, 0.65));
+      transform: translateY(18px) scale(0.97);
+      transition: transform 1.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .final-screen.is-visible .final-brand-name {
+      transform: translateY(0) scale(1);
+    }
+
+    .final-divider {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.25rem;
+      margin-top: 1.15rem;
+      width: min(460px, 85vw);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 1.1s ease 0.3s, transform 1.1s ease 0.3s;
+    }
+
+    .final-screen.is-visible .final-divider {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .final-divider-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(245, 194, 96, 0.80), transparent);
+    }
+
+    .final-subtitle {
+      font-size: clamp(0.75rem, 1.5vw, 1.02rem);
+      font-weight: 400;
+      letter-spacing: 0.38em;
+      padding-left: 0.38em;
+      color: rgba(242, 224, 186, 0.94);
+      text-transform: uppercase;
+      white-space: nowrap;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+    }
+
+    /* Discreet Replay Button */
+    .replay-btn {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 30;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 214, 128, 0.34);
+      background: rgba(12, 16, 24, 0.64);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: rgba(246, 232, 200, 0.92);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 0.5s ease, transform 0.5s ease, border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .replay-btn.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .replay-btn:hover {
+      border-color: rgba(255, 214, 128, 0.82);
+      background: rgba(20, 26, 38, 0.84);
+      box-shadow: 0 0 22px rgba(242, 165, 58, 0.32);
+    }
+
+    .replay-btn svg {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    @media (max-width: 640px) {
+      :root {
+        --arch-size: min(94vw, 460px);
+      }
+
+      .glass-core-chamber {
+        width: 76%;
+        height: 86%;
+      }
+
+      .replay-btn {
+        right: 14px;
+        bottom: 14px;
+        padding: 8px 13px;
+        font-size: 11px;
+      }
+    }
+  
