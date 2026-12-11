@@ -472,6 +472,12 @@
   transform: scale(1);
 }
 
+.logo-final-wrap.is-transitioning {
+  opacity: 0;
+  transform: scale(1);
+  transition: opacity 160ms linear;
+}
+
 .logo-final-wrap img {
   max-width: 100%;
   max-height: 100%;

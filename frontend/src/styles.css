@@ -79,7 +79,7 @@ body {
 }
 
 .home-screen.is-revealing .home-brand {
-  animation: brandReveal 1.05s cubic-bezier(0.18, 0.76, 0.24, 1) 2.5s both;
+  animation: brandReveal 0.95s cubic-bezier(0.18, 0.76, 0.24, 1) 0.24s both;
 }
 
 .home-transition-canvas {

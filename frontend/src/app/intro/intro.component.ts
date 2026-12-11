@@ -48,21 +48,16 @@ interface LogoTransitionPixel {
   alpha: number;
 }
 
-interface LogoTransitionParticle extends LogoTransitionPixel {
+interface LogoTransitionParticle {
   targetX: number;
   targetY: number;
-  startX: number;
-  startY: number;
-  controlX: number;
-  controlY: number;
   scatterX: number;
   scatterY: number;
   scatterControlX: number;
   scatterControlY: number;
+  alpha: number;
   color: string;
   size: number;
-  assembleDelay: number;
-  assembleDuration: number;
   scatterDelay: number;
   scatterDuration: number;
 }
@@ -104,11 +99,8 @@ export class IntroComponent implements AfterViewInit, OnDestroy {
   private timelineTimeoutIds: number[] = [];
   private destroyed = false;
 
-  private readonly homeTransitionBlackInMs = 320;
-  private readonly homeTransitionAssemblyStartMs = 140;
-  private readonly homeTransitionScatterStartMs = 2200;
-  private readonly homeTransitionBackgroundFadeOutMs = 2920;
-  private readonly homeTransitionTotalMs = 3820;
+  private readonly homeTransitionScatterStartMs = 140;
+  private readonly homeTransitionTotalMs = 1650;
   private readonly transitionSampleWidth = 320;
   private readonly transitionSampleStep = 3;
   private homeTransitionFrameId: number | null = null;
@@ -162,6 +154,7 @@ export class IntroComponent implements AfterViewInit, OnDestroy {
     this.stageHidden.set(false);
     this.homeVisible.set(false);
     this.homeRevealing.set(false);
+    this.logoFinalWrap.nativeElement.classList.remove('is-transitioning');
 
     const image = this.logoSourceImg.nativeElement;
     image.hidden = false;
@@ -578,6 +571,7 @@ export class IntroComponent implements AfterViewInit, OnDestroy {
         return;
       }
 
+      this.logoFinalWrap.nativeElement.classList.add('is-transitioning');
       this.homeTransitionStartTime = view.performance.now();
       this.homeTransitionLastFrame = 0;
       this.homeTransitionFinishTimeoutId = view.setTimeout(() => {
@@ -647,21 +641,19 @@ export class IntroComponent implements AfterViewInit, OnDestroy {
     const pixels = this.getTransitionLogoPixels(image);
     if (pixels.length === 0) return [];
 
+    const imageRect = image.getBoundingClientRect();
     const width = Math.max(1, view.innerWidth);
     const height = Math.max(1, view.innerHeight);
-    const maxLogoWidth = Math.min(width * 0.82, 620);
-    const maxLogoHeight = Math.min(height * 0.56, 520);
-    const fitScale = Math.min(
-      maxLogoWidth / this.transitionSampleWidth,
-      maxLogoHeight / this.transitionSampledHeight,
-    );
-    const offsetX = (width - this.transitionSampleWidth * fitScale) * 0.5;
-    const offsetY = (height - this.transitionSampledHeight * fitScale) * 0.5;
-    const centerX = width * 0.5;
-    const centerY = height * 0.5;
+    const renderedWidth = imageRect.width || this.transitionSampleWidth;
+    const renderedHeight = imageRect.height || this.transitionSampledHeight;
+    const scaleX = renderedWidth / this.transitionSampleWidth;
+    const scaleY = renderedHeight / this.transitionSampledHeight;
+    const centerX = imageRect.left + renderedWidth * 0.5;
+    const centerY = imageRect.top + renderedHeight * 0.5;
     const maxDimension = Math.max(width, height);
     const particleLimit = this.homeTransitionLowGraphics ? 3600 : 7200;
     const keepRatio = Math.min(1, particleLimit / pixels.length);
+    const sizeScale = Math.max(0.55, Math.min(1.15, scaleX));
     const particles: LogoTransitionParticle[] = [];
 
     for (const pixel of pixels) {
@@ -670,20 +662,11 @@ export class IntroComponent implements AfterViewInit, OnDestroy {
         if (hash > keepRatio) continue;
       }
 
-      const targetX = offsetX + pixel.x * fitScale;
-      const targetY = offsetY + pixel.y * fitScale;
-      const startAngle = Math.random() * Math.PI * 2;
-      const startDistance = maxDimension * (0.34 + Math.random() * 0.38);
-      const startX = targetX + Math.cos(startAngle) * startDistance;
-      const startY = targetY + Math.sin(startAngle) * startDistance;
-      const assemblyCurve = (Math.random() - 0.5) * startDistance * 0.22;
-      const startPerpendicularX = -Math.sin(startAngle);
-      const startPerpendicularY = Math.cos(startAngle);
-      const controlX = (startX + targetX) * 0.5 + startPerpendicularX * assemblyCurve;
-      const controlY = (startY + targetY) * 0.5 + startPerpendicularY * assemblyCurve;
+      const targetX = imageRect.left + pixel.x * scaleX;
+      const targetY = imageRect.top + pixel.y * scaleY;
       const scatterAngle =
         Math.atan2(targetY - centerY, targetX - centerX) + (Math.random() - 0.5) * 0.85;
-      const scatterDistance = maxDimension * (0.24 + Math.random() * 0.42);
+      const scatterDistance = maxDimension * (0.16 + Math.random() * 0.32);
       const scatterX = targetX + Math.cos(scatterAngle) * scatterDistance;
       const scatterY = targetY + Math.sin(scatterAngle) * scatterDistance;
       const scatterCurve = (Math.random() - 0.5) * scatterDistance * 0.16;
@@ -694,29 +677,19 @@ export class IntroComponent implements AfterViewInit, OnDestroy {
       const red = Math.min(255, Math.round(pixel.red * 1.12));
       const green = Math.min(255, Math.round(pixel.green * 1.1));
       const blue = Math.min(255, Math.round(pixel.blue * 1.08));
-      const sizeScale = Math.max(0.75, Math.min(1.5, fitScale));
 
       particles.push({
-        ...pixel,
         targetX,
         targetY,
-        startX,
-        startY,
-        controlX,
-        controlY,
         scatterX,
         scatterY,
         scatterControlX,
         scatterControlY,
-        red,
-        green,
-        blue,
+        alpha: pixel.alpha,
         color: `rgb(${red}, ${green}, ${blue})`,
         size: (1.7 + Math.random() * 1.5) * sizeScale,
-        assembleDelay: Math.random() * 0.34,
-        assembleDuration: 0.98 + Math.random() * 0.32,
-        scatterDelay: Math.random() * 0.36,
-        scatterDuration: 0.82 + Math.random() * 0.34,
+        scatterDelay: Math.random() * 0.2,
+        scatterDuration: 0.88 + Math.random() * 0.38,
       });
     }
 
@@ -790,52 +763,17 @@ export class IntroComponent implements AfterViewInit, OnDestroy {
     if (!context) return;
 
     context.clearRect(0, 0, this.homeTransitionWidth, this.homeTransitionHeight);
-
-    const backgroundFadeIn = this.smoothStep(0, this.homeTransitionBlackInMs, elapsedMs);
-    const backgroundFadeOut =
-      1 -
-      this.smoothStep(
-        this.homeTransitionBackgroundFadeOutMs,
-        this.homeTransitionTotalMs,
-        elapsedMs,
-      );
-    const backgroundAlpha = backgroundFadeIn * backgroundFadeOut;
-    if (backgroundAlpha > 0.001) {
-      context.globalAlpha = backgroundAlpha;
-      context.fillStyle = '#000';
-      context.fillRect(0, 0, this.homeTransitionWidth, this.homeTransitionHeight);
-    }
-
     context.globalAlpha = 1;
-    for (const particle of this.homeTransitionParticles) {
-      const assemblyProgress =
-        (elapsedMs - this.homeTransitionAssemblyStartMs - particle.assembleDelay * 1000) /
-        (particle.assembleDuration * 1000);
-      if (assemblyProgress <= 0) continue;
 
+    for (const particle of this.homeTransitionParticles) {
       let x = particle.targetX;
       let y = particle.targetY;
       let alpha = particle.alpha;
       let size = particle.size;
-
-      if (assemblyProgress < 1) {
-        const progress = this.clamp(assemblyProgress, 0, 1);
-        const eased = this.easeOutCubic(progress);
-        const inverse = 1 - eased;
-        x =
-          inverse * inverse * particle.startX +
-          2 * inverse * eased * particle.controlX +
-          eased * eased * particle.targetX;
-        y =
-          inverse * inverse * particle.startY +
-          2 * inverse * eased * particle.controlY +
-          eased * eased * particle.targetY;
-        alpha *= this.clamp(progress * 2.8, 0, 1);
-      }
-
       const scatterProgress =
         (elapsedMs - this.homeTransitionScatterStartMs - particle.scatterDelay * 1000) /
         (particle.scatterDuration * 1000);
+
       if (scatterProgress > 0) {
         const progress = this.clamp(scatterProgress, 0, 1);
         const eased = this.easeInCubic(progress);
@@ -848,8 +786,8 @@ export class IntroComponent implements AfterViewInit, OnDestroy {
           inverse * inverse * particle.targetY +
           2 * inverse * eased * particle.scatterControlY +
           eased * eased * particle.scatterY;
-        alpha *= 1 - this.smoothStep(0.08, 1, progress);
-        size *= 1 + progress * 0.48;
+        alpha *= 1 - this.smoothStep(0.04, 1, progress);
+        size *= 1 + progress * 0.32;
       }
 
       if (alpha <= 0.012) continue;
@@ -858,10 +796,6 @@ export class IntroComponent implements AfterViewInit, OnDestroy {
       context.fillRect(x - size * 0.5, y - size * 0.5, size, size);
     }
     context.globalAlpha = 1;
-  }
-
-  private easeOutCubic(value: number): number {
-    return 1 - Math.pow(1 - value, 3);
   }
 
   private easeInCubic(value: number): number {
