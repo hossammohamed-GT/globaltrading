@@ -39,18 +39,16 @@ interface AssemblySpark {
   size: number;
 }
 
-interface MatrixUniforms {
+interface OrbUniforms {
   resolution: WebGLUniformLocation | null;
   time: WebGLUniformLocation | null;
-  grid: WebGLUniformLocation | null;
-  dotSize: WebGLUniformLocation | null;
-  fieldIn: WebGLUniformLocation | null;
-  reveal: WebGLUniformLocation | null;
-  fade: WebGLUniformLocation | null;
-  pulse: WebGLUniformLocation | null;
+  radius: WebGLUniformLocation | null;
+  presence: WebGLUniformLocation | null;
+  background: WebGLUniformLocation | null;
+  release: WebGLUniformLocation | null;
 }
 
-const matrixVertexShader = `
+const orbVertexShader = `
   attribute vec2 a_position;
   varying vec2 v_uv;
 
@@ -60,68 +58,147 @@ const matrixVertexShader = `
   }
 `;
 
-const matrixFragmentShader = `
+const orbFragmentShader = `
   precision mediump float;
   varying vec2 v_uv;
   uniform vec2 u_resolution;
   uniform float u_time;
-  uniform float u_grid;
-  uniform float u_dot_size;
-  uniform float u_field_in;
-  uniform float u_reveal;
-  uniform float u_fade;
-  uniform float u_pulse;
+  uniform float u_radius;
+  uniform float u_presence;
+  uniform float u_background;
+  uniform float u_release;
+
+  vec3 spectrum(float phase) {
+    return 0.5 + 0.5 * cos(6.28318 * (phase + vec3(0.0, 0.333, 0.667)));
+  }
+
+  float hash(vec2 point) {
+    return fract(sin(dot(point, vec2(127.1, 311.7))) * 43758.5453);
+  }
 
   void main() {
-    vec2 pixel = v_uv * u_resolution;
-    vec2 cellIndex = floor(pixel / u_grid);
-    vec2 cellCenter = (cellIndex + 0.5) * u_grid;
-    vec2 cellOffset = pixel - cellCenter;
-    vec2 cellUv = cellCenter / u_resolution;
-    float distanceSquared = dot(cellOffset, cellOffset);
-    float radius = length((cellUv - 0.5) * 2.0) * 0.70710678;
-    float organic = sin(cellUv.x * 8.0 + cellUv.y * 5.0 + u_time * 1.4) * 0.035;
-    float waveDistance = radius + organic;
-    float front = -0.13 + u_reveal * 1.31;
-    float cellReveal = smoothstep(waveDistance - 0.075, waveDistance + 0.12, front);
-    float apertureRadius = u_grid * (0.14 + cellReveal * 0.67);
-    float apertureInner = max(0.0, apertureRadius - u_dot_size * 0.4);
-    float apertureOuter = apertureRadius + u_dot_size * 0.4;
-    float aperture = 1.0 - smoothstep(
-      apertureInner * apertureInner,
-      apertureOuter * apertureOuter,
-      distanceSquared
+    vec2 point = (v_uv - 0.5) * u_resolution / min(u_resolution.x, u_resolution.y);
+    float distanceFromCenter = length(point);
+    float pixelEdge = 1.0 / min(u_resolution.x, u_resolution.y);
+    float radius = max(u_radius, 0.002);
+    float sphereMask = 1.0 - smoothstep(
+      radius - pixelEdge * 1.5,
+      radius + pixelEdge * 1.5,
+      distanceFromCenter
     );
-    float veilAlpha = 0.84 * (1.0 - cellReveal * aperture);
+    float sphereAlpha = 0.0;
+    vec3 surface = vec3(0.0);
+    vec2 spherePoint = point / radius;
 
-    float edge = 1.0 - smoothstep(0.0, 0.19, abs(front - waveDistance));
-    float dotSizeSquared = u_dot_size * u_dot_size;
-    float core = 1.0 - smoothstep(dotSizeSquared * 0.2025, dotSizeSquared * 1.3225, distanceSquared);
-    float halo = 1.0 - smoothstep(dotSizeSquared * 0.7225, dotSizeSquared * 5.76, distanceSquared);
-    float dotAlpha = clamp(
-      (core * 0.76 + halo * 0.18) * (0.38 + u_pulse * 0.32 + edge * 0.4) * u_field_in * u_fade,
-      0.0,
-      0.94
-    );
+    if (distanceFromCenter < radius + pixelEdge * 2.0 && u_presence > 0.001) {
+      float sphereDepth = sqrt(max(0.0, 1.0 - dot(spherePoint, spherePoint)));
+      vec3 normal = normalize(vec3(spherePoint, sphereDepth));
+      float radial = length(normal.xy);
+      float angle = atan(normal.y, normal.x);
+      float fresnel = pow(clamp(1.0 - normal.z, 0.0, 1.0), 1.65);
 
-    float colorPhase = fract(cellUv.x * 0.68 + cellUv.y * 0.31);
-    vec3 dotColor = mix(
-      vec3(0.2, 0.86, 1.0),
-      vec3(0.54, 0.48, 1.0),
-      smoothstep(0.02, 0.3, colorPhase)
-    );
-    dotColor = mix(dotColor, vec3(1.0, 0.39, 0.68), smoothstep(0.32, 0.62, colorPhase));
-    dotColor = mix(dotColor, vec3(1.0, 0.78, 0.44), smoothstep(0.64, 0.94, colorPhase));
+      float turbulence = sin(normal.y * 4.8 + u_time * 0.45) * 0.48 +
+        cos(normal.x * 4.2 - normal.y * 2.6 - u_time * 0.34) * 0.34;
+      float vortex = radial * 4.2 - angle + turbulence + u_time * 0.18;
+      float ribbonA = 1.0 - smoothstep(0.045, 0.28, abs(sin(vortex)));
+      float vortexB = radial * 5.4 + angle +
+        sin(normal.x * 3.6 - u_time * 0.5) * 0.48 - turbulence * 0.42;
+      float ribbonB = 1.0 - smoothstep(0.05, 0.27, abs(sin(vortexB)));
+      float innerFlow = smoothstep(0.18, 0.68, radial);
+      float ribbons = max(ribbonA, ribbonB * 0.68) * innerFlow;
+      float cyanStreak = (1.0 - smoothstep(0.018, 0.09, abs(sin(vortex)))) * innerFlow;
+      float warmStreak = (1.0 - smoothstep(0.02, 0.1, abs(sin(vortexB)))) * innerFlow;
 
-    float bandPosition = fract(u_time * 0.17) * 1.35 - 0.18;
-    float sheen = (1.0 - smoothstep(0.02, 0.16, abs(v_uv.x - bandPosition))) * u_field_in * u_fade;
-    float alpha = dotAlpha + veilAlpha * (1.0 - dotAlpha);
-    vec3 dark = vec3(0.007, 0.013, 0.024);
-    vec3 color = (
-      dotColor * dotAlpha + dark * veilAlpha * (1.0 - dotAlpha)
-    ) / max(alpha, 0.001);
-    color += (dotColor * 0.16 + vec3(0.04, 0.11, 0.16) * sheen) * edge * 0.16;
-    gl_FragColor = vec4(color, alpha);
+      float filmWarp = sin(normal.x * 3.2 + normal.y * 2.6 + u_time * 0.4) * 0.22 +
+        cos(normal.y * 4.0 - u_time * 0.3) * 0.12;
+      float filmPhase = 0.15 + fresnel * 1.9 + radial * 0.32 + filmWarp + u_time * 0.065;
+      vec3 iridescence = spectrum(filmPhase);
+      vec3 base = vec3(0.001, 0.002, 0.012) +
+        vec3(0.006, 0.018, 0.055) * (radial * 0.28 + fresnel * 0.42);
+      surface = base + iridescence * (0.02 + fresnel * 0.74 + ribbons * 0.44);
+      surface += vec3(0.09, 0.62, 1.0) * cyanStreak * 0.72 +
+        vec3(1.0, 0.52, 0.22) * warmStreak * 0.48;
+
+      float warmHighlight = pow(
+        max(dot(normal, normalize(vec3(-0.46, 0.53, 0.72))), 0.0),
+        16.0
+      );
+      float blueHighlight = pow(
+        max(dot(normal, normalize(vec3(0.55, 0.22, 0.81))), 0.0),
+        24.0
+      );
+      float whiteGlint = pow(
+        max(dot(normal, normalize(vec3(-0.34, 0.62, 0.72))), 0.0),
+        50.0
+      );
+      surface += vec3(1.0, 0.84, 0.62) * warmHighlight * 0.78 +
+        vec3(0.08, 0.42, 1.0) * blueHighlight * 0.82 +
+        vec3(1.0, 0.97, 0.88) * whiteGlint * 0.9;
+      surface += iridescence * exp(-abs(1.0 - radial) * 7.0) * 0.34;
+      sphereAlpha = sphereMask * u_presence * 0.985;
+    }
+
+    float haloAlpha = 0.0;
+    float rippleAlpha = 0.0;
+    vec3 haloColor = vec3(0.0);
+    vec3 rippleColor = vec3(0.0);
+    float rippleCenter = radius + 0.016 + u_release * 0.39;
+    float rippleDistance = abs(distanceFromCenter - rippleCenter);
+    float rimDistance = abs(distanceFromCenter - radius);
+    bool nearOrbRim = rimDistance < radius * 0.24 + pixelEdge * 3.0;
+    bool nearReleaseRing = u_release > 0.01 && rippleDistance < pixelEdge * 7.0 + 0.035;
+
+    if (nearOrbRim || nearReleaseRing) {
+      float haloWidth = radius * 0.075 + pixelEdge * 2.0;
+      float haloLimit = 1.0 - smoothstep(
+        radius + radius * 0.2 + pixelEdge * 2.0,
+        radius + radius * 0.24 + pixelEdge * 2.0,
+        distanceFromCenter
+      );
+      haloAlpha = exp(-rimDistance / haloWidth) * u_presence * 0.22 * haloLimit;
+      rippleAlpha = exp(-rippleDistance / (pixelEdge * 3.0 + 0.022)) *
+        u_release * (1.0 - u_release) * 1.5;
+      haloColor = spectrum(0.08 + point.x * 0.34 + point.y * 0.18 + u_time * 0.06);
+      rippleColor = spectrum(0.1 + point.x * 0.26 + point.y * 0.14 + u_time * 0.08);
+    }
+
+    float sparkle = 0.0;
+    vec3 sparkleColor = vec3(1.0);
+    if (nearOrbRim && u_presence > 0.05) {
+      vec2 cell = floor(point * 180.0);
+      vec2 local = fract(point * 180.0) - 0.5;
+      float seed = hash(cell);
+      float fleck = 1.0 - smoothstep(0.15, 0.48, length(local));
+      float dustBand = 1.0 - smoothstep(
+        radius * 0.025 + pixelEdge,
+        radius * 0.16 + pixelEdge,
+        rimDistance
+      );
+      float sideBias = smoothstep(0.32, 0.94, abs(spherePoint.x)) *
+        (1.0 - smoothstep(0.18, 0.72, abs(spherePoint.y)));
+      float twinkle = 0.45 + 0.55 * (0.5 + 0.5 * sin(u_time * 3.3 + seed * 6.28318));
+      sparkle = step(0.91, seed) * fleck * dustBand * sideBias * twinkle * u_presence;
+      sparkleColor = mix(
+        spectrum(0.22 + seed * 0.8 + u_time * 0.06),
+        vec3(0.82, 0.94, 1.0),
+        smoothstep(0.96, 0.999, seed)
+      );
+    }
+
+    float glowAlpha = clamp(haloAlpha + rippleAlpha * 0.42, 0.0, 0.62);
+    vec3 glowColor = mix(haloColor, rippleColor, smoothstep(0.0, 0.18, rippleAlpha));
+    float sparkleAlpha = clamp(sparkle * 0.95, 0.0, 1.0);
+    float alpha = u_background;
+    vec3 premultiplied = vec3(0.0);
+
+    premultiplied = mix(premultiplied, glowColor, glowAlpha);
+    alpha = glowAlpha + alpha * (1.0 - glowAlpha);
+    premultiplied = mix(premultiplied, surface, sphereAlpha);
+    alpha = sphereAlpha + alpha * (1.0 - sphereAlpha);
+    premultiplied = mix(premultiplied, sparkleColor, sparkleAlpha);
+    alpha = sparkleAlpha + alpha * (1.0 - sparkleAlpha);
+
+    gl_FragColor = vec4(premultiplied / max(alpha, 0.001), alpha);
   }
 `;
 
@@ -162,10 +239,11 @@ export class IntroComponent implements AfterViewInit, OnDestroy {
   private timelineTimeoutIds: number[] = [];
   private destroyed = false;
 
-  private readonly homeTransitionPreparationMs = 640;
-  private readonly homeTransitionMatrixMs = 1380;
-  private readonly homeTransitionRevealMs = 1740;
-  private readonly homeTransitionIntegrationMs = 720;
+  private readonly homeTransitionOrbRevealMs = 860;
+  private readonly homeTransitionOrbReleaseStartMs = 3250;
+  private readonly homeTransitionOrbReleaseEndMs = 4200;
+  private readonly homeTransitionOrbFadeStartMs = 3600;
+  private readonly homeTransitionBackgroundFadeOutMs = 3950;
   private readonly homeTransitionTotalMs = 4480;
   private homeTransitionFrameId: number | null = null;
   private homeTransitionFinishTimeoutId: number | null = null;
@@ -174,11 +252,9 @@ export class IntroComponent implements AfterViewInit, OnDestroy {
   private homeTransitionGl: WebGLRenderingContext | null = null;
   private homeTransitionProgram: WebGLProgram | null = null;
   private homeTransitionBuffer: WebGLBuffer | null = null;
-  private homeTransitionUniforms: MatrixUniforms | null = null;
+  private homeTransitionUniforms: OrbUniforms | null = null;
   private homeTransitionWidth = 0;
   private homeTransitionHeight = 0;
-  private homeTransitionDpr = 1;
-  private homeTransitionGrid = 12;
   private homeTransitionLowGraphics = false;
 
   private readonly onLogoImageLoad = (): void => {
@@ -633,10 +709,10 @@ export class IntroComponent implements AfterViewInit, OnDestroy {
 
       this.homeTransitionGl = gl;
       this.homeTransitionLowGraphics = this.isLowGraphicsMode(view);
-      this.homeTransitionProgram = this.createMatrixProgram(gl);
+      this.homeTransitionProgram = this.createOrbProgram(gl);
       this.homeTransitionBuffer = gl.createBuffer();
       if (!this.homeTransitionProgram || !this.homeTransitionBuffer) {
-        throw new Error('Unable to create the dot-matrix renderer.');
+        throw new Error('Unable to create the liquid-orb renderer.');
       }
 
       gl.useProgram(this.homeTransitionProgram);
@@ -647,25 +723,22 @@ export class IntroComponent implements AfterViewInit, OnDestroy {
         gl.STATIC_DRAW,
       );
       const position = gl.getAttribLocation(this.homeTransitionProgram, 'a_position');
-      if (position < 0) throw new Error('Unable to bind the dot-matrix vertex data.');
+      if (position < 0) throw new Error('Unable to bind the liquid-orb vertex data.');
       gl.enableVertexAttribArray(position);
       gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
       gl.disable(gl.DEPTH_TEST);
       gl.disable(gl.CULL_FACE);
-      // The fragment shader already composites the dots and veil. Keep its straight-alpha
-      // output intact so the browser composites it with the homepage exactly once.
+      // The shader outputs straight-alpha color and the orb is composited only once.
       gl.disable(gl.BLEND);
       gl.clearColor(0, 0, 0, 0);
 
       this.homeTransitionUniforms = {
         resolution: gl.getUniformLocation(this.homeTransitionProgram, 'u_resolution'),
         time: gl.getUniformLocation(this.homeTransitionProgram, 'u_time'),
-        grid: gl.getUniformLocation(this.homeTransitionProgram, 'u_grid'),
-        dotSize: gl.getUniformLocation(this.homeTransitionProgram, 'u_dot_size'),
-        fieldIn: gl.getUniformLocation(this.homeTransitionProgram, 'u_field_in'),
-        reveal: gl.getUniformLocation(this.homeTransitionProgram, 'u_reveal'),
-        fade: gl.getUniformLocation(this.homeTransitionProgram, 'u_fade'),
-        pulse: gl.getUniformLocation(this.homeTransitionProgram, 'u_pulse'),
+        radius: gl.getUniformLocation(this.homeTransitionProgram, 'u_radius'),
+        presence: gl.getUniformLocation(this.homeTransitionProgram, 'u_presence'),
+        background: gl.getUniformLocation(this.homeTransitionProgram, 'u_background'),
+        release: gl.getUniformLocation(this.homeTransitionProgram, 'u_release'),
       };
 
       this.resizeHomeTransitionCanvas(view);
@@ -681,21 +754,21 @@ export class IntroComponent implements AfterViewInit, OnDestroy {
     }
   }
 
-  private createMatrixProgram(gl: WebGLRenderingContext): WebGLProgram {
-    const vertexShader = this.compileMatrixShader(gl, gl.VERTEX_SHADER, matrixVertexShader);
+  private createOrbProgram(gl: WebGLRenderingContext): WebGLProgram {
+    const vertexShader = this.compileOrbShader(gl, gl.VERTEX_SHADER, orbVertexShader);
     let fragmentShader: WebGLShader | null = null;
     let program: WebGLProgram | null = null;
 
     try {
-      fragmentShader = this.compileMatrixShader(gl, gl.FRAGMENT_SHADER, matrixFragmentShader);
+      fragmentShader = this.compileOrbShader(gl, gl.FRAGMENT_SHADER, orbFragmentShader);
       program = gl.createProgram();
-      if (!program) throw new Error('Unable to create the dot-matrix shader program.');
+      if (!program) throw new Error('Unable to create the liquid-orb shader program.');
 
       gl.attachShader(program, vertexShader);
       gl.attachShader(program, fragmentShader);
       gl.linkProgram(program);
       if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-        const message = gl.getProgramInfoLog(program) ?? 'Dot-matrix shader linking failed.';
+        const message = gl.getProgramInfoLog(program) ?? 'Liquid-orb shader linking failed.';
         throw new Error(message);
       }
 
@@ -709,18 +782,14 @@ export class IntroComponent implements AfterViewInit, OnDestroy {
     }
   }
 
-  private compileMatrixShader(
-    gl: WebGLRenderingContext,
-    type: number,
-    source: string,
-  ): WebGLShader {
+  private compileOrbShader(gl: WebGLRenderingContext, type: number, source: string): WebGLShader {
     const shader = gl.createShader(type);
-    if (!shader) throw new Error('Unable to create a dot-matrix shader.');
+    if (!shader) throw new Error('Unable to create a liquid-orb shader.');
 
     gl.shaderSource(shader, source);
     gl.compileShader(shader);
     if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-      const message = gl.getShaderInfoLog(shader) ?? 'Dot-matrix shader compilation failed.';
+      const message = gl.getShaderInfoLog(shader) ?? 'Liquid-orb shader compilation failed.';
       gl.deleteShader(shader);
       throw new Error(message);
     }
@@ -757,14 +826,9 @@ export class IntroComponent implements AfterViewInit, OnDestroy {
 
     this.homeTransitionWidth = width;
     this.homeTransitionHeight = height;
-    this.homeTransitionDpr = pixelRatio;
     canvas.width = Math.max(1, Math.round(width * pixelRatio));
     canvas.height = Math.max(1, Math.round(height * pixelRatio));
     gl.viewport(0, 0, canvas.width, canvas.height);
-
-    const maxDots = this.homeTransitionLowGraphics ? 2200 : 6200;
-    const minimumSpacing = this.homeTransitionLowGraphics ? 13.5 : 10.5;
-    this.homeTransitionGrid = Math.max(minimumSpacing, Math.sqrt((width * height) / maxDots));
 
     if (uniforms) {
       gl.useProgram(this.homeTransitionProgram);
@@ -818,18 +882,26 @@ export class IntroComponent implements AfterViewInit, OnDestroy {
     const uniforms = this.homeTransitionUniforms;
     if (!program || !uniforms) return;
 
-    const revealStartMs = this.homeTransitionPreparationMs + this.homeTransitionMatrixMs;
-    const revealEndMs = revealStartMs + this.homeTransitionRevealMs;
-    const revealProgress = this.clamp(
-      (elapsedMs - revealStartMs) / this.homeTransitionRevealMs,
-      0,
-      1,
-    );
-    const integrationProgress = this.smoothStep(
-      revealEndMs,
-      revealEndMs + this.homeTransitionIntegrationMs,
+    const emergence = this.smoothStep(0, this.homeTransitionOrbRevealMs, elapsedMs);
+    const release = this.smoothStep(
+      this.homeTransitionOrbReleaseStartMs,
+      this.homeTransitionOrbReleaseEndMs,
       elapsedMs,
     );
+    const orbFade = this.smoothStep(
+      this.homeTransitionOrbFadeStartMs,
+      this.homeTransitionTotalMs,
+      elapsedMs,
+    );
+    const backgroundFade =
+      this.smoothStep(0, 320, elapsedMs) *
+      (1 -
+        this.smoothStep(
+          this.homeTransitionBackgroundFadeOutMs,
+          this.homeTransitionTotalMs,
+          elapsedMs,
+        ));
+    const radius = 0.012 + emergence * 0.294 + release * 0.14;
 
     gl.useProgram(program);
     gl.viewport(
@@ -840,12 +912,10 @@ export class IntroComponent implements AfterViewInit, OnDestroy {
     );
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.uniform1f(uniforms.time, elapsedMs / 1000);
-    gl.uniform1f(uniforms.grid, this.homeTransitionGrid * this.homeTransitionDpr);
-    gl.uniform1f(uniforms.dotSize, 1.9 * this.homeTransitionDpr);
-    gl.uniform1f(uniforms.fieldIn, this.smoothStep(0, 420, elapsedMs));
-    gl.uniform1f(uniforms.reveal, revealProgress);
-    gl.uniform1f(uniforms.fade, 1 - integrationProgress);
-    gl.uniform1f(uniforms.pulse, 0.5 + 0.5 * Math.sin((elapsedMs / 1000) * 3.2));
+    gl.uniform1f(uniforms.radius, radius);
+    gl.uniform1f(uniforms.presence, emergence * (1 - orbFade));
+    gl.uniform1f(uniforms.background, backgroundFade);
+    gl.uniform1f(uniforms.release, release);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   }
 
