@@ -1,7 +1,7 @@
 <div class="intro-shell" [class.is-exiting]="isExiting()">
   <!-- Global Trading Architectural Showroom Background (Marble + Dubai Skyline + Lighting) -->
   <div class="scene-bg" aria-hidden="true">
-    <img src="/intro/backgroundentro.png" alt="" fetchpriority="high" decoding="async" />
+    <img src="/intro/backgroundentro.webp" alt="" fetchpriority="high" decoding="async" />
   </div>
   <div class="scene-gold-atmosphere" aria-hidden="true"></div>
   <div class="scene-vignette" aria-hidden="true"></div>
@@ -261,7 +261,7 @@
               <img
                 id="logoSourceImg"
                 #logoSourceImg
-                src="/intro/logo.png"
+                src="/intro/logo.webp"
                 alt="Global Trading Logo"
                 fetchpriority="high"
                 decoding="async"
@@ -284,96 +284,166 @@
   </section>
 
   <main
+    id="home"
     class="home-screen"
     [class.is-visible]="homeVisible()"
     [class.is-revealing]="homeRevealing()"
     [attr.aria-hidden]="homeVisible() ? null : 'true'"
-    aria-label="Global Trading Home"
+    aria-label="Global Trading home"
   >
-    <div class="home-transition-surface" aria-hidden="true">
-      <svg class="home-transition-particles" viewBox="0 0 1000 562" preserveAspectRatio="none">
-        <g class="particle-field particle-field--amber">
-          <circle cx="74" cy="86" r="2.2" />
-          <circle cx="198" cy="262" r="1.7" />
-          <circle cx="318" cy="122" r="2.5" />
-          <circle cx="427" cy="404" r="1.8" />
-          <circle cx="566" cy="204" r="2.1" />
-          <circle cx="718" cy="92" r="1.7" />
-          <circle cx="824" cy="356" r="2.4" />
-          <circle cx="936" cy="208" r="1.9" />
-        </g>
-        <g class="particle-field particle-field--cyan">
-          <circle cx="112" cy="388" r="1.8" />
-          <circle cx="252" cy="90" r="2.1" />
-          <circle cx="378" cy="292" r="2.5" />
-          <circle cx="508" cy="82" r="1.7" />
-          <circle cx="648" cy="438" r="2" />
-          <circle cx="768" cy="250" r="1.8" />
-          <circle cx="904" cy="106" r="2.2" />
-        </g>
-        <g class="particle-field particle-field--violet">
-          <circle cx="56" cy="230" r="1.7" />
-          <circle cx="284" cy="454" r="2.2" />
-          <circle cx="462" cy="178" r="1.8" />
-          <circle cx="592" cy="332" r="2.4" />
-          <circle cx="736" cy="470" r="1.8" />
-          <circle cx="858" cy="176" r="2.2" />
-          <circle cx="962" cy="420" r="1.7" />
-        </g>
-        <g class="particle-field particle-field--pearl">
-          <circle cx="146" cy="158" r="1.5" />
-          <circle cx="346" cy="368" r="1.6" />
-          <circle cx="534" cy="464" r="1.4" />
-          <circle cx="686" cy="174" r="1.6" />
-          <circle cx="878" cy="302" r="1.5" />
-        </g>
-      </svg>
-    </div>
-
-    <div class="home-scene" aria-hidden="true">
-      <div class="home-scene-card">
-        <img src="/intro/backgroundentro.png" alt="" fetchpriority="high" decoding="async" />
-        <svg class="home-scene-dots" viewBox="0 0 1000 562" preserveAspectRatio="none">
-          <g class="scene-dot-field scene-dot-field--white">
-            <circle cx="82" cy="94" r="2.1" />
-            <circle cx="155" cy="226" r="1.8" />
-            <circle cx="238" cy="120" r="1.6" />
-            <circle cx="298" cy="340" r="2.2" />
-            <circle cx="371" cy="180" r="1.8" />
-            <circle cx="441" cy="82" r="1.7" />
-            <circle cx="516" cy="268" r="2.1" />
-            <circle cx="586" cy="138" r="1.7" />
-            <circle cx="649" cy="392" r="2.2" />
-            <circle cx="728" cy="222" r="1.8" />
-            <circle cx="804" cy="104" r="2" />
-            <circle cx="887" cy="306" r="1.7" />
-            <circle cx="944" cy="180" r="1.9" />
-            <circle cx="105" cy="438" r="1.8" />
-            <circle cx="217" cy="492" r="2.1" />
-            <circle cx="356" cy="438" r="1.7" />
-            <circle cx="472" cy="500" r="1.9" />
-            <circle cx="572" cy="446" r="1.6" />
-            <circle cx="697" cy="500" r="2.1" />
-            <circle cx="836" cy="438" r="1.8" />
-            <circle cx="920" cy="488" r="2" />
-            <circle cx="54" cy="316" r="1.7" />
-            <circle cx="932" cy="376" r="1.8" />
-            <circle cx="315" cy="70" r="1.6" />
-            <circle cx="702" cy="72" r="1.9" />
-            <circle cx="421" cy="294" r="1.5" />
-          </g>
-          <g class="scene-dot-field scene-dot-field--warm">
-            <circle cx="128" cy="178" r="2.4" />
-            <circle cx="331" cy="262" r="2" />
-            <circle cx="622" cy="318" r="2.2" />
-            <circle cx="779" cy="170" r="2.5" />
-            <circle cx="876" cy="392" r="2.1" />
-            <circle cx="504" cy="108" r="1.8" />
-          </g>
-        </svg>
+    <section id="top" class="home-hero" aria-labelledby="homeTitle">
+      <div class="home-hero__art">
+        <img
+          src="/home/showroom-hero.webp"
+          alt="A gold-lit architectural showroom displaying sanitary ware, tiles, lighting and glass partitions."
+          fetchpriority="high"
+          decoding="async"
+        />
+        <div class="home-hero__shade" aria-hidden="true"></div>
       </div>
-    </div>
 
-    <h1 class="home-brand-name">GLOBAL TRADING</h1>
+      <header class="home-nav">
+        <a class="brand-lockup" href="#top" aria-label="Global Trading, home">
+          <span class="brand-lockup__mark" aria-hidden="true">
+            <img src="/home/brand-mark.webp" alt="" width="50" height="36" />
+          </span>
+          <span class="brand-lockup__copy">
+            <strong>GLOBAL TRADING</strong>
+            <small>UNITED ARAB EMIRATES</small>
+          </span>
+        </a>
+
+        <nav class="home-nav__links" aria-label="Primary navigation">
+          <a href="#divisions">Divisions</a>
+          <a href="#story">Our approach</a>
+        </nav>
+
+        <a class="home-nav__cta" href="#divisions"> Explore <span aria-hidden="true">↗</span> </a>
+      </header>
+
+      <div class="home-hero__copy">
+        <p class="home-hero__eyebrow">
+          <span aria-hidden="true"></span> ARCHITECTURAL MATERIALS · UAE
+        </p>
+        <h1 id="homeTitle">
+          <span>Considered</span>
+          <span>materials for</span>
+          <em>exceptional spaces.</em>
+        </h1>
+        <p class="home-hero__description">
+          A considered collection of sanitary ware, tiles, lighting and glass—curated for the spaces
+          we live and work in.
+        </p>
+        <div class="home-hero__actions">
+          <a class="button button--gold" href="#divisions">
+            Explore our divisions <span aria-hidden="true">↘</span>
+          </a>
+          <a class="button button--quiet" href="#story">
+            Discover our approach <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="home-hero__footer">
+        <span>SPECIFICATION · SUPPLY · DELIVERY</span>
+        <a class="scroll-cue" href="#divisions">
+          <span aria-hidden="true"></span> Scroll to explore
+        </a>
+        <span>UNITED ARAB EMIRATES</span>
+      </div>
+    </section>
+
+    <section id="divisions" class="home-divisions" aria-labelledby="divisionsTitle">
+      <div class="section-heading">
+        <p class="section-kicker">OUR DIVISIONS <span>01 — 04</span></p>
+        <div class="section-heading__body">
+          <h2 id="divisionsTitle">A thoughtful foundation for every space.</h2>
+          <p>
+            Four complementary disciplines, brought together to support considered residential and
+            commercial interiors.
+          </p>
+        </div>
+      </div>
+
+      <div class="division-grid">
+        <article class="division-card">
+          <div class="division-card__image">
+            <img src="/home/sanitary-ware.webp" alt="" loading="lazy" decoding="async" />
+          </div>
+          <div class="division-card__title">
+            <span>01</span>
+            <h3>Sanitary ware</h3>
+            <span aria-hidden="true">↗</span>
+          </div>
+          <p>Sculptural fixtures and refined finishes for contemporary bathrooms.</p>
+        </article>
+
+        <article class="division-card">
+          <div class="division-card__image">
+            <img src="/home/tiles.webp" alt="" loading="lazy" decoding="async" />
+          </div>
+          <div class="division-card__title">
+            <span>02</span>
+            <h3>Tiles</h3>
+            <span aria-hidden="true">↗</span>
+          </div>
+          <p>Natural character and enduring surfaces for floors, walls and transitions.</p>
+        </article>
+
+        <article class="division-card">
+          <div class="division-card__image">
+            <img src="/home/lighting.webp" alt="" loading="lazy" decoding="async" />
+          </div>
+          <div class="division-card__title">
+            <span>03</span>
+            <h3>Lighting</h3>
+            <span aria-hidden="true">↗</span>
+          </div>
+          <p>Architectural lighting that gives materials and rooms their atmosphere.</p>
+        </article>
+
+        <article class="division-card">
+          <div class="division-card__image">
+            <img src="/home/glass-partitions.webp" alt="" loading="lazy" decoding="async" />
+          </div>
+          <div class="division-card__title">
+            <span>04</span>
+            <h3>Glass partitions</h3>
+            <span aria-hidden="true">↗</span>
+          </div>
+          <p>Clear, considered divisions for bright and flexible interior spaces.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="story" class="home-story" aria-labelledby="storyTitle">
+      <div class="home-story__heading">
+        <p class="section-kicker">GLOBAL TRADING · UAE</p>
+        <h2 id="storyTitle">Materials, selected with intention.</h2>
+      </div>
+      <div class="home-story__body">
+        <p>
+          We bring together considered architectural materials and the people who know how to use
+          them. From specification through supply, our four divisions support spaces shaped around
+          detail, function and lasting character.
+        </p>
+        <a class="text-link" href="#divisions">
+          Explore the divisions <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <footer class="home-footer">
+      <a class="home-footer__brand" href="#top">GLOBAL TRADING <span>· UAE</span></a>
+      <p>Considered materials. Exceptional spaces.</p>
+      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </footer>
   </main>
+
+  <canvas
+    #homeTransitionCanvas
+    class="home-transition-canvas"
+    [class.is-active]="homeRevealing()"
+    aria-hidden="true"
+  ></canvas>
 </div>

@@ -39,6 +39,92 @@ interface AssemblySpark {
   size: number;
 }
 
+interface MatrixUniforms {
+  resolution: WebGLUniformLocation | null;
+  time: WebGLUniformLocation | null;
+  grid: WebGLUniformLocation | null;
+  dotSize: WebGLUniformLocation | null;
+  fieldIn: WebGLUniformLocation | null;
+  reveal: WebGLUniformLocation | null;
+  fade: WebGLUniformLocation | null;
+  pulse: WebGLUniformLocation | null;
+}
+
+const matrixVertexShader = `
+  attribute vec2 a_position;
+  varying vec2 v_uv;
+
+  void main() {
+    v_uv = a_position * 0.5 + 0.5;
+    gl_Position = vec4(a_position, 0.0, 1.0);
+  }
+`;
+
+const matrixFragmentShader = `
+  precision mediump float;
+  varying vec2 v_uv;
+  uniform vec2 u_resolution;
+  uniform float u_time;
+  uniform float u_grid;
+  uniform float u_dot_size;
+  uniform float u_field_in;
+  uniform float u_reveal;
+  uniform float u_fade;
+  uniform float u_pulse;
+
+  void main() {
+    vec2 pixel = v_uv * u_resolution;
+    vec2 cellIndex = floor(pixel / u_grid);
+    vec2 cellCenter = (cellIndex + 0.5) * u_grid;
+    vec2 cellOffset = pixel - cellCenter;
+    vec2 cellUv = cellCenter / u_resolution;
+    float distanceSquared = dot(cellOffset, cellOffset);
+    float radius = length((cellUv - 0.5) * 2.0) * 0.70710678;
+    float organic = sin(cellUv.x * 8.0 + cellUv.y * 5.0 + u_time * 1.4) * 0.035;
+    float waveDistance = radius + organic;
+    float front = -0.13 + u_reveal * 1.31;
+    float cellReveal = smoothstep(waveDistance - 0.075, waveDistance + 0.12, front);
+    float apertureRadius = u_grid * (0.14 + cellReveal * 0.67);
+    float apertureInner = max(0.0, apertureRadius - u_dot_size * 0.4);
+    float apertureOuter = apertureRadius + u_dot_size * 0.4;
+    float aperture = 1.0 - smoothstep(
+      apertureInner * apertureInner,
+      apertureOuter * apertureOuter,
+      distanceSquared
+    );
+    float veilAlpha = 0.84 * (1.0 - cellReveal * aperture);
+
+    float edge = 1.0 - smoothstep(0.0, 0.19, abs(front - waveDistance));
+    float dotSizeSquared = u_dot_size * u_dot_size;
+    float core = 1.0 - smoothstep(dotSizeSquared * 0.2025, dotSizeSquared * 1.3225, distanceSquared);
+    float halo = 1.0 - smoothstep(dotSizeSquared * 0.7225, dotSizeSquared * 5.76, distanceSquared);
+    float dotAlpha = clamp(
+      (core * 0.76 + halo * 0.18) * (0.38 + u_pulse * 0.32 + edge * 0.4) * u_field_in * u_fade,
+      0.0,
+      0.94
+    );
+
+    float colorPhase = fract(cellUv.x * 0.68 + cellUv.y * 0.31);
+    vec3 dotColor = mix(
+      vec3(0.2, 0.86, 1.0),
+      vec3(0.54, 0.48, 1.0),
+      smoothstep(0.02, 0.3, colorPhase)
+    );
+    dotColor = mix(dotColor, vec3(1.0, 0.39, 0.68), smoothstep(0.32, 0.62, colorPhase));
+    dotColor = mix(dotColor, vec3(1.0, 0.78, 0.44), smoothstep(0.64, 0.94, colorPhase));
+
+    float bandPosition = fract(u_time * 0.17) * 1.35 - 0.18;
+    float sheen = (1.0 - smoothstep(0.02, 0.16, abs(v_uv.x - bandPosition))) * u_field_in * u_fade;
+    float alpha = dotAlpha + veilAlpha * (1.0 - dotAlpha);
+    vec3 dark = vec3(0.007, 0.013, 0.024);
+    vec3 color = (
+      dotColor * dotAlpha + dark * veilAlpha * (1.0 - dotAlpha)
+    ) / max(alpha, 0.001);
+    color += (dotColor * 0.16 + vec3(0.04, 0.11, 0.16) * sheen) * edge * 0.16;
+    gl_FragColor = vec4(color, alpha);
+  }
+`;
+
 @Component({
   selector: 'app-intro',
   standalone: true,
@@ -61,6 +147,8 @@ export class IntroComponent implements AfterViewInit, OnDestroy {
   private readonly logoFinalWrap!: ElementRef<HTMLElement>;
   @ViewChild('logoSourceImg', { static: true })
   private readonly logoSourceImg!: ElementRef<HTMLImageElement>;
+  @ViewChild('homeTransitionCanvas', { static: true })
+  private readonly homeTransitionCanvas!: ElementRef<HTMLCanvasElement>;
 
   private readonly document = inject(DOCUMENT);
   private readonly platformId = inject(PLATFORM_ID);
@@ -73,6 +161,25 @@ export class IntroComponent implements AfterViewInit, OnDestroy {
   private animationGeneration = 0;
   private timelineTimeoutIds: number[] = [];
   private destroyed = false;
+
+  private readonly homeTransitionPreparationMs = 640;
+  private readonly homeTransitionMatrixMs = 1380;
+  private readonly homeTransitionRevealMs = 1740;
+  private readonly homeTransitionIntegrationMs = 720;
+  private readonly homeTransitionTotalMs = 4480;
+  private homeTransitionFrameId: number | null = null;
+  private homeTransitionFinishTimeoutId: number | null = null;
+  private homeTransitionStartTime = 0;
+  private homeTransitionLastFrame = 0;
+  private homeTransitionGl: WebGLRenderingContext | null = null;
+  private homeTransitionProgram: WebGLProgram | null = null;
+  private homeTransitionBuffer: WebGLBuffer | null = null;
+  private homeTransitionUniforms: MatrixUniforms | null = null;
+  private homeTransitionWidth = 0;
+  private homeTransitionHeight = 0;
+  private homeTransitionDpr = 1;
+  private homeTransitionGrid = 12;
+  private homeTransitionLowGraphics = false;
 
   private readonly onLogoImageLoad = (): void => {
     this.removeLogoImageListeners();
@@ -96,6 +203,7 @@ export class IntroComponent implements AfterViewInit, OnDestroy {
 
     if (!isPlatformBrowser(this.platformId)) return;
 
+    this.stopHomeTransition();
     this.removeLogoImageListeners();
     this.cancelLogoAnimation(this.logoAssemblyCanvas.nativeElement);
   }
@@ -488,16 +596,308 @@ export class IntroComponent implements AfterViewInit, OnDestroy {
 
     this.isExiting.set(true);
     this.homeVisible.set(true);
-    this.homeRevealing.set(true);
-    const reducedMotion =
-      this.document.defaultView?.matchMedia('(prefers-reduced-motion: reduce)').matches ?? false;
 
-    this.timelineTimeoutIds.push(
-      this.schedule(() => this.finishTransition(), reducedMotion ? 180 : 1500),
+    const view = this.document.defaultView;
+    if (view?.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      this.homeRevealing.set(false);
+      this.finishTransition();
+      return;
+    }
+
+    this.homeRevealing.set(true);
+    if (!view) {
+      this.finishTransition();
+      return;
+    }
+
+    this.startHomeTransition(view);
+  }
+
+  private startHomeTransition(view: Window): void {
+    const canvas = this.homeTransitionCanvas.nativeElement;
+
+    try {
+      const gl = canvas.getContext('webgl', {
+        alpha: true,
+        antialias: false,
+        depth: false,
+        stencil: false,
+        powerPreference: 'low-power',
+        premultipliedAlpha: false,
+        preserveDrawingBuffer: false,
+      });
+      if (!gl) {
+        this.skipHomeTransition();
+        return;
+      }
+
+      this.homeTransitionGl = gl;
+      this.homeTransitionLowGraphics = this.isLowGraphicsMode(view);
+      this.homeTransitionProgram = this.createMatrixProgram(gl);
+      this.homeTransitionBuffer = gl.createBuffer();
+      if (!this.homeTransitionProgram || !this.homeTransitionBuffer) {
+        throw new Error('Unable to create the dot-matrix renderer.');
+      }
+
+      gl.useProgram(this.homeTransitionProgram);
+      gl.bindBuffer(gl.ARRAY_BUFFER, this.homeTransitionBuffer);
+      gl.bufferData(
+        gl.ARRAY_BUFFER,
+        new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]),
+        gl.STATIC_DRAW,
+      );
+      const position = gl.getAttribLocation(this.homeTransitionProgram, 'a_position');
+      if (position < 0) throw new Error('Unable to bind the dot-matrix vertex data.');
+      gl.enableVertexAttribArray(position);
+      gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
+      gl.disable(gl.DEPTH_TEST);
+      gl.disable(gl.CULL_FACE);
+      // The fragment shader already composites the dots and veil. Keep its straight-alpha
+      // output intact so the browser composites it with the homepage exactly once.
+      gl.disable(gl.BLEND);
+      gl.clearColor(0, 0, 0, 0);
+
+      this.homeTransitionUniforms = {
+        resolution: gl.getUniformLocation(this.homeTransitionProgram, 'u_resolution'),
+        time: gl.getUniformLocation(this.homeTransitionProgram, 'u_time'),
+        grid: gl.getUniformLocation(this.homeTransitionProgram, 'u_grid'),
+        dotSize: gl.getUniformLocation(this.homeTransitionProgram, 'u_dot_size'),
+        fieldIn: gl.getUniformLocation(this.homeTransitionProgram, 'u_field_in'),
+        reveal: gl.getUniformLocation(this.homeTransitionProgram, 'u_reveal'),
+        fade: gl.getUniformLocation(this.homeTransitionProgram, 'u_fade'),
+        pulse: gl.getUniformLocation(this.homeTransitionProgram, 'u_pulse'),
+      };
+
+      this.resizeHomeTransitionCanvas(view);
+      this.homeTransitionStartTime = view.performance.now();
+      this.homeTransitionLastFrame = 0;
+      this.homeTransitionFinishTimeoutId = view.setTimeout(() => {
+        this.homeTransitionFinishTimeoutId = null;
+        if (!this.destroyed && this.homeTransitionGl) this.finishTransition();
+      }, this.homeTransitionTotalMs);
+      this.homeTransitionFrameId = view.requestAnimationFrame(this.drawHomeTransitionFrame);
+    } catch {
+      this.skipHomeTransition();
+    }
+  }
+
+  private createMatrixProgram(gl: WebGLRenderingContext): WebGLProgram {
+    const vertexShader = this.compileMatrixShader(gl, gl.VERTEX_SHADER, matrixVertexShader);
+    let fragmentShader: WebGLShader | null = null;
+    let program: WebGLProgram | null = null;
+
+    try {
+      fragmentShader = this.compileMatrixShader(gl, gl.FRAGMENT_SHADER, matrixFragmentShader);
+      program = gl.createProgram();
+      if (!program) throw new Error('Unable to create the dot-matrix shader program.');
+
+      gl.attachShader(program, vertexShader);
+      gl.attachShader(program, fragmentShader);
+      gl.linkProgram(program);
+      if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+        const message = gl.getProgramInfoLog(program) ?? 'Dot-matrix shader linking failed.';
+        throw new Error(message);
+      }
+
+      return program;
+    } catch (error) {
+      if (program) gl.deleteProgram(program);
+      throw error;
+    } finally {
+      gl.deleteShader(vertexShader);
+      if (fragmentShader) gl.deleteShader(fragmentShader);
+    }
+  }
+
+  private compileMatrixShader(
+    gl: WebGLRenderingContext,
+    type: number,
+    source: string,
+  ): WebGLShader {
+    const shader = gl.createShader(type);
+    if (!shader) throw new Error('Unable to create a dot-matrix shader.');
+
+    gl.shaderSource(shader, source);
+    gl.compileShader(shader);
+    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+      const message = gl.getShaderInfoLog(shader) ?? 'Dot-matrix shader compilation failed.';
+      gl.deleteShader(shader);
+      throw new Error(message);
+    }
+
+    return shader;
+  }
+
+  private isLowGraphicsMode(view: Window): boolean {
+    const navigatorHints = view.navigator as Navigator & {
+      connection?: { saveData?: boolean };
+      deviceMemory?: number;
+    };
+
+    return (
+      view.matchMedia('(max-width: 680px)').matches ||
+      (navigatorHints.hardwareConcurrency || 8) <= 4 ||
+      (navigatorHints.deviceMemory ?? 8) <= 4 ||
+      navigatorHints.connection?.saveData === true
     );
   }
 
+  private resizeHomeTransitionCanvas(view: Window): void {
+    const canvas = this.homeTransitionCanvas.nativeElement;
+    const gl = this.homeTransitionGl;
+    const uniforms = this.homeTransitionUniforms;
+    if (!gl) return;
+
+    const width = Math.max(1, view.innerWidth);
+    const height = Math.max(1, view.innerHeight);
+    const maxPixels = this.homeTransitionLowGraphics ? 300_000 : 1_500_000;
+    const pixelLimit = Math.sqrt(maxPixels / (width * height));
+    const densityLimit = this.homeTransitionLowGraphics ? 1 : 1.25;
+    const pixelRatio = Math.min(view.devicePixelRatio || 1, densityLimit, pixelLimit);
+
+    this.homeTransitionWidth = width;
+    this.homeTransitionHeight = height;
+    this.homeTransitionDpr = pixelRatio;
+    canvas.width = Math.max(1, Math.round(width * pixelRatio));
+    canvas.height = Math.max(1, Math.round(height * pixelRatio));
+    gl.viewport(0, 0, canvas.width, canvas.height);
+
+    const maxDots = this.homeTransitionLowGraphics ? 2200 : 6200;
+    const minimumSpacing = this.homeTransitionLowGraphics ? 13.5 : 10.5;
+    this.homeTransitionGrid = Math.max(minimumSpacing, Math.sqrt((width * height) / maxDots));
+
+    if (uniforms) {
+      gl.useProgram(this.homeTransitionProgram);
+      gl.uniform2f(uniforms.resolution, canvas.width, canvas.height);
+    }
+  }
+
+  private readonly drawHomeTransitionFrame = (now: number): void => {
+    const view = this.document.defaultView;
+    const gl = this.homeTransitionGl;
+    if (this.destroyed || !view || !gl) return;
+
+    const frameInterval = this.homeTransitionLowGraphics ? 1000 / 24 : 1000 / 30;
+    if (now - this.homeTransitionLastFrame < frameInterval) {
+      this.homeTransitionFrameId = view.requestAnimationFrame(this.drawHomeTransitionFrame);
+      return;
+    }
+    this.homeTransitionLastFrame = now;
+
+    if (
+      view.innerWidth !== this.homeTransitionWidth ||
+      view.innerHeight !== this.homeTransitionHeight
+    ) {
+      try {
+        this.resizeHomeTransitionCanvas(view);
+      } catch {
+        this.skipHomeTransition();
+        return;
+      }
+    }
+
+    const elapsed = now - this.homeTransitionStartTime;
+    if (elapsed >= this.homeTransitionTotalMs) {
+      this.homeTransitionFrameId = null;
+      this.finishTransition();
+      return;
+    }
+
+    try {
+      this.paintHomeTransition(gl, elapsed);
+    } catch {
+      this.skipHomeTransition();
+      return;
+    }
+
+    this.homeTransitionFrameId = view.requestAnimationFrame(this.drawHomeTransitionFrame);
+  };
+
+  private paintHomeTransition(gl: WebGLRenderingContext, elapsedMs: number): void {
+    const program = this.homeTransitionProgram;
+    const uniforms = this.homeTransitionUniforms;
+    if (!program || !uniforms) return;
+
+    const revealStartMs = this.homeTransitionPreparationMs + this.homeTransitionMatrixMs;
+    const revealEndMs = revealStartMs + this.homeTransitionRevealMs;
+    const revealProgress = this.clamp(
+      (elapsedMs - revealStartMs) / this.homeTransitionRevealMs,
+      0,
+      1,
+    );
+    const integrationProgress = this.smoothStep(
+      revealEndMs,
+      revealEndMs + this.homeTransitionIntegrationMs,
+      elapsedMs,
+    );
+
+    gl.useProgram(program);
+    gl.viewport(
+      0,
+      0,
+      this.homeTransitionCanvas.nativeElement.width,
+      this.homeTransitionCanvas.nativeElement.height,
+    );
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.uniform1f(uniforms.time, elapsedMs / 1000);
+    gl.uniform1f(uniforms.grid, this.homeTransitionGrid * this.homeTransitionDpr);
+    gl.uniform1f(uniforms.dotSize, 1.9 * this.homeTransitionDpr);
+    gl.uniform1f(uniforms.fieldIn, this.smoothStep(0, 420, elapsedMs));
+    gl.uniform1f(uniforms.reveal, revealProgress);
+    gl.uniform1f(uniforms.fade, 1 - integrationProgress);
+    gl.uniform1f(uniforms.pulse, 0.5 + 0.5 * Math.sin((elapsedMs / 1000) * 3.2));
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  }
+
+  private smoothStep(edge0: number, edge1: number, value: number): number {
+    const t = this.clamp((value - edge0) / (edge1 - edge0), 0, 1);
+    return t * t * (3 - 2 * t);
+  }
+
+  private clamp(value: number, min: number, max: number): number {
+    return Math.max(min, Math.min(max, value));
+  }
+
+  private skipHomeTransition(): void {
+    this.stopHomeTransition();
+    this.homeRevealing.set(false);
+    if (this.destroyed) return;
+
+    this.timelineTimeoutIds.push(this.schedule(() => this.finishTransition(), 1120));
+  }
+
+  private stopHomeTransition(): void {
+    const view = this.document.defaultView;
+    if (this.homeTransitionFrameId !== null) {
+      view?.cancelAnimationFrame(this.homeTransitionFrameId);
+    }
+    this.homeTransitionFrameId = null;
+
+    if (view && this.homeTransitionFinishTimeoutId !== null) {
+      view.clearTimeout(this.homeTransitionFinishTimeoutId);
+    }
+    this.homeTransitionFinishTimeoutId = null;
+
+    const gl = this.homeTransitionGl;
+    try {
+      if (gl) {
+        if (this.homeTransitionBuffer) gl.deleteBuffer(this.homeTransitionBuffer);
+        if (this.homeTransitionProgram) gl.deleteProgram(this.homeTransitionProgram);
+      }
+    } catch {
+      // The transition canvas is only a visual enhancement.
+    }
+
+    this.homeTransitionGl = null;
+    this.homeTransitionProgram = null;
+    this.homeTransitionBuffer = null;
+    this.homeTransitionUniforms = null;
+    this.homeTransitionWidth = 0;
+    this.homeTransitionHeight = 0;
+  }
+
   private finishTransition(): void {
+    this.stopHomeTransition();
     this.stageHidden.set(true);
     this.homeRevealing.set(false);
   }
