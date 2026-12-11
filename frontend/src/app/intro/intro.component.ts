@@ -39,168 +39,33 @@ interface AssemblySpark {
   size: number;
 }
 
-interface OrbUniforms {
-  resolution: WebGLUniformLocation | null;
-  time: WebGLUniformLocation | null;
-  radius: WebGLUniformLocation | null;
-  presence: WebGLUniformLocation | null;
-  background: WebGLUniformLocation | null;
-  release: WebGLUniformLocation | null;
+interface LogoTransitionPixel {
+  x: number;
+  y: number;
+  red: number;
+  green: number;
+  blue: number;
+  alpha: number;
 }
 
-const orbVertexShader = `
-  attribute vec2 a_position;
-  varying vec2 v_uv;
-
-  void main() {
-    v_uv = a_position * 0.5 + 0.5;
-    gl_Position = vec4(a_position, 0.0, 1.0);
-  }
-`;
-
-const orbFragmentShader = `
-  precision mediump float;
-  varying vec2 v_uv;
-  uniform vec2 u_resolution;
-  uniform float u_time;
-  uniform float u_radius;
-  uniform float u_presence;
-  uniform float u_background;
-  uniform float u_release;
-
-  vec3 spectrum(float phase) {
-    return 0.5 + 0.5 * cos(6.28318 * (phase + vec3(0.0, 0.333, 0.667)));
-  }
-
-  float hash(vec2 point) {
-    return fract(sin(dot(point, vec2(127.1, 311.7))) * 43758.5453);
-  }
-
-  void main() {
-    vec2 point = (v_uv - 0.5) * u_resolution / min(u_resolution.x, u_resolution.y);
-    float distanceFromCenter = length(point);
-    float pixelEdge = 1.0 / min(u_resolution.x, u_resolution.y);
-    float radius = max(u_radius, 0.002);
-    float sphereMask = 1.0 - smoothstep(
-      radius - pixelEdge * 1.5,
-      radius + pixelEdge * 1.5,
-      distanceFromCenter
-    );
-    float sphereAlpha = 0.0;
-    vec3 surface = vec3(0.0);
-    vec2 spherePoint = point / radius;
-
-    if (distanceFromCenter < radius + pixelEdge * 2.0 && u_presence > 0.001) {
-      float sphereDepth = sqrt(max(0.0, 1.0 - dot(spherePoint, spherePoint)));
-      vec3 normal = normalize(vec3(spherePoint, sphereDepth));
-      float radial = length(normal.xy);
-      float angle = atan(normal.y, normal.x);
-      float fresnel = pow(clamp(1.0 - normal.z, 0.0, 1.0), 1.65);
-
-      float turbulence = sin(normal.y * 4.8 + u_time * 0.45) * 0.48 +
-        cos(normal.x * 4.2 - normal.y * 2.6 - u_time * 0.34) * 0.34;
-      float vortex = radial * 4.2 - angle + turbulence + u_time * 0.18;
-      float ribbonA = 1.0 - smoothstep(0.045, 0.28, abs(sin(vortex)));
-      float vortexB = radial * 5.4 + angle +
-        sin(normal.x * 3.6 - u_time * 0.5) * 0.48 - turbulence * 0.42;
-      float ribbonB = 1.0 - smoothstep(0.05, 0.27, abs(sin(vortexB)));
-      float innerFlow = smoothstep(0.18, 0.68, radial);
-      float ribbons = max(ribbonA, ribbonB * 0.68) * innerFlow;
-      float cyanStreak = (1.0 - smoothstep(0.018, 0.09, abs(sin(vortex)))) * innerFlow;
-      float warmStreak = (1.0 - smoothstep(0.02, 0.1, abs(sin(vortexB)))) * innerFlow;
-
-      float filmWarp = sin(normal.x * 3.2 + normal.y * 2.6 + u_time * 0.4) * 0.22 +
-        cos(normal.y * 4.0 - u_time * 0.3) * 0.12;
-      float filmPhase = 0.15 + fresnel * 1.9 + radial * 0.32 + filmWarp + u_time * 0.065;
-      vec3 iridescence = spectrum(filmPhase);
-      vec3 base = vec3(0.001, 0.002, 0.012) +
-        vec3(0.006, 0.018, 0.055) * (radial * 0.28 + fresnel * 0.42);
-      surface = base + iridescence * (0.02 + fresnel * 0.74 + ribbons * 0.44);
-      surface += vec3(0.09, 0.62, 1.0) * cyanStreak * 0.72 +
-        vec3(1.0, 0.52, 0.22) * warmStreak * 0.48;
-
-      float warmHighlight = pow(
-        max(dot(normal, normalize(vec3(-0.46, 0.53, 0.72))), 0.0),
-        16.0
-      );
-      float blueHighlight = pow(
-        max(dot(normal, normalize(vec3(0.55, 0.22, 0.81))), 0.0),
-        24.0
-      );
-      float whiteGlint = pow(
-        max(dot(normal, normalize(vec3(-0.34, 0.62, 0.72))), 0.0),
-        50.0
-      );
-      surface += vec3(1.0, 0.84, 0.62) * warmHighlight * 0.78 +
-        vec3(0.08, 0.42, 1.0) * blueHighlight * 0.82 +
-        vec3(1.0, 0.97, 0.88) * whiteGlint * 0.9;
-      surface += iridescence * exp(-abs(1.0 - radial) * 7.0) * 0.34;
-      sphereAlpha = sphereMask * u_presence * 0.985;
-    }
-
-    float haloAlpha = 0.0;
-    float rippleAlpha = 0.0;
-    vec3 haloColor = vec3(0.0);
-    vec3 rippleColor = vec3(0.0);
-    float rippleCenter = radius + 0.016 + u_release * 0.39;
-    float rippleDistance = abs(distanceFromCenter - rippleCenter);
-    float rimDistance = abs(distanceFromCenter - radius);
-    bool nearOrbRim = rimDistance < radius * 0.24 + pixelEdge * 3.0;
-    bool nearReleaseRing = u_release > 0.01 && rippleDistance < pixelEdge * 7.0 + 0.035;
-
-    if (nearOrbRim || nearReleaseRing) {
-      float haloWidth = radius * 0.075 + pixelEdge * 2.0;
-      float haloLimit = 1.0 - smoothstep(
-        radius + radius * 0.2 + pixelEdge * 2.0,
-        radius + radius * 0.24 + pixelEdge * 2.0,
-        distanceFromCenter
-      );
-      haloAlpha = exp(-rimDistance / haloWidth) * u_presence * 0.22 * haloLimit;
-      rippleAlpha = exp(-rippleDistance / (pixelEdge * 3.0 + 0.022)) *
-        u_release * (1.0 - u_release) * 1.5;
-      haloColor = spectrum(0.08 + point.x * 0.34 + point.y * 0.18 + u_time * 0.06);
-      rippleColor = spectrum(0.1 + point.x * 0.26 + point.y * 0.14 + u_time * 0.08);
-    }
-
-    float sparkle = 0.0;
-    vec3 sparkleColor = vec3(1.0);
-    if (nearOrbRim && u_presence > 0.05) {
-      vec2 cell = floor(point * 180.0);
-      vec2 local = fract(point * 180.0) - 0.5;
-      float seed = hash(cell);
-      float fleck = 1.0 - smoothstep(0.15, 0.48, length(local));
-      float dustBand = 1.0 - smoothstep(
-        radius * 0.025 + pixelEdge,
-        radius * 0.16 + pixelEdge,
-        rimDistance
-      );
-      float sideBias = smoothstep(0.32, 0.94, abs(spherePoint.x)) *
-        (1.0 - smoothstep(0.18, 0.72, abs(spherePoint.y)));
-      float twinkle = 0.45 + 0.55 * (0.5 + 0.5 * sin(u_time * 3.3 + seed * 6.28318));
-      sparkle = step(0.91, seed) * fleck * dustBand * sideBias * twinkle * u_presence;
-      sparkleColor = mix(
-        spectrum(0.22 + seed * 0.8 + u_time * 0.06),
-        vec3(0.82, 0.94, 1.0),
-        smoothstep(0.96, 0.999, seed)
-      );
-    }
-
-    float glowAlpha = clamp(haloAlpha + rippleAlpha * 0.42, 0.0, 0.62);
-    vec3 glowColor = mix(haloColor, rippleColor, smoothstep(0.0, 0.18, rippleAlpha));
-    float sparkleAlpha = clamp(sparkle * 0.95, 0.0, 1.0);
-    float alpha = u_background;
-    vec3 premultiplied = vec3(0.0);
-
-    premultiplied = mix(premultiplied, glowColor, glowAlpha);
-    alpha = glowAlpha + alpha * (1.0 - glowAlpha);
-    premultiplied = mix(premultiplied, surface, sphereAlpha);
-    alpha = sphereAlpha + alpha * (1.0 - sphereAlpha);
-    premultiplied = mix(premultiplied, sparkleColor, sparkleAlpha);
-    alpha = sparkleAlpha + alpha * (1.0 - sparkleAlpha);
-
-    gl_FragColor = vec4(premultiplied / max(alpha, 0.001), alpha);
-  }
-`;
+interface LogoTransitionParticle extends LogoTransitionPixel {
+  targetX: number;
+  targetY: number;
+  startX: number;
+  startY: number;
+  controlX: number;
+  controlY: number;
+  scatterX: number;
+  scatterY: number;
+  scatterControlX: number;
+  scatterControlY: number;
+  color: string;
+  size: number;
+  assembleDelay: number;
+  assembleDuration: number;
+  scatterDelay: number;
+  scatterDuration: number;
+}
 
 @Component({
   selector: 'app-intro',
@@ -239,23 +104,24 @@ export class IntroComponent implements AfterViewInit, OnDestroy {
   private timelineTimeoutIds: number[] = [];
   private destroyed = false;
 
-  private readonly homeTransitionOrbRevealMs = 860;
-  private readonly homeTransitionOrbReleaseStartMs = 3250;
-  private readonly homeTransitionOrbReleaseEndMs = 4200;
-  private readonly homeTransitionOrbFadeStartMs = 3600;
-  private readonly homeTransitionBackgroundFadeOutMs = 3950;
-  private readonly homeTransitionTotalMs = 4480;
+  private readonly homeTransitionBlackInMs = 320;
+  private readonly homeTransitionAssemblyStartMs = 140;
+  private readonly homeTransitionScatterStartMs = 2200;
+  private readonly homeTransitionBackgroundFadeOutMs = 2920;
+  private readonly homeTransitionTotalMs = 3820;
+  private readonly transitionSampleWidth = 320;
+  private readonly transitionSampleStep = 3;
   private homeTransitionFrameId: number | null = null;
   private homeTransitionFinishTimeoutId: number | null = null;
   private homeTransitionStartTime = 0;
   private homeTransitionLastFrame = 0;
-  private homeTransitionGl: WebGLRenderingContext | null = null;
-  private homeTransitionProgram: WebGLProgram | null = null;
-  private homeTransitionBuffer: WebGLBuffer | null = null;
-  private homeTransitionUniforms: OrbUniforms | null = null;
+  private homeTransitionContext: CanvasRenderingContext2D | null = null;
+  private homeTransitionParticles: LogoTransitionParticle[] = [];
   private homeTransitionWidth = 0;
   private homeTransitionHeight = 0;
   private homeTransitionLowGraphics = false;
+  private transitionSampledHeight = 0;
+  private cachedTransitionPixels: LogoTransitionPixel[] | null = null;
 
   private readonly onLogoImageLoad = (): void => {
     this.removeLogoImageListeners();
@@ -693,129 +559,174 @@ export class IntroComponent implements AfterViewInit, OnDestroy {
     const canvas = this.homeTransitionCanvas.nativeElement;
 
     try {
-      const gl = canvas.getContext('webgl', {
+      const context = canvas.getContext('2d', {
         alpha: true,
-        antialias: false,
-        depth: false,
-        stencil: false,
-        powerPreference: 'low-power',
-        premultipliedAlpha: false,
-        preserveDrawingBuffer: false,
+        desynchronized: true,
+        willReadFrequently: false,
       });
-      if (!gl) {
+      if (!context) {
         this.skipHomeTransition();
         return;
       }
 
-      this.homeTransitionGl = gl;
+      this.homeTransitionContext = context;
       this.homeTransitionLowGraphics = this.isLowGraphicsMode(view);
-      this.homeTransitionProgram = this.createOrbProgram(gl);
-      this.homeTransitionBuffer = gl.createBuffer();
-      if (!this.homeTransitionProgram || !this.homeTransitionBuffer) {
-        throw new Error('Unable to create the liquid-orb renderer.');
+      this.resizeHomeTransitionCanvas(view);
+      this.homeTransitionParticles = this.createHomeTransitionParticles(view);
+      if (this.homeTransitionParticles.length === 0) {
+        this.skipHomeTransition();
+        return;
       }
 
-      gl.useProgram(this.homeTransitionProgram);
-      gl.bindBuffer(gl.ARRAY_BUFFER, this.homeTransitionBuffer);
-      gl.bufferData(
-        gl.ARRAY_BUFFER,
-        new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]),
-        gl.STATIC_DRAW,
-      );
-      const position = gl.getAttribLocation(this.homeTransitionProgram, 'a_position');
-      if (position < 0) throw new Error('Unable to bind the liquid-orb vertex data.');
-      gl.enableVertexAttribArray(position);
-      gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
-      gl.disable(gl.DEPTH_TEST);
-      gl.disable(gl.CULL_FACE);
-      // The shader outputs straight-alpha color and the orb is composited only once.
-      gl.disable(gl.BLEND);
-      gl.clearColor(0, 0, 0, 0);
-
-      this.homeTransitionUniforms = {
-        resolution: gl.getUniformLocation(this.homeTransitionProgram, 'u_resolution'),
-        time: gl.getUniformLocation(this.homeTransitionProgram, 'u_time'),
-        radius: gl.getUniformLocation(this.homeTransitionProgram, 'u_radius'),
-        presence: gl.getUniformLocation(this.homeTransitionProgram, 'u_presence'),
-        background: gl.getUniformLocation(this.homeTransitionProgram, 'u_background'),
-        release: gl.getUniformLocation(this.homeTransitionProgram, 'u_release'),
-      };
-
-      this.resizeHomeTransitionCanvas(view);
       this.homeTransitionStartTime = view.performance.now();
       this.homeTransitionLastFrame = 0;
       this.homeTransitionFinishTimeoutId = view.setTimeout(() => {
         this.homeTransitionFinishTimeoutId = null;
-        if (!this.destroyed && this.homeTransitionGl) this.finishTransition();
-      }, this.homeTransitionTotalMs);
+        if (!this.destroyed && this.homeTransitionContext) this.finishTransition();
+      }, this.homeTransitionTotalMs + 120);
       this.homeTransitionFrameId = view.requestAnimationFrame(this.drawHomeTransitionFrame);
     } catch {
       this.skipHomeTransition();
     }
   }
 
-  private createOrbProgram(gl: WebGLRenderingContext): WebGLProgram {
-    const vertexShader = this.compileOrbShader(gl, gl.VERTEX_SHADER, orbVertexShader);
-    let fragmentShader: WebGLShader | null = null;
-    let program: WebGLProgram | null = null;
+  private getTransitionLogoPixels(image: HTMLImageElement): LogoTransitionPixel[] {
+    if (this.cachedTransitionPixels) return this.cachedTransitionPixels;
+
+    const naturalWidth = image.naturalWidth;
+    const naturalHeight = image.naturalHeight;
+    if (naturalWidth === 0 || naturalHeight === 0) return [];
+
+    this.transitionSampledHeight = Math.max(
+      100,
+      Math.round(this.transitionSampleWidth * (naturalHeight / naturalWidth)),
+    );
+
+    const offscreen = this.document.createElement('canvas');
+    offscreen.width = this.transitionSampleWidth;
+    offscreen.height = this.transitionSampledHeight;
+    const context = offscreen.getContext('2d', { willReadFrequently: true });
+    if (!context) return [];
 
     try {
-      fragmentShader = this.compileOrbShader(gl, gl.FRAGMENT_SHADER, orbFragmentShader);
-      program = gl.createProgram();
-      if (!program) throw new Error('Unable to create the liquid-orb shader program.');
+      context.drawImage(image, 0, 0, this.transitionSampleWidth, this.transitionSampledHeight);
+      const imageData = context.getImageData(
+        0,
+        0,
+        this.transitionSampleWidth,
+        this.transitionSampledHeight,
+      ).data;
+      const pixels: LogoTransitionPixel[] = [];
 
-      gl.attachShader(program, vertexShader);
-      gl.attachShader(program, fragmentShader);
-      gl.linkProgram(program);
-      if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-        const message = gl.getProgramInfoLog(program) ?? 'Liquid-orb shader linking failed.';
-        throw new Error(message);
+      for (let y = 0; y < this.transitionSampledHeight; y += this.transitionSampleStep) {
+        for (let x = 0; x < this.transitionSampleWidth; x += this.transitionSampleStep) {
+          const index = (y * this.transitionSampleWidth + x) * 4;
+          const alphaByte = imageData[index + 3];
+          if (alphaByte < 32) continue;
+
+          pixels.push({
+            x,
+            y,
+            red: imageData[index],
+            green: imageData[index + 1],
+            blue: imageData[index + 2],
+            alpha: alphaByte / 255,
+          });
+        }
       }
 
-      return program;
-    } catch (error) {
-      if (program) gl.deleteProgram(program);
-      throw error;
-    } finally {
-      gl.deleteShader(vertexShader);
-      if (fragmentShader) gl.deleteShader(fragmentShader);
+      this.cachedTransitionPixels = pixels;
+      return pixels;
+    } catch {
+      return [];
     }
   }
 
-  private compileOrbShader(gl: WebGLRenderingContext, type: number, source: string): WebGLShader {
-    const shader = gl.createShader(type);
-    if (!shader) throw new Error('Unable to create a liquid-orb shader.');
+  private createHomeTransitionParticles(view: Window): LogoTransitionParticle[] {
+    const image = this.logoSourceImg.nativeElement;
+    const pixels = this.getTransitionLogoPixels(image);
+    if (pixels.length === 0) return [];
 
-    gl.shaderSource(shader, source);
-    gl.compileShader(shader);
-    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-      const message = gl.getShaderInfoLog(shader) ?? 'Liquid-orb shader compilation failed.';
-      gl.deleteShader(shader);
-      throw new Error(message);
-    }
-
-    return shader;
-  }
-
-  private isLowGraphicsMode(view: Window): boolean {
-    const navigatorHints = view.navigator as Navigator & {
-      connection?: { saveData?: boolean };
-      deviceMemory?: number;
-    };
-
-    return (
-      view.matchMedia('(max-width: 680px)').matches ||
-      (navigatorHints.hardwareConcurrency || 8) <= 4 ||
-      (navigatorHints.deviceMemory ?? 8) <= 4 ||
-      navigatorHints.connection?.saveData === true
+    const width = Math.max(1, view.innerWidth);
+    const height = Math.max(1, view.innerHeight);
+    const maxLogoWidth = Math.min(width * 0.82, 620);
+    const maxLogoHeight = Math.min(height * 0.56, 520);
+    const fitScale = Math.min(
+      maxLogoWidth / this.transitionSampleWidth,
+      maxLogoHeight / this.transitionSampledHeight,
     );
+    const offsetX = (width - this.transitionSampleWidth * fitScale) * 0.5;
+    const offsetY = (height - this.transitionSampledHeight * fitScale) * 0.5;
+    const centerX = width * 0.5;
+    const centerY = height * 0.5;
+    const maxDimension = Math.max(width, height);
+    const particleLimit = this.homeTransitionLowGraphics ? 3600 : 7200;
+    const keepRatio = Math.min(1, particleLimit / pixels.length);
+    const particles: LogoTransitionParticle[] = [];
+
+    for (const pixel of pixels) {
+      if (keepRatio < 1) {
+        const hash = Math.abs(Math.sin(pixel.x * 127.1 + pixel.y * 311.7) * 43758.5453) % 1;
+        if (hash > keepRatio) continue;
+      }
+
+      const targetX = offsetX + pixel.x * fitScale;
+      const targetY = offsetY + pixel.y * fitScale;
+      const startAngle = Math.random() * Math.PI * 2;
+      const startDistance = maxDimension * (0.34 + Math.random() * 0.38);
+      const startX = targetX + Math.cos(startAngle) * startDistance;
+      const startY = targetY + Math.sin(startAngle) * startDistance;
+      const assemblyCurve = (Math.random() - 0.5) * startDistance * 0.22;
+      const startPerpendicularX = -Math.sin(startAngle);
+      const startPerpendicularY = Math.cos(startAngle);
+      const controlX = (startX + targetX) * 0.5 + startPerpendicularX * assemblyCurve;
+      const controlY = (startY + targetY) * 0.5 + startPerpendicularY * assemblyCurve;
+      const scatterAngle =
+        Math.atan2(targetY - centerY, targetX - centerX) + (Math.random() - 0.5) * 0.85;
+      const scatterDistance = maxDimension * (0.24 + Math.random() * 0.42);
+      const scatterX = targetX + Math.cos(scatterAngle) * scatterDistance;
+      const scatterY = targetY + Math.sin(scatterAngle) * scatterDistance;
+      const scatterCurve = (Math.random() - 0.5) * scatterDistance * 0.16;
+      const scatterPerpendicularX = -Math.sin(scatterAngle);
+      const scatterPerpendicularY = Math.cos(scatterAngle);
+      const scatterControlX = (targetX + scatterX) * 0.5 + scatterPerpendicularX * scatterCurve;
+      const scatterControlY = (targetY + scatterY) * 0.5 + scatterPerpendicularY * scatterCurve;
+      const red = Math.min(255, Math.round(pixel.red * 1.12));
+      const green = Math.min(255, Math.round(pixel.green * 1.1));
+      const blue = Math.min(255, Math.round(pixel.blue * 1.08));
+      const sizeScale = Math.max(0.75, Math.min(1.5, fitScale));
+
+      particles.push({
+        ...pixel,
+        targetX,
+        targetY,
+        startX,
+        startY,
+        controlX,
+        controlY,
+        scatterX,
+        scatterY,
+        scatterControlX,
+        scatterControlY,
+        red,
+        green,
+        blue,
+        color: `rgb(${red}, ${green}, ${blue})`,
+        size: (1.7 + Math.random() * 1.5) * sizeScale,
+        assembleDelay: Math.random() * 0.34,
+        assembleDuration: 0.98 + Math.random() * 0.32,
+        scatterDelay: Math.random() * 0.36,
+        scatterDuration: 0.82 + Math.random() * 0.34,
+      });
+    }
+
+    return particles;
   }
 
   private resizeHomeTransitionCanvas(view: Window): void {
     const canvas = this.homeTransitionCanvas.nativeElement;
-    const gl = this.homeTransitionGl;
-    const uniforms = this.homeTransitionUniforms;
-    if (!gl) return;
+    const context = this.homeTransitionContext;
+    if (!context) return;
 
     const width = Math.max(1, view.innerWidth);
     const height = Math.max(1, view.innerHeight);
@@ -828,18 +739,13 @@ export class IntroComponent implements AfterViewInit, OnDestroy {
     this.homeTransitionHeight = height;
     canvas.width = Math.max(1, Math.round(width * pixelRatio));
     canvas.height = Math.max(1, Math.round(height * pixelRatio));
-    gl.viewport(0, 0, canvas.width, canvas.height);
-
-    if (uniforms) {
-      gl.useProgram(this.homeTransitionProgram);
-      gl.uniform2f(uniforms.resolution, canvas.width, canvas.height);
-    }
+    context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
   }
 
   private readonly drawHomeTransitionFrame = (now: number): void => {
     const view = this.document.defaultView;
-    const gl = this.homeTransitionGl;
-    if (this.destroyed || !view || !gl) return;
+    const context = this.homeTransitionContext;
+    if (this.destroyed || !view || !context) return;
 
     const frameInterval = this.homeTransitionLowGraphics ? 1000 / 24 : 1000 / 30;
     if (now - this.homeTransitionLastFrame < frameInterval) {
@@ -853,7 +759,9 @@ export class IntroComponent implements AfterViewInit, OnDestroy {
       view.innerHeight !== this.homeTransitionHeight
     ) {
       try {
+        this.homeTransitionLowGraphics = this.isLowGraphicsMode(view);
         this.resizeHomeTransitionCanvas(view);
+        this.homeTransitionParticles = this.createHomeTransitionParticles(view);
       } catch {
         this.skipHomeTransition();
         return;
@@ -868,7 +776,7 @@ export class IntroComponent implements AfterViewInit, OnDestroy {
     }
 
     try {
-      this.paintHomeTransition(gl, elapsed);
+      this.paintHomeTransition(elapsed);
     } catch {
       this.skipHomeTransition();
       return;
@@ -877,46 +785,87 @@ export class IntroComponent implements AfterViewInit, OnDestroy {
     this.homeTransitionFrameId = view.requestAnimationFrame(this.drawHomeTransitionFrame);
   };
 
-  private paintHomeTransition(gl: WebGLRenderingContext, elapsedMs: number): void {
-    const program = this.homeTransitionProgram;
-    const uniforms = this.homeTransitionUniforms;
-    if (!program || !uniforms) return;
+  private paintHomeTransition(elapsedMs: number): void {
+    const context = this.homeTransitionContext;
+    if (!context) return;
 
-    const emergence = this.smoothStep(0, this.homeTransitionOrbRevealMs, elapsedMs);
-    const release = this.smoothStep(
-      this.homeTransitionOrbReleaseStartMs,
-      this.homeTransitionOrbReleaseEndMs,
-      elapsedMs,
-    );
-    const orbFade = this.smoothStep(
-      this.homeTransitionOrbFadeStartMs,
-      this.homeTransitionTotalMs,
-      elapsedMs,
-    );
-    const backgroundFade =
-      this.smoothStep(0, 320, elapsedMs) *
-      (1 -
-        this.smoothStep(
-          this.homeTransitionBackgroundFadeOutMs,
-          this.homeTransitionTotalMs,
-          elapsedMs,
-        ));
-    const radius = 0.012 + emergence * 0.294 + release * 0.14;
+    context.clearRect(0, 0, this.homeTransitionWidth, this.homeTransitionHeight);
 
-    gl.useProgram(program);
-    gl.viewport(
-      0,
-      0,
-      this.homeTransitionCanvas.nativeElement.width,
-      this.homeTransitionCanvas.nativeElement.height,
-    );
-    gl.clear(gl.COLOR_BUFFER_BIT);
-    gl.uniform1f(uniforms.time, elapsedMs / 1000);
-    gl.uniform1f(uniforms.radius, radius);
-    gl.uniform1f(uniforms.presence, emergence * (1 - orbFade));
-    gl.uniform1f(uniforms.background, backgroundFade);
-    gl.uniform1f(uniforms.release, release);
-    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    const backgroundFadeIn = this.smoothStep(0, this.homeTransitionBlackInMs, elapsedMs);
+    const backgroundFadeOut =
+      1 -
+      this.smoothStep(
+        this.homeTransitionBackgroundFadeOutMs,
+        this.homeTransitionTotalMs,
+        elapsedMs,
+      );
+    const backgroundAlpha = backgroundFadeIn * backgroundFadeOut;
+    if (backgroundAlpha > 0.001) {
+      context.globalAlpha = backgroundAlpha;
+      context.fillStyle = '#000';
+      context.fillRect(0, 0, this.homeTransitionWidth, this.homeTransitionHeight);
+    }
+
+    context.globalAlpha = 1;
+    for (const particle of this.homeTransitionParticles) {
+      const assemblyProgress =
+        (elapsedMs - this.homeTransitionAssemblyStartMs - particle.assembleDelay * 1000) /
+        (particle.assembleDuration * 1000);
+      if (assemblyProgress <= 0) continue;
+
+      let x = particle.targetX;
+      let y = particle.targetY;
+      let alpha = particle.alpha;
+      let size = particle.size;
+
+      if (assemblyProgress < 1) {
+        const progress = this.clamp(assemblyProgress, 0, 1);
+        const eased = this.easeOutCubic(progress);
+        const inverse = 1 - eased;
+        x =
+          inverse * inverse * particle.startX +
+          2 * inverse * eased * particle.controlX +
+          eased * eased * particle.targetX;
+        y =
+          inverse * inverse * particle.startY +
+          2 * inverse * eased * particle.controlY +
+          eased * eased * particle.targetY;
+        alpha *= this.clamp(progress * 2.8, 0, 1);
+      }
+
+      const scatterProgress =
+        (elapsedMs - this.homeTransitionScatterStartMs - particle.scatterDelay * 1000) /
+        (particle.scatterDuration * 1000);
+      if (scatterProgress > 0) {
+        const progress = this.clamp(scatterProgress, 0, 1);
+        const eased = this.easeInCubic(progress);
+        const inverse = 1 - eased;
+        x =
+          inverse * inverse * particle.targetX +
+          2 * inverse * eased * particle.scatterControlX +
+          eased * eased * particle.scatterX;
+        y =
+          inverse * inverse * particle.targetY +
+          2 * inverse * eased * particle.scatterControlY +
+          eased * eased * particle.scatterY;
+        alpha *= 1 - this.smoothStep(0.08, 1, progress);
+        size *= 1 + progress * 0.48;
+      }
+
+      if (alpha <= 0.012) continue;
+      context.globalAlpha = alpha;
+      context.fillStyle = particle.color;
+      context.fillRect(x - size * 0.5, y - size * 0.5, size, size);
+    }
+    context.globalAlpha = 1;
+  }
+
+  private easeOutCubic(value: number): number {
+    return 1 - Math.pow(1 - value, 3);
+  }
+
+  private easeInCubic(value: number): number {
+    return value * value * value;
   }
 
   private smoothStep(edge0: number, edge1: number, value: number): number {
@@ -926,6 +875,20 @@ export class IntroComponent implements AfterViewInit, OnDestroy {
 
   private clamp(value: number, min: number, max: number): number {
     return Math.max(min, Math.min(max, value));
+  }
+
+  private isLowGraphicsMode(view: Window): boolean {
+    const navigatorHints = view.navigator as Navigator & {
+      connection?: { saveData?: boolean };
+      deviceMemory?: number;
+    };
+
+    return (
+      view.matchMedia('(max-width: 680px)').matches ||
+      (navigatorHints.hardwareConcurrency || 8) <= 4 ||
+      (navigatorHints.deviceMemory ?? 8) <= 4 ||
+      navigatorHints.connection?.saveData === true
+    );
   }
 
   private skipHomeTransition(): void {
@@ -948,20 +911,19 @@ export class IntroComponent implements AfterViewInit, OnDestroy {
     }
     this.homeTransitionFinishTimeoutId = null;
 
-    const gl = this.homeTransitionGl;
     try {
-      if (gl) {
-        if (this.homeTransitionBuffer) gl.deleteBuffer(this.homeTransitionBuffer);
-        if (this.homeTransitionProgram) gl.deleteProgram(this.homeTransitionProgram);
+      const canvas = this.homeTransitionCanvas.nativeElement;
+      const context = this.homeTransitionContext;
+      if (context) {
+        context.setTransform(1, 0, 0, 1, 0, 0);
+        context.clearRect(0, 0, canvas.width, canvas.height);
       }
     } catch {
       // The transition canvas is only a visual enhancement.
     }
 
-    this.homeTransitionGl = null;
-    this.homeTransitionProgram = null;
-    this.homeTransitionBuffer = null;
-    this.homeTransitionUniforms = null;
+    this.homeTransitionContext = null;
+    this.homeTransitionParticles = [];
     this.homeTransitionWidth = 0;
     this.homeTransitionHeight = 0;
   }
