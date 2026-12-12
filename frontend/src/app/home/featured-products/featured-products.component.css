@@ -11,7 +11,8 @@
   z-index: 16;
   width: 100%;
   aspect-ratio: 1600 / 487;
-  margin-top: max(-190px, -11.875vw);
+  /* Scale the overlap with the transparent crest so the hero stays visible on wide screens. */
+  margin-top: -13vw;
   overflow: hidden;
   pointer-events: none;
 }
