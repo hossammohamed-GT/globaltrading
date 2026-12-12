@@ -30,13 +30,11 @@
   justify-content: space-between;
   gap: 24px;
   padding: 22px clamp(22px, 4.5vw, 60px) 30px;
-  border-bottom: 1px solid transparent;
   background: transparent;
   color: #f8f5ef;
   transition:
     background 0.45s cubic-bezier(0.19, 1, 0.22, 1),
     padding 0.45s cubic-bezier(0.19, 1, 0.22, 1),
-    border-color 0.45s ease,
     box-shadow 0.45s ease,
     backdrop-filter 0.45s ease;
 }
@@ -44,13 +42,10 @@
 .navbar.scrolled,
 .navbar.menu-open {
   padding-block: 14px;
-  border-bottom-color: rgba(255, 255, 255, 0.42);
-  background: linear-gradient(105deg, rgba(248, 250, 252, 0.36), rgba(224, 231, 237, 0.2));
-  box-shadow:
-    0 12px 34px rgba(14, 22, 30, 0.12),
-    inset 0 1px 0 rgba(255, 255, 255, 0.64);
-  backdrop-filter: blur(22px) saturate(155%);
-  -webkit-backdrop-filter: blur(22px) saturate(155%);
+  background: linear-gradient(105deg, rgba(248, 250, 252, 0.18), rgba(224, 231, 237, 0.1));
+  box-shadow: 0 10px 30px rgba(14, 22, 30, 0.08);
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
 }
 
 .brand-lockup {
