@@ -410,60 +410,82 @@ export class HeroSceneRenderer {
     context.textAlign = 'left';
     context.textBaseline = 'top';
 
-    const titleSize = Math.max(46, Math.min(92, Math.min(width * 0.062, height * 0.112)));
-    const lineHeight = titleSize * 0.94;
-    const subtitleSize = Math.max(13.5, Math.min(16.5, Math.min(width * 0.012, height * 0.024)));
+    const mobileTitleSize = Math.min(72, width * 0.12);
+    const isCompactMobile = isMobile && height <= 520;
+    const titleSize = isMobile
+      ? Math.max(34, isCompactMobile ? Math.min(mobileTitleSize, height * 0.095) : mobileTitleSize)
+      : Math.max(48, Math.min(100, Math.min(width * 0.068, height * 0.122)));
+    const lineHeight = titleSize * 0.98;
+    const subtitleSize = Math.max(15, Math.min(18, Math.min(width * 0.012, height * 0.025)));
     const headlineLines = ['Considered', 'Materials.', 'Exceptional', 'Spaces.'];
     const subtitleLines = [
       'Premium solutions in sanitary ware,',
       'tiles, lighting, and glass partitions',
       'for modern architecture.',
     ];
-    const ctaGap = 20;
+    const eyebrowLineHeight = 17;
+    const eyebrowToTitleGap = 12;
+    const titleToDescriptionGap = Math.max(16, Math.round(titleSize * 0.28));
+    const descriptionLineHeight = subtitleSize * 1.42;
+    const ctaGap = 16;
     const ctaHeight = 48;
     const contentHeight =
-      18 +
+      eyebrowLineHeight +
+      eyebrowToTitleGap +
       headlineLines.length * lineHeight +
-      Math.round(titleSize * 0.38) +
-      subtitleLines.length * subtitleSize * 1.48 +
+      titleToDescriptionGap +
+      subtitleLines.length * descriptionLineHeight +
       ctaGap +
       ctaHeight;
+    const mobileMaxTop = Math.max(0, height - contentHeight);
+    const mobileTopInset = Math.min(82, Math.max(48, height * 0.16), mobileMaxTop);
+    const centeredMobileTop = Math.min(mobileMaxTop, (height - contentHeight) / 2 + 8);
     const topY = isMobile
-      ? Math.max(78, (height - contentHeight) / 2 + 20)
-      : Math.max(92, height * 0.155);
+      ? Math.max(mobileTopInset, centeredMobileTop)
+      : Math.max(86, height * 0.13);
 
-    context.font = '500 12px Inter, sans-serif';
-    context.fillStyle = 'rgba(245, 248, 252, 0.82)';
+    context.save();
+    context.shadowColor = 'rgba(0, 10, 24, 0.82)';
+    context.shadowBlur = 10;
+    context.shadowOffsetY = 2;
+    context.font = '600 13.5px "Plus Jakarta Sans", Inter, sans-serif';
+    context.fillStyle = 'rgba(200, 231, 247, 0.98)';
     context.fillText('BUILDING MATERIALS SOLUTIONS', anchorX, topY);
 
     const eyebrowWidth = context.measureText('BUILDING MATERIALS SOLUTIONS').width;
-    context.strokeStyle = 'rgba(122, 201, 240, 0.86)';
-    context.lineWidth = 1;
+    context.shadowBlur = 0;
+    context.shadowOffsetY = 0;
+    context.strokeStyle = 'rgba(122, 201, 240, 0.94)';
+    context.lineWidth = 1.2;
     context.beginPath();
-    context.moveTo(anchorX + eyebrowWidth + 14, topY + 6);
-    context.lineTo(anchorX + eyebrowWidth + 64, topY + 6);
+    context.moveTo(anchorX + eyebrowWidth + 12, topY + 7);
+    context.lineTo(anchorX + eyebrowWidth + 56, topY + 7);
     context.stroke();
 
-    let y = topY + 18;
+    context.shadowColor = 'rgba(0, 10, 24, 0.82)';
+    context.shadowBlur = 10;
+    context.shadowOffsetY = 2;
+    let y = topY + eyebrowLineHeight + eyebrowToTitleGap;
     headlineLines.forEach((line, index) => {
       if (index >= 2) {
-        context.font = `italic 600 ${Math.round(titleSize * 1.04)}px "Playfair Display", Georgia, serif`;
+        context.font = `italic 600 ${Math.round(titleSize * 1.02)}px "Playfair Display", Georgia, serif`;
         context.fillStyle = '#9bd7f3';
       } else {
-        context.font = `700 ${Math.round(titleSize * 0.94)}px "Plus Jakarta Sans", Inter, sans-serif`;
-        context.fillStyle = '#ffffff';
+        context.font = `700 ${Math.round(titleSize)}px "Plus Jakarta Sans", Inter, sans-serif`;
+        context.fillStyle = '#f5f8fc';
       }
       context.fillText(line, anchorX, y);
       y += lineHeight;
     });
 
-    y += Math.round(titleSize * 0.38);
-    context.font = `300 ${subtitleSize}px Inter, sans-serif`;
-    context.fillStyle = 'rgba(245, 248, 252, 0.84)';
+    y += titleToDescriptionGap;
+    context.font = `400 ${subtitleSize}px Inter, sans-serif`;
+    context.fillStyle = 'rgba(245, 248, 252, 0.96)';
     for (const line of subtitleLines) {
       context.fillText(line, anchorX, y);
-      y += subtitleSize * 1.48;
+      y += descriptionLineHeight;
     }
+    context.restore();
 
     this.options.onCtaPosition(Math.round(y + ctaGap));
     texture.needsUpdate = true;

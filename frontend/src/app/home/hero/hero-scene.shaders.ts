@@ -88,7 +88,7 @@ export const heroFragmentShader = `
 
     float vignetteLeft = smoothstep(0.64, 0.04, vUv.x);
     float vignetteTop = smoothstep(0.78, 1.0, vUv.y);
-    bgColor *= mix(1.0, 0.26, vignetteLeft * 0.84);
+    bgColor *= mix(1.0, 0.2, vignetteLeft * 0.84);
     bgColor *= mix(1.0, 0.58, vignetteTop * 0.58);
 
     vec2 hoverWarp = vec2(0.0);
