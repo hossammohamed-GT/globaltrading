@@ -76,7 +76,7 @@
   height: 100%;
   opacity: 0;
   object-fit: fill;
-  filter: hue-rotate(170deg) saturate(1.25) drop-shadow(0 0 18px rgba(47, 132, 207, 0));
+  filter: drop-shadow(0 0 18px rgba(47, 132, 207, 0));
   pointer-events: none;
   user-select: none;
   -webkit-user-drag: none;
@@ -89,7 +89,7 @@
 .s2-mirror-hotspot:focus-visible .s2-mirror-lit-img,
 .s2-mirror-hotspot.is-lit .s2-mirror-lit-img {
   opacity: 1;
-  filter: hue-rotate(170deg) saturate(1.25) drop-shadow(0 0 18px rgba(63, 151, 220, 0.42));
+  filter: drop-shadow(0 0 18px rgba(63, 151, 220, 0.42));
 }
 
 .s2-editorial-overlay {
