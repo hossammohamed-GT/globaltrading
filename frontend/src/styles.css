@@ -95,10 +95,6 @@ body {
   pointer-events: auto;
 }
 
-.home-screen.is-revealing {
-  pointer-events: none;
-}
-
 .home-transition-canvas {
   position: fixed;
   z-index: 20;

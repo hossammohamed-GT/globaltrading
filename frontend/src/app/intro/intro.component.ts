@@ -99,6 +99,7 @@ export class IntroComponent implements AfterViewInit, OnDestroy {
   private timelineTimeoutIds: number[] = [];
   private destroyed = false;
 
+  private readonly introHoldDurationMs = 3200;
   private readonly homeTransitionScatterStartMs = 140;
   private readonly homeTransitionTotalMs = 1650;
   private readonly transitionSampleWidth = 320;
@@ -173,7 +174,9 @@ export class IntroComponent implements AfterViewInit, OnDestroy {
 
     // Start the composition as soon as its view exists. Do not block on the
     // large background image, fonts, or the browser's window-level load event.
-    this.timelineTimeoutIds.push(this.schedule(() => this.completeLoading(), 6200));
+    this.timelineTimeoutIds.push(
+      this.schedule(() => this.completeLoading(), this.introHoldDurationMs),
+    );
   }
 
   private runLogoAssembly(): void {

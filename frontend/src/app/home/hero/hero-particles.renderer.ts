@@ -16,7 +16,10 @@ export class HeroParticlesRenderer {
     .matches;
 
   private resizeObserver: ResizeObserver | null = null;
+  private intersectionObserver: IntersectionObserver | null = null;
   private frameId: number | null = null;
+  private lastFrameTime = 0;
+  private isVisible = true;
   private width = 0;
   private height = 0;
   private pixelRatio = 1;
@@ -37,6 +40,18 @@ export class HeroParticlesRenderer {
 
     this.resizeObserver = new ResizeObserver(this.resize);
     this.resizeObserver.observe(this.heroElement);
+
+    if ('IntersectionObserver' in window) {
+      this.isVisible = false;
+      this.intersectionObserver = new IntersectionObserver(
+        ([entry]) => {
+          this.setVisibility(entry?.isIntersecting ?? false);
+        },
+        { threshold: 0.01 },
+      );
+      this.intersectionObserver.observe(this.heroElement);
+    }
+
     window.addEventListener('resize', this.resize, { passive: true });
     this.heroElement.addEventListener('pointermove', this.onPointerMove, { passive: true });
     this.resize();
@@ -53,8 +68,8 @@ export class HeroParticlesRenderer {
     }
 
     if (this.prefersReducedMotion) {
-      this.renderFrame();
-    } else {
+      this.renderFrame(0);
+    } else if (this.isVisible) {
       this.frameId = window.requestAnimationFrame(this.animate);
     }
   }
@@ -64,7 +79,9 @@ export class HeroParticlesRenderer {
     if (this.frameId !== null) window.cancelAnimationFrame(this.frameId);
     this.frameId = null;
     this.resizeObserver?.disconnect();
+    this.intersectionObserver?.disconnect();
     this.resizeObserver = null;
+    this.intersectionObserver = null;
     window.removeEventListener('resize', this.resize);
     this.heroElement.removeEventListener('pointermove', this.onPointerMove);
     this.context?.clearRect(0, 0, this.width, this.height);
@@ -76,7 +93,8 @@ export class HeroParticlesRenderer {
 
     this.width = Math.max(1, this.heroElement.clientWidth);
     this.height = Math.max(1, this.heroElement.clientHeight);
-    this.pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
+    const maxPixelRatio = window.matchMedia('(max-width: 680px)').matches ? 1 : 1.25;
+    this.pixelRatio = Math.min(window.devicePixelRatio || 1, maxPixelRatio);
     this.canvas.width = Math.round(this.width * this.pixelRatio);
     this.canvas.height = Math.round(this.height * this.pixelRatio);
     context.setTransform(this.pixelRatio, 0, 0, this.pixelRatio, 0, 0);
@@ -92,24 +110,52 @@ export class HeroParticlesRenderer {
     if (this.prefersReducedMotion) this.renderFrame();
   };
 
-  private readonly animate = (): void => {
-    if (this.destroyed) return;
-    this.renderFrame();
+  private setVisibility(isVisible: boolean): void {
+    if (this.destroyed || this.isVisible === isVisible) return;
+    this.isVisible = isVisible;
+
+    if (!isVisible) {
+      if (this.frameId !== null) window.cancelAnimationFrame(this.frameId);
+      this.frameId = null;
+      this.lastFrameTime = 0;
+      return;
+    }
+
+    if (this.prefersReducedMotion) {
+      this.renderFrame(0);
+      return;
+    }
+
+    this.lastFrameTime = 0;
+    this.frameId = window.requestAnimationFrame(this.animate);
+  }
+
+  private readonly animate = (now: number): void => {
+    if (this.destroyed || !this.isVisible) return;
+
+    if (this.lastFrameTime === 0 || now - this.lastFrameTime >= 1000 / 30) {
+      const deltaFrames =
+        this.lastFrameTime === 0 ? 1 : Math.min((now - this.lastFrameTime) / (1000 / 60), 3);
+      this.lastFrameTime = now;
+      this.renderFrame(deltaFrames);
+    }
+
     this.frameId = window.requestAnimationFrame(this.animate);
   };
 
-  private renderFrame(): void {
+  private renderFrame(deltaFrames = 1): void {
     const context = this.context;
     if (!context || this.destroyed) return;
 
-    this.smoothPointerX += (this.pointerX - this.smoothPointerX) * 0.08;
-    this.smoothPointerY += (this.pointerY - this.smoothPointerY) * 0.08;
+    const pointerEase = 1 - Math.pow(1 - 0.08, deltaFrames);
+    this.smoothPointerX += (this.pointerX - this.smoothPointerX) * pointerEase;
+    this.smoothPointerY += (this.pointerY - this.smoothPointerY) * pointerEase;
     context.clearRect(0, 0, this.width, this.height);
 
     for (const particle of this.particles) {
       if (!this.prefersReducedMotion) {
-        particle.x += particle.velocityX;
-        particle.y += particle.velocityY;
+        particle.x += particle.velocityX * deltaFrames;
+        particle.y += particle.velocityY * deltaFrames;
         if (particle.y < -10) {
           particle.y = this.height + 10;
           particle.x = Math.random() * this.width;

@@ -74,6 +74,9 @@ export class FeaturedProductsLightingRenderer {
   private pixelRatio = 1;
   private mouseX = -1000;
   private mouseY = -1000;
+  private pointerClientX = -10000;
+  private pointerClientY = -10000;
+  private pointerTracked = false;
   private smoothX = -1000;
   private smoothY = -1000;
   private hoverStrength = 0;
@@ -100,12 +103,14 @@ export class FeaturedProductsLightingRenderer {
     window.addEventListener('resize', this.handleViewportChange, { passive: true });
     this.scrollContainer?.addEventListener('scroll', this.updateBounds, { passive: true });
     window.addEventListener('scroll', this.updateBounds, { passive: true });
-    this.stage.addEventListener('pointermove', this.handlePointerMove, { passive: true });
-    this.stage.addEventListener('pointerleave', this.handlePointerLeave, { passive: true });
+    // The visual layers intentionally ignore pointer events; track the pointer globally.
+    window.addEventListener('pointermove', this.handlePointerMove, { passive: true });
+    window.addEventListener('blur', this.handlePointerLeave);
 
     if ('IntersectionObserver' in window) {
+      this.stageVisible = false;
       this.intersectionObserver = new IntersectionObserver(([entry]) => {
-        this.stageVisible = entry?.isIntersecting ?? false;
+        this.setStageVisibility(entry?.isIntersecting ?? false);
       });
       this.intersectionObserver.observe(this.stage);
     }
@@ -118,7 +123,7 @@ export class FeaturedProductsLightingRenderer {
       return;
     }
 
-    this.frameId = window.requestAnimationFrame(this.render);
+    if (this.stageVisible) this.frameId = window.requestAnimationFrame(this.render);
   }
 
   destroy(): void {
@@ -132,8 +137,8 @@ export class FeaturedProductsLightingRenderer {
     window.removeEventListener('resize', this.handleViewportChange);
     window.removeEventListener('scroll', this.updateBounds);
     this.scrollContainer?.removeEventListener('scroll', this.updateBounds);
-    this.stage.removeEventListener('pointermove', this.handlePointerMove);
-    this.stage.removeEventListener('pointerleave', this.handlePointerLeave);
+    window.removeEventListener('pointermove', this.handlePointerMove);
+    window.removeEventListener('blur', this.handlePointerLeave);
     this.context?.clearRect(0, 0, this.width, this.height);
   }
 
@@ -175,7 +180,8 @@ export class FeaturedProductsLightingRenderer {
 
     this.width = Math.max(1, this.stage.clientWidth || window.innerWidth);
     this.height = Math.max(1, this.stage.clientHeight || 400);
-    this.pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
+    const maxPixelRatio = window.matchMedia('(max-width: 680px)').matches ? 1 : 1.25;
+    this.pixelRatio = Math.min(window.devicePixelRatio || 1, maxPixelRatio);
     this.canvas.width = Math.round(this.width * this.pixelRatio);
     this.canvas.height = Math.round(this.height * this.pixelRatio);
     context.setTransform(this.pixelRatio, 0, 0, this.pixelRatio, 0, 0);
@@ -190,13 +196,21 @@ export class FeaturedProductsLightingRenderer {
 
   private readonly updateBounds = (): void => {
     this.cachedBounds = this.stage.getBoundingClientRect();
+    if (this.pointerTracked) this.updatePointerTarget();
   };
 
   private readonly handlePointerMove = (event: PointerEvent): void => {
+    this.pointerClientX = event.clientX;
+    this.pointerClientY = event.clientY;
+    this.pointerTracked = true;
+    this.updatePointerTarget();
+  };
+
+  private readonly updatePointerTarget = (): void => {
     const width = Math.max(this.cachedBounds.width, 1);
     const height = Math.max(this.cachedBounds.height, 1);
-    this.mouseX = ((event.clientX - this.cachedBounds.left) / width) * REFERENCE_WIDTH;
-    this.mouseY = ((event.clientY - this.cachedBounds.top) / height) * REFERENCE_HEIGHT;
+    this.mouseX = ((this.pointerClientX - this.cachedBounds.left) / width) * REFERENCE_WIDTH;
+    this.mouseY = ((this.pointerClientY - this.cachedBounds.top) / height) * REFERENCE_HEIGHT;
     this.targetStrength =
       this.mouseY > -50 &&
       this.mouseY < REFERENCE_HEIGHT + 40 &&
@@ -214,6 +228,7 @@ export class FeaturedProductsLightingRenderer {
   };
 
   private readonly handlePointerLeave = (): void => {
+    this.pointerTracked = false;
     this.targetStrength = 0;
     if (!this.prefersReducedMotion) return;
 
@@ -221,23 +236,41 @@ export class FeaturedProductsLightingRenderer {
     if (this.context) this.drawLighting(this.context);
   };
 
+  private setStageVisibility(isVisible: boolean): void {
+    if (this.stageVisible === isVisible) return;
+    this.stageVisible = isVisible;
+
+    if (!isVisible) {
+      if (this.frameId !== null) window.cancelAnimationFrame(this.frameId);
+      this.frameId = null;
+      this.lastFrameTime = 0;
+      return;
+    }
+
+    if (!this.prefersReducedMotion) {
+      this.lastFrameTime = 0;
+      this.frameId = window.requestAnimationFrame(this.render);
+    }
+  }
+
   private readonly render = (now: number): void => {
     const context = this.context;
-    if (this.destroyed || !context) return;
+    if (this.destroyed || !context || !this.stageVisible) return;
 
-    const deltaFrames =
-      this.lastFrameTime === 0 ? 1 : Math.min((now - this.lastFrameTime) / 16.67, 2);
-    this.lastFrameTime = now;
-
-    if (this.stageVisible) {
+    const elapsed = this.lastFrameTime === 0 ? 0 : now - this.lastFrameTime;
+    if (this.lastFrameTime === 0 || elapsed >= 1000 / 30) {
+      const deltaFrames = this.lastFrameTime === 0 ? 1 : Math.min(elapsed / (1000 / 60), 3);
+      const hoverEase = 1 - Math.pow(1 - 0.075, deltaFrames);
+      const pointerEase = 1 - Math.pow(1 - 0.11, deltaFrames);
+      this.lastFrameTime = now;
       this.time += 0.018 * deltaFrames;
-      this.hoverStrength += (this.targetStrength - this.hoverStrength) * 0.075;
+      this.hoverStrength += (this.targetStrength - this.hoverStrength) * hoverEase;
       if (this.smoothX < -500) {
         this.smoothX = this.mouseX;
         this.smoothY = this.mouseY;
       }
-      this.smoothX += (this.mouseX - this.smoothX) * 0.11;
-      this.smoothY += (this.mouseY - this.smoothY) * 0.11;
+      this.smoothX += (this.mouseX - this.smoothX) * pointerEase;
+      this.smoothY += (this.mouseY - this.smoothY) * pointerEase;
       this.drawLighting(context);
     }
 

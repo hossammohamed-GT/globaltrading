@@ -1,6 +1,5 @@
 import {
   CanvasTexture,
-  Clock,
   type IUniform,
   LinearFilter,
   Mesh,
@@ -41,7 +40,6 @@ const MAX_WATER_RIPPLES = 14;
 
 export class HeroSceneRenderer {
   private readonly options: HeroSceneOptions;
-  private readonly clock = new Clock();
   private readonly trail = Array.from(
     { length: MAX_TRAIL_POINTS },
     () => new Vector4(-10, -10, 0, 0),
@@ -68,7 +66,10 @@ export class HeroSceneRenderer {
   private uniforms: HeroUniforms | null = null;
   private textContext: CanvasRenderingContext2D | null = null;
   private resizeObserver: ResizeObserver | null = null;
+  private intersectionObserver: IntersectionObserver | null = null;
   private frameId: number | null = null;
+  private lastFrameTime = 0;
+  private isVisible = true;
   private trailIndex = 0;
   private waterIndex = 0;
   private destroyed = false;
@@ -84,7 +85,7 @@ export class HeroSceneRenderer {
       this.renderer = new WebGLRenderer({
         canvas: this.options.canvas,
         alpha: false,
-        antialias: true,
+        antialias: false,
         powerPreference: 'high-performance',
       });
     } catch {
@@ -137,6 +138,18 @@ export class HeroSceneRenderer {
 
     this.resizeObserver = new ResizeObserver(this.handleResize);
     this.resizeObserver.observe(this.options.heroElement);
+
+    if ('IntersectionObserver' in window) {
+      this.isVisible = false;
+      this.intersectionObserver = new IntersectionObserver(
+        ([entry]) => {
+          this.setVisibility(entry?.isIntersecting ?? false);
+        },
+        { threshold: 0.01 },
+      );
+      this.intersectionObserver.observe(this.options.heroElement);
+    }
+
     window.addEventListener('resize', this.handleResize, { passive: true });
     this.options.heroElement.addEventListener('pointermove', this.handlePointerMove, {
       passive: true,
@@ -163,7 +176,7 @@ export class HeroSceneRenderer {
 
     if (this.prefersReducedMotion) {
       this.renderFrame(0);
-    } else {
+    } else if (this.isVisible) {
       this.frameId = window.requestAnimationFrame(this.animate);
     }
   }
@@ -175,7 +188,9 @@ export class HeroSceneRenderer {
     if (this.frameId !== null) window.cancelAnimationFrame(this.frameId);
     this.frameId = null;
     this.resizeObserver?.disconnect();
+    this.intersectionObserver?.disconnect();
     this.resizeObserver = null;
+    this.intersectionObserver = null;
 
     window.removeEventListener('resize', this.handleResize);
     this.options.heroElement.removeEventListener('pointermove', this.handlePointerMove);
@@ -207,7 +222,7 @@ export class HeroSceneRenderer {
 
     const width = this.options.heroElement.clientWidth || 1280;
     const height = this.options.heroElement.clientHeight || 720;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+    renderer.setPixelRatio(this.getPixelRatio());
     renderer.setSize(width, height, false);
     uniforms.uRes.value.set(width, height);
     this.paintHeroText();
@@ -267,12 +282,43 @@ export class HeroSceneRenderer {
     this.mousePosition.set(0.5, 0.5);
   };
 
-  private readonly animate = (): void => {
-    if (this.destroyed || !this.renderer) return;
+  private setVisibility(isVisible: boolean): void {
+    if (this.destroyed || this.isVisible === isVisible) return;
+    this.isVisible = isVisible;
 
-    this.renderFrame(Math.min(this.clock.getDelta(), 0.05));
+    if (!isVisible) {
+      if (this.frameId !== null) window.cancelAnimationFrame(this.frameId);
+      this.frameId = null;
+      this.lastFrameTime = 0;
+      return;
+    }
+
+    if (this.prefersReducedMotion) {
+      this.renderFrame(0);
+      return;
+    }
+
+    this.lastFrameTime = 0;
+    this.frameId = window.requestAnimationFrame(this.animate);
+  }
+
+  private readonly animate = (now: number): void => {
+    if (this.destroyed || !this.renderer || !this.isVisible) return;
+
+    if (this.lastFrameTime === 0 || now - this.lastFrameTime >= 1000 / 30) {
+      const deltaSeconds =
+        this.lastFrameTime === 0 ? 0 : Math.min((now - this.lastFrameTime) / 1000, 0.05);
+      this.lastFrameTime = now;
+      this.renderFrame(deltaSeconds);
+    }
+
     this.frameId = window.requestAnimationFrame(this.animate);
   };
+
+  private getPixelRatio(): number {
+    const maxPixelRatio = window.matchMedia('(max-width: 680px)').matches ? 1 : 1.25;
+    return Math.min(window.devicePixelRatio || 1, maxPixelRatio);
+  }
 
   private renderFrame(deltaSeconds: number): void {
     const renderer = this.renderer;
@@ -326,7 +372,7 @@ export class HeroSceneRenderer {
 
     const width = hero.clientWidth || 1280;
     const height = hero.clientHeight || 720;
-    const pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
+    const pixelRatio = this.getPixelRatio();
     this.textCanvas.width = Math.round(width * pixelRatio);
     this.textCanvas.height = Math.round(height * pixelRatio);
     context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);

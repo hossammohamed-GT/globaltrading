@@ -34,6 +34,12 @@
 
 .hero-webgl-canvas {
   z-index: 2;
+  opacity: 0;
+  transition: opacity 0.38s ease;
+}
+
+.hero-section:not(.hero-section--fallback) .hero-webgl-canvas {
+  opacity: 1;
 }
 
 .hero-particles-canvas {

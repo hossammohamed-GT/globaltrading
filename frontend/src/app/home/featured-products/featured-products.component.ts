@@ -4,10 +4,12 @@ import {
   ChangeDetectionStrategy,
   Component,
   ElementRef,
+  OnChanges,
   OnDestroy,
   PLATFORM_ID,
   ViewChild,
   inject,
+  input,
   signal,
 } from '@angular/core';
 import { FeaturedProductsLightingRenderer } from './featured-products-lighting.renderer';
@@ -19,7 +21,8 @@ import { FeaturedProductsLightingRenderer } from './featured-products-lighting.r
   templateUrl: './featured-products.component.html',
   styleUrl: './featured-products.component.css',
 })
-export class FeaturedProductsComponent implements AfterViewInit, OnDestroy {
+export class FeaturedProductsComponent implements AfterViewInit, OnChanges, OnDestroy {
+  readonly active = input(false);
   readonly mirrorLit = signal(false);
 
   @ViewChild('visualStage', { static: true })
@@ -29,9 +32,26 @@ export class FeaturedProductsComponent implements AfterViewInit, OnDestroy {
 
   private readonly platformId = inject(PLATFORM_ID);
   private lightingRenderer: FeaturedProductsLightingRenderer | null = null;
+  private viewInitialized = false;
 
   ngAfterViewInit(): void {
     if (!isPlatformBrowser(this.platformId)) return;
+
+    this.viewInitialized = true;
+    this.syncRenderer();
+  }
+
+  ngOnChanges(): void {
+    if (this.viewInitialized) this.syncRenderer();
+  }
+
+  ngOnDestroy(): void {
+    this.stopRenderer();
+  }
+
+  private syncRenderer(): void {
+    this.stopRenderer();
+    if (!this.active() || !isPlatformBrowser(this.platformId)) return;
 
     this.lightingRenderer = new FeaturedProductsLightingRenderer(
       this.visualStage.nativeElement,
@@ -40,9 +60,10 @@ export class FeaturedProductsComponent implements AfterViewInit, OnDestroy {
     this.lightingRenderer.start();
   }
 
-  ngOnDestroy(): void {
+  private stopRenderer(): void {
     this.lightingRenderer?.destroy();
     this.lightingRenderer = null;
+    this.mirrorLit.set(false);
   }
 
   onMirrorPointerEnter(event: PointerEvent): void {
