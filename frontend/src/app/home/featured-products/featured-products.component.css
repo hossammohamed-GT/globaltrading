@@ -267,9 +267,10 @@
     display: flex;
     aspect-ratio: auto;
     flex-direction: column;
-    margin-top: calc(-1 * clamp(32px, 7vw, 64px));
+    /* The image's transparent wave reveals the Hero behind it, not the page's beige canvas. */
+    margin-top: calc(-1 * clamp(52px, 12vw, 100px));
     overflow: visible;
-    background: #ebe5dd;
+    background: transparent;
   }
 
   .featured-products__visual {
@@ -283,9 +284,17 @@
     position: relative;
     top: auto;
     left: auto;
+    display: flex;
     width: auto;
+    flex-direction: column;
+    align-items: center;
     padding: 28px clamp(24px, 7vw, 48px) 42px;
     background: #ebe5dd;
+    text-align: center;
+  }
+
+  .s2-eyebrow {
+    justify-content: center;
   }
 
   .s2-heading {
@@ -299,14 +308,6 @@
 }
 
 @media (max-width: 480px) {
-  .featured-products {
-    margin-top: -28px;
-  }
-
-  .featured-products__visual {
-    aspect-ratio: 1600 / 540;
-  }
-
   .s2-editorial-overlay {
     padding: 26px 24px 36px;
   }

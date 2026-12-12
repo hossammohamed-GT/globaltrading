@@ -406,10 +406,32 @@ export class HeroSceneRenderer {
 
     const paddingX = Math.max(28, Math.min(92, width * 0.062));
     const anchorX = paddingX;
+    const isMobile = width <= 640;
     context.textAlign = 'left';
     context.textBaseline = 'top';
 
-    const topY = Math.max(92, height * 0.155);
+    const titleSize = Math.max(46, Math.min(92, Math.min(width * 0.062, height * 0.112)));
+    const lineHeight = titleSize * 0.94;
+    const subtitleSize = Math.max(13.5, Math.min(16.5, Math.min(width * 0.012, height * 0.024)));
+    const headlineLines = ['Considered', 'Materials.', 'Exceptional', 'Spaces.'];
+    const subtitleLines = [
+      'Premium solutions in sanitary ware,',
+      'tiles, lighting, and glass partitions',
+      'for modern architecture.',
+    ];
+    const ctaGap = 20;
+    const ctaHeight = 48;
+    const contentHeight =
+      18 +
+      headlineLines.length * lineHeight +
+      Math.round(titleSize * 0.38) +
+      subtitleLines.length * subtitleSize * 1.48 +
+      ctaGap +
+      ctaHeight;
+    const topY = isMobile
+      ? Math.max(78, (height - contentHeight) / 2 + 20)
+      : Math.max(92, height * 0.155);
+
     context.font = '500 12px Inter, sans-serif';
     context.fillStyle = 'rgba(248, 245, 239, 0.82)';
     context.fillText('BUILDING MATERIALS SOLUTIONS', anchorX, topY);
@@ -422,11 +444,7 @@ export class HeroSceneRenderer {
     context.lineTo(anchorX + eyebrowWidth + 64, topY + 6);
     context.stroke();
 
-    const titleSize = Math.max(46, Math.min(92, Math.min(width * 0.062, height * 0.112)));
-    const lineHeight = titleSize * 0.94;
     let y = topY + 18;
-    const headlineLines = ['Considered', 'Materials.', 'Exceptional', 'Spaces.'];
-
     headlineLines.forEach((line, index) => {
       if (index >= 2) {
         context.font = `italic 600 ${Math.round(titleSize * 1.04)}px "Playfair Display", Georgia, serif`;
@@ -440,19 +458,14 @@ export class HeroSceneRenderer {
     });
 
     y += Math.round(titleSize * 0.38);
-    const subtitleSize = Math.max(13.5, Math.min(16.5, Math.min(width * 0.012, height * 0.024)));
     context.font = `300 ${subtitleSize}px Inter, sans-serif`;
     context.fillStyle = 'rgba(248, 245, 239, 0.84)';
-    for (const line of [
-      'Premium solutions in sanitary ware,',
-      'tiles, lighting, and glass partitions',
-      'for modern architecture.',
-    ]) {
+    for (const line of subtitleLines) {
       context.fillText(line, anchorX, y);
       y += subtitleSize * 1.48;
     }
 
-    this.options.onCtaPosition(Math.round(y + 20));
+    this.options.onCtaPosition(Math.round(y + ctaGap));
     texture.needsUpdate = true;
   }
 
