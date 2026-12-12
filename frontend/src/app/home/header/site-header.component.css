@@ -2,6 +2,21 @@
   position: relative;
   z-index: 500;
   display: block;
+  --ease-roll: cubic-bezier(0.76, 0, 0.24, 1);
+  --gold-bright: #ffd24c;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  border: 0;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .navbar {
@@ -30,12 +45,12 @@
 .navbar.menu-open {
   padding-block: 14px;
   border-bottom-color: rgba(255, 255, 255, 0.42);
-  background: linear-gradient(105deg, rgba(246, 224, 184, 0.62), rgba(222, 186, 128, 0.42));
+  background: linear-gradient(105deg, rgba(248, 250, 252, 0.36), rgba(224, 231, 237, 0.2));
   box-shadow:
-    0 12px 34px rgba(20, 24, 28, 0.12),
-    inset 0 1px 0 rgba(255, 255, 255, 0.58);
-  backdrop-filter: blur(22px) saturate(165%);
-  -webkit-backdrop-filter: blur(22px) saturate(165%);
+    0 12px 34px rgba(14, 22, 30, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.64);
+  backdrop-filter: blur(22px) saturate(155%);
+  -webkit-backdrop-filter: blur(22px) saturate(155%);
 }
 
 .brand-lockup {
@@ -148,6 +163,37 @@
 
 .nav-link.is-pending::after {
   display: none;
+}
+
+/* Restore the original staggered, dual-layer character roll on navigation hover. */
+.split-roll {
+  display: inline-flex;
+  overflow: hidden;
+  height: 1.25em;
+  line-height: 1.25em;
+}
+
+.split-char {
+  position: relative;
+  display: inline-block;
+  transition: transform 0.48s var(--ease-roll);
+  transition-delay: calc(var(--i) * 18ms);
+}
+
+.split-char > span {
+  display: block;
+}
+
+.split-char > span:last-child {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  color: var(--gold-bright);
+}
+
+.nav-link:hover .split-char,
+.nav-link:focus-visible .split-char {
+  transform: translateY(-100%);
 }
 
 .nav-controls {

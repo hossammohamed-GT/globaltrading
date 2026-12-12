@@ -26,10 +26,28 @@
               [attr.aria-current]="item.current ? 'page' : null"
               (click)="closeMenu()"
             >
-              {{ item.label }}
+              <span class="visually-hidden">{{ item.label }}</span>
+              <span class="split-roll" aria-hidden="true">
+                @for (character of item.label.split(''); track $index) {
+                  <span class="split-char" [style.--i]="$index">
+                    <span>{{ character === ' ' ? '\u00a0' : character }}</span>
+                    <span>{{ character === ' ' ? '\u00a0' : character }}</span>
+                  </span>
+                }
+              </span>
             </a>
           } @else {
-            <span class="nav-link is-pending" aria-disabled="true">{{ item.label }}</span>
+            <span class="nav-link is-pending" aria-disabled="true">
+              <span class="visually-hidden">{{ item.label }}</span>
+              <span class="split-roll" aria-hidden="true">
+                @for (character of item.label.split(''); track $index) {
+                  <span class="split-char" [style.--i]="$index">
+                    <span>{{ character === ' ' ? '\u00a0' : character }}</span>
+                    <span>{{ character === ' ' ? '\u00a0' : character }}</span>
+                  </span>
+                }
+              </span>
+            </span>
           }
         </li>
       }
