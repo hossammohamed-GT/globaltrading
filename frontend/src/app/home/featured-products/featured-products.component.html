@@ -1,0 +1,66 @@
+<section
+  class="featured-products"
+  id="featured-products"
+  data-search-content
+  aria-labelledby="featured-products-title"
+>
+  <div #visualStage class="featured-products__visual">
+    <img
+      class="hex-base-wall"
+      src="/images/sections/featured-products/hexagonal-niche.png"
+      alt="Sculpted architectural niche with premium sanitary ware and a smart mirror"
+      width="1600"
+      height="487"
+      loading="lazy"
+      decoding="async"
+    />
+    <canvas #lightingCanvas class="s2-led-canvas" aria-hidden="true"></canvas>
+
+    <button
+      class="s2-mirror-hotspot"
+      type="button"
+      aria-label="Illuminate the smart mirror"
+      [class.is-lit]="mirrorLit()"
+      [attr.aria-pressed]="mirrorLit()"
+      (pointerenter)="onMirrorPointerEnter($event)"
+      (pointerleave)="onMirrorPointerLeave($event)"
+      (pointerdown)="onMirrorPointerDown($event)"
+      (focus)="onMirrorFocus()"
+      (blur)="onMirrorBlur()"
+    >
+      <img
+        class="s2-mirror-lit-img"
+        src="/images/sections/featured-products/mirror-lit.png"
+        alt=""
+        width="244"
+        height="218"
+        loading="lazy"
+        decoding="async"
+      />
+    </button>
+  </div>
+
+  <div class="s2-editorial-overlay">
+    <p class="s2-eyebrow">FEATURED PRODUCTS</p>
+    <h2 class="s2-heading" id="featured-products-title">Sanitary Ware</h2>
+    <p class="s2-desc">Engineered for performance, designed for modern spaces.</p>
+    <a class="btn-collection" href="#featured-products">
+      <span class="btn-col-label">View Collection</span>
+      <span class="btn-col-circle" aria-hidden="true">
+        <svg
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <line x1="5" y1="12" x2="19" y2="12" />
+          <polyline points="12 5 19 12 12 19" />
+        </svg>
+      </span>
+    </a>
+  </div>
+</section>

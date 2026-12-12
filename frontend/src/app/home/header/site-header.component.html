@@ -1,0 +1,142 @@
+<header class="navbar" [class.scrolled]="scrolled()" [class.menu-open]="menuOpen()">
+  <a class="brand-lockup" href="#hero" (click)="closeMenu()" aria-label="Global Trading home">
+    <img
+      class="brand-emblem"
+      src="/images/brand/global-trading-emblem.png"
+      alt=""
+      width="52"
+      height="40"
+    />
+    <span class="brand-divider" aria-hidden="true"></span>
+    <span class="brand-text">
+      <span class="brand-name">GLOBAL TRADING</span>
+      <span class="brand-sub">UNITED ARAB EMIRATES</span>
+    </span>
+  </a>
+
+  <nav class="main-navigation" aria-label="Main navigation">
+    <ul id="site-navigation-list" class="nav-links" [class.is-open]="menuOpen()">
+      @for (item of navigationItems; track item.label) {
+        <li>
+          @if (item.href) {
+            <a
+              class="nav-link"
+              [class.active]="item.current"
+              [href]="item.href"
+              [attr.aria-current]="item.current ? 'page' : null"
+              (click)="closeMenu()"
+            >
+              {{ item.label }}
+            </a>
+          } @else {
+            <span class="nav-link is-pending" aria-disabled="true">{{ item.label }}</span>
+          }
+        </li>
+      }
+    </ul>
+  </nav>
+
+  <div class="nav-controls">
+    <button
+      class="icon-btn"
+      type="button"
+      aria-label="Search the first two sections"
+      aria-controls="site-search-panel"
+      [attr.aria-expanded]="searchOpen()"
+      (click)="toggleSearch()"
+    >
+      <svg
+        width="15"
+        height="15"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        aria-hidden="true"
+      >
+        <circle cx="11" cy="11" r="7" />
+        <line x1="20" y1="20" x2="16.2" y2="16.2" />
+      </svg>
+    </button>
+    <span class="ctrl-sep" aria-hidden="true"></span>
+    <span class="lang-btn" aria-label="Current language: English">
+      EN
+      <svg
+        width="11"
+        height="11"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        aria-hidden="true"
+      >
+        <polyline points="6 9 12 15 18 9" />
+      </svg>
+    </span>
+    <button
+      class="icon-btn menu-toggle"
+      type="button"
+      aria-label="Toggle navigation menu"
+      [attr.aria-expanded]="menuOpen()"
+      aria-controls="site-navigation-list"
+      (click)="toggleMenu()"
+    >
+      <svg
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        aria-hidden="true"
+      >
+        @if (menuOpen()) {
+          <line x1="6" y1="6" x2="18" y2="18" />
+          <line x1="18" y1="6" x2="6" y2="18" />
+        } @else {
+          <line x1="4" y1="7" x2="20" y2="7" />
+          <line x1="4" y1="12" x2="20" y2="12" />
+          <line x1="4" y1="17" x2="20" y2="17" />
+        }
+      </svg>
+    </button>
+  </div>
+
+  @if (searchOpen()) {
+    <form
+      id="site-search-panel"
+      class="search-panel"
+      role="search"
+      (submit)="searchPage($event, searchInput.value)"
+    >
+      <label class="visually-hidden" for="site-search-input">Search the first two sections</label>
+      <input
+        #searchInput
+        id="site-search-input"
+        type="search"
+        placeholder="Search this page"
+        autocomplete="off"
+        (keydown.escape)="closeSearch()"
+      />
+      <button type="submit" class="search-submit">Search</button>
+      <button type="button" class="search-close" aria-label="Close search" (click)="closeSearch()">
+        <svg
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <line x1="6" y1="6" x2="18" y2="18" />
+          <line x1="18" y1="6" x2="6" y2="18" />
+        </svg>
+      </button>
+      <span class="search-status" aria-live="polite">{{ searchStatus() }}</span>
+    </form>
+  }
+</header>

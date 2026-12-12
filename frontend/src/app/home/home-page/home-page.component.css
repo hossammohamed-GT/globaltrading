@@ -1,0 +1,13 @@
+:host {
+  display: block;
+  min-height: 100%;
+}
+
+.page-stage {
+  position: relative;
+  width: 100%;
+  min-height: 100%;
+  overflow-x: clip;
+  background: #ebe5dd;
+  color: #f8f5ef;
+}
