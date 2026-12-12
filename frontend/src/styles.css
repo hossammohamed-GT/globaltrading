@@ -70,9 +70,10 @@ body {
   user-select: none;
 }
 
+/* Reveal the page above the fading loader; the logo-particle canvas remains above both. */
 .home-screen {
   position: fixed;
-  z-index: 5;
+  z-index: 11;
   inset: 0;
   display: block;
   width: 100%;

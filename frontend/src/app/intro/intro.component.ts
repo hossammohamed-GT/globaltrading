@@ -103,7 +103,7 @@ export class IntroComponent implements AfterViewInit, OnDestroy {
   private readonly homeTransitionScatterStartMs = 140;
   private readonly homeTransitionTotalMs = 1650;
   private readonly transitionSampleWidth = 320;
-  private readonly transitionSampleStep = 3;
+  private readonly transitionSampleStep = 2;
   private homeTransitionFrameId: number | null = null;
   private homeTransitionFinishTimeoutId: number | null = null;
   private homeTransitionStartTime = 0;
@@ -526,7 +526,7 @@ export class IntroComponent implements AfterViewInit, OnDestroy {
     if (this.destroyed || this.homeVisible()) return;
 
     this.completionActive.set(true);
-    this.timelineTimeoutIds.push(this.schedule(() => this.beginHomeTransition(), 400));
+    this.beginHomeTransition();
   }
 
   private beginHomeTransition(): void {
