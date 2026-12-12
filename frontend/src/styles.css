@@ -82,6 +82,8 @@ body {
   overflow-y: auto;
   overscroll-behavior-y: contain;
   -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: #b68a4a rgba(24, 32, 42, 0.12);
   background: #ebe5dd;
   color: #18202a;
   opacity: 0;
@@ -94,6 +96,24 @@ body {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
+}
+
+.home-screen::-webkit-scrollbar {
+  width: 9px;
+}
+
+.home-screen::-webkit-scrollbar-track {
+  background: rgba(24, 32, 42, 0.12);
+}
+
+.home-screen::-webkit-scrollbar-thumb {
+  border: 2px solid rgba(235, 229, 221, 0.88);
+  border-radius: 999px;
+  background: linear-gradient(180deg, #e9cc94 0%, #bd9050 56%, #90652f 100%);
+}
+
+.home-screen::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #f0d8a6 0%, #c79c5a 56%, #a17439 100%);
 }
 
 .home-transition-canvas {
