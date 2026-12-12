@@ -415,7 +415,7 @@ export class IntroComponent implements AfterViewInit, OnDestroy {
 
       context.beginPath();
       context.arc(x, y, spark.size * (1 - eased * 0.45), 0, Math.PI * 2);
-      context.fillStyle = `rgba(255, 224, 145, ${alpha.toFixed(3)})`;
+      context.fillStyle = `rgba(105, 190, 244, ${alpha.toFixed(3)})`;
       context.fill();
     }
   }
@@ -448,13 +448,13 @@ export class IntroComponent implements AfterViewInit, OnDestroy {
       const size = shard.size * fitScale * (1 + inverse * 0.65);
       const glowMix = Math.pow(inverse, 1.5);
       const red = Math.round(
-        shard.red + (255 - shard.red) * glowMix * (shard.sparkTint ? 0.95 : 0.45),
+        shard.red + (114 - shard.red) * glowMix * (shard.sparkTint ? 0.95 : 0.45),
       );
       const green = Math.round(
-        shard.green + (225 - shard.green) * glowMix * (shard.sparkTint ? 0.85 : 0.42),
+        shard.green + (198 - shard.green) * glowMix * (shard.sparkTint ? 0.85 : 0.42),
       );
       const blue = Math.round(
-        shard.blue + (155 - shard.blue) * glowMix * (shard.sparkTint ? 0.65 : 0.38),
+        shard.blue + (250 - shard.blue) * glowMix * (shard.sparkTint ? 0.65 : 0.38),
       );
       const alpha = Math.min(1, shard.alpha * Math.min(1, progress * 2.4));
 
@@ -492,7 +492,7 @@ export class IntroComponent implements AfterViewInit, OnDestroy {
       offsetY + this.sampledHeight * fitScale,
     );
     gradient.addColorStop(0, 'rgba(255, 255, 255, 0)');
-    gradient.addColorStop(0.5, 'rgba(255, 245, 210, 0.88)');
+    gradient.addColorStop(0.5, 'rgba(207, 235, 255, 0.88)');
     gradient.addColorStop(1, 'rgba(255, 255, 255, 0)');
     context.fillStyle = gradient;
     context.fillRect(offsetX, offsetY, this.sampleWidth * fitScale, this.sampledHeight * fitScale);

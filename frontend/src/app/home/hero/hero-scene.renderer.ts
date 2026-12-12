@@ -433,11 +433,11 @@ export class HeroSceneRenderer {
       : Math.max(92, height * 0.155);
 
     context.font = '500 12px Inter, sans-serif';
-    context.fillStyle = 'rgba(248, 245, 239, 0.82)';
+    context.fillStyle = 'rgba(245, 248, 252, 0.82)';
     context.fillText('BUILDING MATERIALS SOLUTIONS', anchorX, topY);
 
     const eyebrowWidth = context.measureText('BUILDING MATERIALS SOLUTIONS').width;
-    context.strokeStyle = 'rgba(227, 194, 147, 0.78)';
+    context.strokeStyle = 'rgba(122, 201, 240, 0.86)';
     context.lineWidth = 1;
     context.beginPath();
     context.moveTo(anchorX + eyebrowWidth + 14, topY + 6);
@@ -448,7 +448,7 @@ export class HeroSceneRenderer {
     headlineLines.forEach((line, index) => {
       if (index >= 2) {
         context.font = `italic 600 ${Math.round(titleSize * 1.04)}px "Playfair Display", Georgia, serif`;
-        context.fillStyle = '#ebd0a2';
+        context.fillStyle = '#9bd7f3';
       } else {
         context.font = `700 ${Math.round(titleSize * 0.94)}px "Plus Jakarta Sans", Inter, sans-serif`;
         context.fillStyle = '#ffffff';
@@ -459,7 +459,7 @@ export class HeroSceneRenderer {
 
     y += Math.round(titleSize * 0.38);
     context.font = `300 ${subtitleSize}px Inter, sans-serif`;
-    context.fillStyle = 'rgba(248, 245, 239, 0.84)';
+    context.fillStyle = 'rgba(245, 248, 252, 0.84)';
     for (const line of subtitleLines) {
       context.fillText(line, anchorX, y);
       y += subtitleSize * 1.48;

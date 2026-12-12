@@ -84,7 +84,7 @@ export const heroFragmentShader = `
       prismPhase + vUv.x * 14.0 + time * 1.4 + vec3(0.0, 2.094, 4.188)
     );
     float iridescenceAmount = clamp(waterHighlight * 0.22, 0.0, 0.22);
-    bgColor += mix(vec3(0.98, 0.91, 0.76), rainbow, 0.36) * iridescenceAmount;
+    bgColor += mix(vec3(0.72, 0.87, 1.0), rainbow, 0.28) * iridescenceAmount;
 
     float vignetteLeft = smoothstep(0.64, 0.04, vUv.x);
     float vignetteTop = smoothstep(0.78, 1.0, vUv.y);
@@ -122,8 +122,8 @@ export const heroFragmentShader = `
     float causticOne = 0.5 + 0.5 * sin(vUv.x * 15.0 - vUv.y * 9.0 + time * 1.9 + fluidGlow * 5.2);
     float causticTwo = 0.5 + 0.5 * cos(vUv.x * 10.0 + vUv.y * 13.0 - time * 1.4);
     vec3 pearlIridescence = mix(
-      vec3(0.96, 0.85, 0.66),
-      mix(vec3(0.84, 0.92, 1.0), vec3(1.0, 0.97, 0.90), causticTwo),
+      vec3(0.62, 0.78, 0.98),
+      mix(vec3(0.78, 0.9, 1.0), vec3(0.93, 0.98, 1.0), causticTwo),
       causticOne
     );
 

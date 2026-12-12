@@ -3,7 +3,6 @@
   z-index: 500;
   display: block;
   --ease-roll: cubic-bezier(0.76, 0, 0.24, 1);
-  --gold-bright: #ffd24c;
 }
 
 .visually-hidden {
@@ -31,7 +30,7 @@
   gap: 24px;
   padding: 22px clamp(22px, 4.5vw, 60px) 30px;
   background: transparent;
-  color: #f8f5ef;
+  color: var(--text-cool);
   transition:
     background 0.45s cubic-bezier(0.19, 1, 0.22, 1),
     padding 0.45s cubic-bezier(0.19, 1, 0.22, 1),
@@ -42,10 +41,10 @@
 .navbar.scrolled,
 .navbar.menu-open {
   padding-block: 14px;
-  background: linear-gradient(105deg, rgba(248, 250, 252, 0.18), rgba(224, 231, 237, 0.1));
-  box-shadow: 0 10px 30px rgba(14, 22, 30, 0.08);
-  backdrop-filter: blur(12px) saturate(140%);
-  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  background: linear-gradient(105deg, rgba(248, 250, 252, 0.12), rgba(224, 231, 237, 0.06));
+  box-shadow: 0 10px 30px rgba(14, 22, 30, 0.06);
+  backdrop-filter: blur(8px) saturate(130%);
+  -webkit-backdrop-filter: blur(8px) saturate(130%);
 }
 
 .brand-lockup {
@@ -53,7 +52,7 @@
   flex: 0 0 auto;
   align-items: center;
   gap: 14px;
-  color: #f8f5ef;
+  color: var(--text-cool);
   text-decoration: none;
 }
 
@@ -91,7 +90,7 @@
 
 .brand-sub {
   margin-top: 2px;
-  color: rgba(227, 194, 147, 0.82);
+  color: var(--brand-sky);
   font-size: 8.5px;
   letter-spacing: 0.28em;
   white-space: nowrap;
@@ -116,7 +115,7 @@
   align-items: center;
   gap: 4px;
   padding: 5px 2px;
-  color: rgba(248, 245, 239, 0.84);
+  color: rgba(245, 248, 252, 0.84);
   cursor: pointer;
   font-size: 13.5px;
   font-weight: 400;
@@ -131,7 +130,7 @@
   bottom: -2px;
   left: 0;
   height: 1.5px;
-  background: #e3c293;
+  background: var(--brand-sky-bright);
   content: '';
   transform: scaleX(0);
   transform-origin: right center;
@@ -152,7 +151,7 @@
 }
 
 .nav-link.is-pending {
-  color: rgba(248, 245, 239, 0.46);
+  color: rgba(245, 248, 252, 0.46);
   cursor: default;
 }
 
@@ -183,7 +182,7 @@
   position: absolute;
   top: 100%;
   left: 0;
-  color: var(--gold-bright);
+  color: var(--brand-sky-bright);
 }
 
 .nav-link:hover .split-char,
@@ -219,15 +218,15 @@
 
 .icon-btn:hover,
 .icon-btn:focus-visible {
-  border-color: #e3c293;
-  background: rgba(227, 194, 147, 0.22);
+  border-color: var(--brand-sky-bright);
+  background: rgba(79, 166, 216, 0.22);
   transform: scale(1.08);
 }
 
 .icon-btn:focus-visible,
 .nav-link:focus-visible,
 .lang-btn:focus-visible {
-  outline: 2px solid #ffd24c;
+  outline: 2px solid var(--brand-sky-bright);
   outline-offset: 4px;
 }
 
@@ -260,7 +259,7 @@
 
 .navbar.scrolled .brand-sub,
 .navbar.menu-open .brand-sub {
-  color: #80602f;
+  color: var(--brand-blue-deep);
 }
 
 .navbar.scrolled .brand-divider,
@@ -285,7 +284,7 @@
 }
 
 .navbar.scrolled .nav-links:not(.is-open) .nav-link::after {
-  background: #9b7138;
+  background: var(--brand-blue);
 }
 
 .navbar.scrolled .icon-btn,
@@ -296,8 +295,8 @@
 
 .navbar.scrolled .icon-btn:hover,
 .navbar.menu-open .icon-btn:hover {
-  border-color: rgba(129, 94, 44, 0.46);
-  background: rgba(255, 255, 255, 0.5);
+  border-color: rgba(40, 112, 168, 0.46);
+  background: rgba(199, 231, 249, 0.42);
 }
 
 .brand-name,
@@ -325,7 +324,7 @@
   padding: 10px;
   border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 12px;
-  background: rgba(11, 17, 23, 0.94);
+  background: rgba(7, 22, 40, 0.95);
   box-shadow: 0 16px 48px rgba(0, 0, 0, 0.35);
   backdrop-filter: blur(18px);
 }
@@ -337,12 +336,12 @@
   border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 7px;
   background: rgba(255, 255, 255, 0.06);
-  color: #f8f5ef;
+  color: var(--text-cool);
   font: inherit;
 }
 
 .search-panel input::placeholder {
-  color: rgba(248, 245, 239, 0.54);
+  color: rgba(245, 248, 252, 0.54);
 }
 
 .search-submit,
@@ -351,10 +350,10 @@
   height: 38px;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgba(227, 194, 147, 0.45);
+  border: 1px solid rgba(79, 166, 216, 0.52);
   border-radius: 7px;
-  background: rgba(227, 194, 147, 0.12);
-  color: #f8f5ef;
+  background: rgba(79, 166, 216, 0.18);
+  color: var(--text-cool);
   cursor: pointer;
 }
 
@@ -372,7 +371,7 @@
 .search-status {
   grid-column: 1 / -1;
   min-height: 1em;
-  color: #e3c293;
+  color: var(--brand-sky-bright);
   font-size: 12px;
 }
 

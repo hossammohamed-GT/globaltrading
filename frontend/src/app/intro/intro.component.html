@@ -3,7 +3,7 @@
   <div class="scene-bg" aria-hidden="true">
     <img src="/images/intro/backgroundentro.webp" alt="" fetchpriority="high" decoding="async" />
   </div>
-  <div class="scene-gold-atmosphere" aria-hidden="true"></div>
+  <div class="scene-blue-atmosphere" aria-hidden="true"></div>
   <div class="scene-vignette" aria-hidden="true"></div>
 
   <!-- Geometric Glass Architecture Stage -->
@@ -16,7 +16,7 @@
     aria-label="Global Trading Loading Screen"
   >
     <div class="glass-architecture">
-      <!-- Studio Floor Contact Shadow & Golden Caustic Reflection -->
+      <!-- Studio Floor Contact Shadow & Blue Caustic Reflection -->
       <div class="floor-shadow" aria-hidden="true"></div>
       <div class="floor-reflection" aria-hidden="true"></div>
 
@@ -32,13 +32,13 @@
             <stop offset="45%" stop-color="#b8cee8" stop-opacity="0.34" />
             <stop offset="100%" stop-color="#ffffff" stop-opacity="0.08" />
           </linearGradient>
-          <linearGradient id="goldEdgeAccent" x1="0%" y1="100%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#f29d35" stop-opacity="0" />
-            <stop offset="30%" stop-color="#f7aa3e" stop-opacity="0.72" />
-            <stop offset="65%" stop-color="#ffe59e" stop-opacity="0.96" />
-            <stop offset="100%" stop-color="#f29d35" stop-opacity="0" />
+          <linearGradient id="blueEdgeAccent" x1="0%" y1="100%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#0b4185" stop-opacity="0" />
+            <stop offset="30%" stop-color="#2870a8" stop-opacity="0.72" />
+            <stop offset="65%" stop-color="#b7e4fc" stop-opacity="0.96" />
+            <stop offset="100%" stop-color="#0b4185" stop-opacity="0" />
           </linearGradient>
-          <filter id="goldMicroGlow" x="-40%" y="-40%" width="180%" height="180%">
+          <filter id="blueMicroGlow" x="-40%" y="-40%" width="180%" height="180%">
             <feGaussianBlur stdDeviation="3.4" result="b" />
             <feMerge>
               <feMergeNode in="b" />
@@ -62,10 +62,10 @@
         <path
           d="M 96 422 A 308 178 -21 0 0 364 472"
           fill="none"
-          stroke="url(#goldEdgeAccent)"
+          stroke="url(#blueEdgeAccent)"
           stroke-width="2.4"
           stroke-linecap="round"
-          filter="url(#goldMicroGlow)"
+          filter="url(#blueMicroGlow)"
         />
 
         <!-- Counter-Angled Architectural Elliptical Rib -->
@@ -83,10 +83,10 @@
         <path
           d="M 488 156 A 284 148 14 0 1 628 312"
           fill="none"
-          stroke="url(#goldEdgeAccent)"
+          stroke="url(#blueEdgeAccent)"
           stroke-width="2.2"
           stroke-linecap="round"
-          filter="url(#goldMicroGlow)"
+          filter="url(#blueMicroGlow)"
         />
 
         <!-- Angular Structural Glass Monolith Outline (Back Layer) -->
@@ -120,14 +120,14 @@
           y1="478"
           x2="178"
           y2="538"
-          stroke="rgba(255, 206, 108, 0.65)"
+          stroke="rgba(85, 176, 231, 0.65)"
           stroke-width="1.5"
-          filter="url(#goldMicroGlow)"
+          filter="url(#blueMicroGlow)"
         />
 
         <!-- Precision Intersection Nodes -->
-        <circle cx="112" cy="478" r="2.6" fill="#ffd672" filter="url(#goldMicroGlow)" />
-        <circle cx="586" cy="202" r="2.2" fill="#ffd672" filter="url(#goldMicroGlow)" />
+        <circle cx="112" cy="478" r="2.6" fill="#5ab5e5" filter="url(#blueMicroGlow)" />
+        <circle cx="586" cy="202" r="2.2" fill="#5ab5e5" filter="url(#blueMicroGlow)" />
         <circle cx="220" cy="96" r="2.0" fill="#d8ecff" opacity="0.82" />
       </svg>
 
@@ -140,7 +140,7 @@
           <linearGradient id="fgEdgeHighlight" x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stop-color="#ffffff" stop-opacity="0.78" />
             <stop offset="50%" stop-color="#c4daf5" stop-opacity="0.30" />
-            <stop offset="100%" stop-color="#ffd672" stop-opacity="0.76" />
+            <stop offset="100%" stop-color="#5ab5e5" stop-opacity="0.76" />
           </linearGradient>
         </defs>
         <polyline
@@ -153,18 +153,18 @@
         <polyline
           points="62,482 146,544 192,492"
           fill="none"
-          stroke="#ffd672"
+          stroke="#5ab5e5"
           stroke-width="1.8"
           stroke-linecap="round"
           opacity="0.86"
-          filter="url(#goldMicroGlow)"
+          filter="url(#blueMicroGlow)"
         />
         <line
           x1="158"
           y1="68"
           x2="196"
           y2="68"
-          stroke="rgba(255, 214, 114, 0.72)"
+          stroke="rgba(79, 166, 216, 0.72)"
           stroke-width="1.4"
         />
         <line
@@ -189,14 +189,14 @@
             <linearGradient id="coreEdgeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stop-color="#e8f3ff" stop-opacity="0.58" />
               <stop offset="35%" stop-color="#9cb4d4" stop-opacity="0.24" />
-              <stop offset="70%" stop-color="#ffd672" stop-opacity="0.48" />
+              <stop offset="70%" stop-color="#5ab5e5" stop-opacity="0.48" />
               <stop offset="100%" stop-color="#e2eeff" stop-opacity="0.44" />
             </linearGradient>
             <linearGradient id="neonFrameGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#f29d35" />
-              <stop offset="45%" stop-color="#ffd970" />
+              <stop offset="0%" stop-color="#0b4185" />
+              <stop offset="45%" stop-color="#7ac9f0" />
               <stop offset="78%" stop-color="#ffffff" />
-              <stop offset="100%" stop-color="#ffca58" />
+              <stop offset="100%" stop-color="#2870a8" />
             </linearGradient>
             <filter id="neonFrameBloom" x="-25%" y="-25%" width="150%" height="150%">
               <feGaussianBlur stdDeviation="1.8" result="b1" />

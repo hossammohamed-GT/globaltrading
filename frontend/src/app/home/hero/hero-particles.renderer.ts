@@ -217,7 +217,7 @@ export class HeroParticlesRenderer {
         0,
         Math.PI * 2,
       );
-      context.fillStyle = `rgba(255, 224, 150, ${particle.opacity.toFixed(3)})`;
+      context.fillStyle = `rgba(112, 196, 246, ${particle.opacity.toFixed(3)})`;
       context.fill();
     }
   }

@@ -1,3 +1,17 @@
+:root {
+  --brand-blue: #00367f;
+  --brand-blue-deep: #0b4185;
+  --brand-blue-mid: #2870a8;
+  --brand-sky: #4fa6d8;
+  --brand-sky-bright: #7ac9f0;
+  --brand-ice: #c8e7f7;
+  --surface-cool: #e9eff6;
+  --surface-dark: #071522;
+  --ink-dark: #18202a;
+  --ink-muted: #4c5a6b;
+  --text-cool: #f5f8fc;
+}
+
 @font-face {
   font-family: 'Montserrat Variable';
   font-style: normal;
@@ -57,7 +71,7 @@ app-root {
 
 html,
 body {
-  background: #000;
+  background: var(--surface-dark);
   color: #f4f5f8;
   font-family:
     'Montserrat Variable',
@@ -83,9 +97,9 @@ body {
   overscroll-behavior-y: contain;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: thin;
-  scrollbar-color: #b68a4a rgba(24, 32, 42, 0.12);
-  background: #ebe5dd;
-  color: #18202a;
+  scrollbar-color: var(--brand-blue-mid) rgba(24, 54, 86, 0.12);
+  background: var(--surface-cool);
+  color: var(--ink-dark);
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
@@ -103,17 +117,17 @@ body {
 }
 
 .home-screen::-webkit-scrollbar-track {
-  background: rgba(24, 32, 42, 0.12);
+  background: rgba(24, 54, 86, 0.12);
 }
 
 .home-screen::-webkit-scrollbar-thumb {
-  border: 2px solid rgba(235, 229, 221, 0.88);
+  border: 2px solid rgba(233, 239, 246, 0.9);
   border-radius: 999px;
-  background: linear-gradient(180deg, #e9cc94 0%, #bd9050 56%, #90652f 100%);
+  background: linear-gradient(180deg, #74c6ec 0%, #2870a8 56%, #00367f 100%);
 }
 
 .home-screen::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, #f0d8a6 0%, #c79c5a 56%, #a17439 100%);
+  background: linear-gradient(180deg, #9cdbf6 0%, #3f91c4 56%, #0b4185 100%);
 }
 
 .home-transition-canvas {

@@ -305,14 +305,14 @@ export class FeaturedProductsLightingRenderer {
         context.beginPath();
         context.moveTo(startX, startY);
         context.lineTo(endX, endY);
-        context.strokeStyle = `rgba(255, 206, 128, ${(ambient * 0.45 + proximity * 0.24).toFixed(3)})`;
+        context.strokeStyle = `rgba(38, 123, 202, ${(ambient * 0.45 + proximity * 0.24).toFixed(3)})`;
         context.lineWidth = (7 + proximity * 16) * scaleX;
         context.stroke();
 
         context.beginPath();
         context.moveTo(startX, startY);
         context.lineTo(endX, endY);
-        context.strokeStyle = `rgba(255, 224, 158, ${(ambient * 0.8 + proximity * 0.48).toFixed(3)})`;
+        context.strokeStyle = `rgba(111, 191, 240, ${(ambient * 0.8 + proximity * 0.48).toFixed(3)})`;
         context.lineWidth = (2.2 + proximity * 4.5) * scaleX;
         context.stroke();
       }
@@ -321,7 +321,7 @@ export class FeaturedProductsLightingRenderer {
         context.beginPath();
         context.moveTo(startX, startY);
         context.lineTo(endX, endY);
-        context.strokeStyle = `rgba(255, 248, 230, ${(proximity * 0.72).toFixed(3)})`;
+        context.strokeStyle = `rgba(222, 243, 255, ${(proximity * 0.72).toFixed(3)})`;
         context.lineWidth = (1.1 + proximity * 1.4) * scaleX;
         context.stroke();
       }
@@ -343,9 +343,9 @@ export class FeaturedProductsLightingRenderer {
     const centerY = this.smoothY * scaleY;
     const radius = 145 * scaleX;
     const gradient = context.createRadialGradient(centerX, centerY, 4, centerX, centerY, radius);
-    gradient.addColorStop(0, `rgba(255, 232, 178, ${(0.2 * spill).toFixed(3)})`);
-    gradient.addColorStop(0.5, `rgba(255, 204, 118, ${(0.08 * spill).toFixed(3)})`);
-    gradient.addColorStop(1, 'rgba(255, 204, 118, 0)');
+    gradient.addColorStop(0, `rgba(134, 204, 247, ${(0.2 * spill).toFixed(3)})`);
+    gradient.addColorStop(0.5, `rgba(48, 131, 205, ${(0.08 * spill).toFixed(3)})`);
+    gradient.addColorStop(1, 'rgba(48, 131, 205, 0)');
     context.fillStyle = gradient;
     context.beginPath();
     context.arc(centerX, centerY, radius, 0, Math.PI * 2);

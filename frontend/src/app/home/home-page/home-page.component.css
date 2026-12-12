@@ -8,6 +8,6 @@
   width: 100%;
   min-height: 100%;
   overflow-x: clip;
-  background: #ebe5dd;
-  color: #f8f5ef;
+  background: var(--surface-cool);
+  color: var(--ink-dark);
 }
