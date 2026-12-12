@@ -1,7 +1,9 @@
+/* Keep the overlapping decorative panel click-through; controls opt back in below. */
 :host {
   position: relative;
   z-index: 16;
   display: block;
+  pointer-events: none;
 }
 
 .featured-products {
@@ -9,7 +11,7 @@
   z-index: 16;
   width: 100%;
   aspect-ratio: 1600 / 487;
-  margin-top: -11.875vw;
+  margin-top: max(-190px, -11.875vw);
   overflow: hidden;
   pointer-events: none;
 }
@@ -265,7 +267,7 @@
     display: flex;
     aspect-ratio: auto;
     flex-direction: column;
-    margin-top: -clamp(32px, 7vw, 64px);
+    margin-top: calc(-1 * clamp(32px, 7vw, 64px));
     overflow: visible;
     background: #ebe5dd;
   }

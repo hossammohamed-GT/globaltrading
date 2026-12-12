@@ -40,6 +40,8 @@ const MAX_WATER_RIPPLES = 14;
 
 export class HeroSceneRenderer {
   private readonly options: HeroSceneOptions;
+  private readonly scrollContainer: HTMLElement | null;
+  private cachedBounds: DOMRect;
   private readonly trail = Array.from(
     { length: MAX_TRAIL_POINTS },
     () => new Vector4(-10, -10, 0, 0),
@@ -76,6 +78,8 @@ export class HeroSceneRenderer {
 
   constructor(options: HeroSceneOptions) {
     this.options = options;
+    this.cachedBounds = options.heroElement.getBoundingClientRect();
+    this.scrollContainer = options.heroElement.closest<HTMLElement>('.home-screen');
   }
 
   start(): void {
@@ -151,15 +155,11 @@ export class HeroSceneRenderer {
     }
 
     window.addEventListener('resize', this.handleResize, { passive: true });
-    this.options.heroElement.addEventListener('pointermove', this.handlePointerMove, {
-      passive: true,
-    });
-    this.options.heroElement.addEventListener('pointerdown', this.handlePointerDown, {
-      passive: true,
-    });
-    this.options.heroElement.addEventListener('pointerleave', this.handlePointerLeave, {
-      passive: true,
-    });
+    this.scrollContainer?.addEventListener('scroll', this.updateBounds, { passive: true });
+    window.addEventListener('scroll', this.updateBounds, { passive: true });
+    window.addEventListener('pointermove', this.handlePointerMove, { passive: true });
+    window.addEventListener('pointerdown', this.handlePointerDown, { passive: true });
+    window.addEventListener('blur', this.handlePointerLeave);
     this.options.sourceImage.addEventListener('load', this.handleImageLoad);
     this.options.sourceImage.addEventListener('error', this.handleImageError);
 
@@ -193,9 +193,11 @@ export class HeroSceneRenderer {
     this.intersectionObserver = null;
 
     window.removeEventListener('resize', this.handleResize);
-    this.options.heroElement.removeEventListener('pointermove', this.handlePointerMove);
-    this.options.heroElement.removeEventListener('pointerdown', this.handlePointerDown);
-    this.options.heroElement.removeEventListener('pointerleave', this.handlePointerLeave);
+    this.scrollContainer?.removeEventListener('scroll', this.updateBounds);
+    window.removeEventListener('scroll', this.updateBounds);
+    window.removeEventListener('pointermove', this.handlePointerMove);
+    window.removeEventListener('pointerdown', this.handlePointerDown);
+    window.removeEventListener('blur', this.handlePointerLeave);
     this.options.sourceImage.removeEventListener('load', this.handleImageLoad);
     this.options.sourceImage.removeEventListener('error', this.handleImageError);
 
@@ -225,6 +227,7 @@ export class HeroSceneRenderer {
     renderer.setPixelRatio(this.getPixelRatio());
     renderer.setSize(width, height, false);
     uniforms.uRes.value.set(width, height);
+    this.updateBounds();
     this.paintHeroText();
     this.renderFrame(0);
   };
@@ -245,11 +248,25 @@ export class HeroSceneRenderer {
     this.options.onReady(false);
   };
 
+  private readonly updateBounds = (): void => {
+    this.cachedBounds = this.options.heroElement.getBoundingClientRect();
+  };
+
   private readonly handlePointerMove = (event: PointerEvent): void => {
     if (this.prefersReducedMotion) return;
 
-    const bounds = this.options.heroElement.getBoundingClientRect();
-    if (bounds.width === 0 || bounds.height === 0) return;
+    const bounds = this.cachedBounds;
+    if (
+      bounds.width === 0 ||
+      bounds.height === 0 ||
+      event.clientX < bounds.left ||
+      event.clientX > bounds.right ||
+      event.clientY < bounds.top ||
+      event.clientY > bounds.bottom
+    ) {
+      this.mousePosition.set(0.5, 0.5);
+      return;
+    }
 
     const x = (event.clientX - bounds.left) / bounds.width;
     const y = 1 - (event.clientY - bounds.top) / bounds.height;
@@ -269,8 +286,17 @@ export class HeroSceneRenderer {
   private readonly handlePointerDown = (event: PointerEvent): void => {
     if (this.prefersReducedMotion) return;
 
-    const bounds = this.options.heroElement.getBoundingClientRect();
-    if (bounds.width === 0 || bounds.height === 0) return;
+    const bounds = this.cachedBounds;
+    if (
+      bounds.width === 0 ||
+      bounds.height === 0 ||
+      event.clientX < bounds.left ||
+      event.clientX > bounds.right ||
+      event.clientY < bounds.top ||
+      event.clientY > bounds.bottom
+    ) {
+      return;
+    }
 
     const x = this.clamp((event.clientX - bounds.left) / bounds.width, 0, 1);
     const y = this.clamp(1 - (event.clientY - bounds.top) / bounds.height, 0, 1);

@@ -10,6 +10,8 @@ interface DustParticle {
 export class HeroParticlesRenderer {
   private readonly heroElement: HTMLElement;
   private readonly canvas: HTMLCanvasElement;
+  private readonly scrollContainer: HTMLElement | null;
+  private cachedBounds: DOMRect;
   private readonly context: CanvasRenderingContext2D | null;
   private readonly particles: DustParticle[] = [];
   private readonly prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -25,6 +27,9 @@ export class HeroParticlesRenderer {
   private pixelRatio = 1;
   private pointerX = 0;
   private pointerY = 0;
+  private pointerClientX = -10000;
+  private pointerClientY = -10000;
+  private pointerTracked = false;
   private smoothPointerX = 0;
   private smoothPointerY = 0;
   private destroyed = false;
@@ -33,6 +38,8 @@ export class HeroParticlesRenderer {
     this.heroElement = heroElement;
     this.canvas = canvas;
     this.context = canvas.getContext('2d');
+    this.cachedBounds = heroElement.getBoundingClientRect();
+    this.scrollContainer = heroElement.closest<HTMLElement>('.home-screen');
   }
 
   start(): void {
@@ -53,7 +60,10 @@ export class HeroParticlesRenderer {
     }
 
     window.addEventListener('resize', this.resize, { passive: true });
-    this.heroElement.addEventListener('pointermove', this.onPointerMove, { passive: true });
+    this.scrollContainer?.addEventListener('scroll', this.updateBounds, { passive: true });
+    window.addEventListener('scroll', this.updateBounds, { passive: true });
+    window.addEventListener('pointermove', this.onPointerMove, { passive: true });
+    window.addEventListener('blur', this.resetPointer);
     this.resize();
 
     for (let index = 0; index < 36; index += 1) {
@@ -83,7 +93,10 @@ export class HeroParticlesRenderer {
     this.resizeObserver = null;
     this.intersectionObserver = null;
     window.removeEventListener('resize', this.resize);
-    this.heroElement.removeEventListener('pointermove', this.onPointerMove);
+    this.scrollContainer?.removeEventListener('scroll', this.updateBounds);
+    window.removeEventListener('scroll', this.updateBounds);
+    window.removeEventListener('pointermove', this.onPointerMove);
+    window.removeEventListener('blur', this.resetPointer);
     this.context?.clearRect(0, 0, this.width, this.height);
   }
 
@@ -98,15 +111,46 @@ export class HeroParticlesRenderer {
     this.canvas.width = Math.round(this.width * this.pixelRatio);
     this.canvas.height = Math.round(this.height * this.pixelRatio);
     context.setTransform(this.pixelRatio, 0, 0, this.pixelRatio, 0, 0);
+    this.updateBounds();
     if (this.prefersReducedMotion) this.renderFrame();
   };
 
-  private readonly onPointerMove = (event: PointerEvent): void => {
-    const bounds = this.heroElement.getBoundingClientRect();
-    if (bounds.width === 0 || bounds.height === 0) return;
+  private readonly updateBounds = (): void => {
+    this.cachedBounds = this.heroElement.getBoundingClientRect();
+    if (this.pointerTracked) this.updatePointerTarget();
+  };
 
-    this.pointerX = ((event.clientX - bounds.left) / bounds.width - 0.5) * 65;
-    this.pointerY = ((event.clientY - bounds.top) / bounds.height - 0.5) * 42;
+  private readonly onPointerMove = (event: PointerEvent): void => {
+    this.pointerClientX = event.clientX;
+    this.pointerClientY = event.clientY;
+    this.pointerTracked = true;
+    this.updatePointerTarget();
+  };
+
+  private readonly updatePointerTarget = (): void => {
+    const bounds = this.cachedBounds;
+    if (
+      bounds.width === 0 ||
+      bounds.height === 0 ||
+      this.pointerClientX < bounds.left ||
+      this.pointerClientX > bounds.right ||
+      this.pointerClientY < bounds.top ||
+      this.pointerClientY > bounds.bottom
+    ) {
+      this.pointerX = 0;
+      this.pointerY = 0;
+    } else {
+      this.pointerX = ((this.pointerClientX - bounds.left) / bounds.width - 0.5) * 65;
+      this.pointerY = ((this.pointerClientY - bounds.top) / bounds.height - 0.5) * 42;
+    }
+
+    if (this.prefersReducedMotion) this.renderFrame();
+  };
+
+  private readonly resetPointer = (): void => {
+    this.pointerTracked = false;
+    this.pointerX = 0;
+    this.pointerY = 0;
     if (this.prefersReducedMotion) this.renderFrame();
   };
 

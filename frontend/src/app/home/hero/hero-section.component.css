@@ -56,7 +56,7 @@
 
 .btn-explore {
   position: absolute;
-  top: 72%;
+  top: min(72%, calc(100% - clamp(0px, 11.875vw, 190px) - 56px));
   left: clamp(28px, 6.2vw, 92px);
   display: inline-flex;
   min-height: 48px;
