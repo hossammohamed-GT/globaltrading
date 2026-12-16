@@ -1,0 +1,245 @@
+<section class="collections-stage" id="collections-stage" aria-labelledby="collections-heading">
+  <div #stage class="s3-monolith-canvas-stage" [class.is-cursor-visible]="cursorVisible()">
+    <img
+      class="s3-monolith-bg"
+      src="/images/sections/collections/gt_s3_monoliths_v2.jpg"
+      alt=""
+      aria-hidden="true"
+      loading="lazy"
+      decoding="async"
+      width="1600"
+      height="900"
+    />
+    <canvas #effectsCanvas class="s3-fx-canvas" aria-hidden="true"></canvas>
+
+    @for (collection of collections; track collection.theme; let index = $index) {
+      <div
+        class="s3-mono-hover-zone"
+        [class.s3-zone-tiles]="collection.theme === 'tiles'"
+        [class.s3-zone-glass]="collection.theme === 'glass'"
+        [class.s3-zone-light]="collection.theme === 'light'"
+        [class.s3-zone-steel]="collection.theme === 'steel'"
+        [attr.data-collection-index]="index"
+        aria-hidden="true"
+        (pointerenter)="onCollectionEnter(index, collection.theme, $event)"
+        (pointerleave)="onCollectionLeave(index, $event)"
+      ></div>
+    }
+
+    <header class="s3-mono-header">
+      <div class="s3-mono-title-wrap">
+        <p class="s3-eyebrow">03 / OUR PRODUCT COLLECTIONS</p>
+        <h2 class="s3-title" id="collections-heading">Architectural <em>Collections</em></h2>
+      </div>
+      <div class="s3-mono-desc-wrap">
+        <p class="s3-header-desc">
+          Explore our curated collections of premium building materials and solutions, designed to
+          meet the highest standards of modern architecture.
+        </p>
+      </div>
+    </header>
+
+    @for (collection of collections; track collection.theme; let index = $index) {
+      <article
+        class="s3-mono-slot"
+        [class.s3-slot-tiles]="collection.theme === 'tiles'"
+        [class.s3-slot-glass]="collection.theme === 'glass'"
+        [class.s3-slot-light]="collection.theme === 'light'"
+        [class.s3-slot-steel]="collection.theme === 'steel'"
+        [class.is-active]="activeCollectionIndex() === index"
+        [attr.data-collection-index]="index"
+        [attr.data-theme]="collection.theme"
+        (pointerenter)="onCollectionEnter(index, collection.theme, $event)"
+        (pointerleave)="onCollectionLeave(index, $event)"
+      >
+        <span class="s3-slot-icon" aria-hidden="true">
+          @switch (collection.theme) {
+            @case ('tiles') {
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <polygon points="12 2 2 7 12 12 22 7 12 2" />
+                <polyline points="2 12 12 17 22 12" />
+                <polyline points="2 17 12 22 22 17" />
+              </svg>
+            }
+            @case ('glass') {
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <line x1="12" y1="3" x2="12" y2="21" />
+                <line x1="7.5" y1="9" x2="9.5" y2="7" />
+                <line x1="15.5" y1="15" x2="17.5" y2="13" />
+              </svg>
+            }
+            @case ('light') {
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M9 18h6" />
+                <path d="M10 22h4" />
+                <path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z" />
+              </svg>
+            }
+            @case ('steel') {
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="7" cy="17" r="3" />
+                <circle cx="17" cy="7" r="3" />
+                <line x1="9.2" y1="14.8" x2="14.8" y2="9.2" />
+                <circle cx="15" cy="16" r="2.5" />
+              </svg>
+            }
+          }
+        </span>
+
+        <h3 class="s3-slot-heading">
+          @for (line of collection.headingLines; track $index) {
+            <span>{{ line }}</span>
+          }
+        </h3>
+        <p class="s3-slot-desc">{{ collection.description }}</p>
+
+        <div
+          class="s3-carousel-wrap"
+          role="group"
+          [attr.aria-label]="collection.headingLines.join(' ') + ' products'"
+        >
+          <button
+            type="button"
+            class="s3-car-arrow"
+            [attr.aria-label]="
+              'Scroll ' + collection.headingLines.join(' ').toLowerCase() + ' products left'
+            "
+            (click)="scrollProducts($event, -1)"
+          >
+            <svg
+              width="11"
+              height="11"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              aria-hidden="true"
+            >
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
+          </button>
+          <div class="s3-car-track" role="list">
+            @for (product of collection.products; track product.title) {
+              <div class="s3-mini-prod" role="listitem" [title]="product.title">
+                <div class="s3-mini-box">
+                  <img
+                    [src]="product.image"
+                    [alt]="product.alt"
+                    [style.filter]="product.filter ?? null"
+                    [style.transform]="product.transform ?? null"
+                    loading="lazy"
+                    decoding="async"
+                    width="160"
+                    height="160"
+                  />
+                </div>
+              </div>
+            }
+          </div>
+          <button
+            type="button"
+            class="s3-car-arrow"
+            [attr.aria-label]="
+              'Scroll ' + collection.headingLines.join(' ').toLowerCase() + ' products right'
+            "
+            (click)="scrollProducts($event, 1)"
+          >
+            <svg
+              width="11"
+              height="11"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              aria-hidden="true"
+            >
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
+          </button>
+        </div>
+
+        <a
+          class="s3-sculpt-btn"
+          [class.s3-sculpt-tiles]="collection.theme === 'tiles'"
+          [class.s3-sculpt-glass]="collection.theme === 'glass'"
+          [class.s3-sculpt-light]="collection.theme === 'light'"
+          [class.s3-sculpt-steel]="collection.theme === 'steel'"
+          href="#collections-stage"
+          [attr.aria-label]="collection.ctaLabel"
+        >
+          <img [src]="collection.buttonImage" alt="" loading="lazy" decoding="async" />
+          <span class="s3-sculpt-label">
+            <span>{{ collection.ctaLabel }}</span>
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg>
+          </span>
+        </a>
+      </article>
+    }
+
+    <div
+      #cursorRing
+      class="cursor-ring"
+      [class.is-visible]="cursorVisible()"
+      [class.is-hover]="
+        cursorVisible() && (activeCollectionIndex() === null || cursorOverControl())
+      "
+      [class.is-card-hover]="
+        cursorVisible() && activeCollectionIndex() !== null && !cursorOverControl()
+      "
+      [attr.data-theme]="cursorOverControl() ? null : activeCollectionTheme()"
+      aria-hidden="true"
+    >
+      <span class="cursor-pill-text">Explore →</span>
+    </div>
+  </div>
+</section>

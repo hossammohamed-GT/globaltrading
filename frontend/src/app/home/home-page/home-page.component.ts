@@ -9,6 +9,7 @@ import {
   inject,
   signal,
 } from '@angular/core';
+import { CollectionsSectionComponent } from '../collections/collections-section.component';
 import { FeaturedProductsComponent } from '../featured-products/featured-products.component';
 import { HeroSectionComponent } from '../hero/hero-section.component';
 import { SiteHeaderComponent } from '../header/site-header.component';
@@ -16,7 +17,12 @@ import { SiteHeaderComponent } from '../header/site-header.component';
 @Component({
   selector: 'app-home-page',
   standalone: true,
-  imports: [FeaturedProductsComponent, HeroSectionComponent, SiteHeaderComponent],
+  imports: [
+    CollectionsSectionComponent,
+    FeaturedProductsComponent,
+    HeroSectionComponent,
+    SiteHeaderComponent,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './home-page.component.html',
   styleUrl: './home-page.component.css',
